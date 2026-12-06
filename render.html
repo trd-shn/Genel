@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Render görünümü</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  canvas{width:100vw;height:100vh;display:block;touch-action:none}
+  .hud{position:fixed;left:12px;bottom:12px;font:600 11px ui-monospace,Menlo,monospace;color:#8a8aa5;
+    background:rgba(0,0,0,.6);border:1px solid #22222f;border-radius:6px;padding:5px 9px;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="hud">yükleniyor…</div>
+<script src="assets/engine.js"></script>
+<script src="assets/scenes-a.js"></script>
+<script src="assets/scenes-b.js"></script>
+<script>
+(function () {
+  "use strict";
+  const q = new URLSearchParams(location.search);
+  const id = q.get("id") || "kacis";
+  const isRender = q.get("render") === "1";        // kare-kare modu: t dışarıdan verilir
+  const W = parseInt(q.get("w") || "1080", 10), Hh = parseInt(q.get("h") || "1920", 10);
+  const canvas = document.getElementById("c");
+  const hud = document.getElementById("hud");
+  const ctx = canvas.getContext("2d");
+  canvas.width = W; canvas.height = Hh;
+
+  const ex = (window.EXAMPLES || []).find(function (e) { return e.id === id; });
+  if (!ex) {
+    hud.textContent = "bulunamadı: " + id;
+    document.body.style.background = "#200";
+    return;
+  }
+  let state = null;
+  try { state = ex.build(ctx, W, Hh); }
+  catch (e) { hud.textContent = "kurulum hatası: " + e.message; }
+
+  function drawAt(t, quality) {
+    if (!state) return false;
+    try { ex.draw(ctx, W, Hh, t, state, quality); return true; }
+    catch (e) { hud.textContent = "çizim hatası: " + e.message; return false; }
+  }
+
+  // Dışa açık API (video üretimi bunu kullanır)
+  window.__READY = true;
+  window.__META = { id: ex.id, dur: ex.dur, loop: ex.loop, w: W, h: Hh };
+  window.__drawFrame = function (t, quality) { return drawAt(t, quality == null ? 1 : quality); };
+
+  if (isRender) {
+    // t=0 karesi; çağıran taraf window.__drawFrame ile ilerletir
+    drawAt(0, 1);
+    hud.textContent = "render modu · " + ex.id + " · " + W + "x" + Hh;
+  } else {
+    let base = 0;
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      if (!base) base = ts;
+      const t = ((ts - base) / 1000 / ex.dur) % (ex.loop ? 1 : 1.0001);
+      drawAt(t, 0.85);
+      hud.textContent = ex.id + " · t=" + t.toFixed(2) + " · " + Math.round(ts / 1000) + "s";
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
