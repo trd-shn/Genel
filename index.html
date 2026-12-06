@@ -23,6 +23,13 @@
   .head h1{font-size:34px;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
   .head p{margin:0;color:var(--dim);font-size:14px}
   .head{margin-bottom:26px}
+  .upd.floating{position:fixed;right:16px;top:calc(env(safe-area-inset-top) + 14px);z-index:60;
+    width:40px;height:40px;border-radius:50%;font-size:17px;display:grid;place-items:center;
+    background:rgba(12,12,20,.8);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .upd{margin-top:14px;border:1px solid rgba(126,240,255,.3);background:rgba(126,240,255,.08);
+    color:var(--acc);border-radius:9px;padding:7px 12px;font:700 12px/1 inherit;font-family:inherit;
+    cursor:pointer;letter-spacing:.02em}
+  .upd:hover{background:rgba(126,240,255,.16)}
 
   .grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);
     gap:18px;max-width:560px;margin:0 auto}
@@ -61,6 +68,9 @@
   .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
     padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
     background:linear-gradient(rgba(0,0,0,.6),transparent)}
+  .reload{margin-left:auto;width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(12,12,20,.7);backdrop-filter:blur(10px);color:#fff;font-size:15px;cursor:pointer}
+  .reload:hover{border-color:var(--acc);color:var(--acc)}
   .back{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.16);
     background:rgba(12,12,20,.7);backdrop-filter:blur(10px);color:#fff;font-size:17px;cursor:pointer}
   .ttl{font-size:14px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 8px #000}
@@ -81,6 +91,8 @@
 <body>
 
 <!-- ANA EKRAN -->
+<button id="updateBtn" class="upd floating" title="Önbelleği temizle ve yenile">⟳</button>
+
 <div id="home">
   <div class="head">
     <h1>Uygulamalar</h1>
@@ -94,20 +106,21 @@
   <div class="topbar">
     <button class="back" id="back" aria-label="Geri">←</button>
     <div class="ttl" id="ttl">Uygulama</div>
+    <button class="reload" id="reload" aria-label="Yenile" title="Yenile">⟳</button>
   </div>
   <canvas id="cv"></canvas>
   <div class="hint" id="hint"></div>
 </div>
 
+<script>
+/* ============ UYGULAMA KAYIT DEFTERİ ============ */
+window.APPS = window.APPS || [];
+</script>
 <script src="apps/ezme-engine.js"></script>
 <script src="apps/ezme.js"></script>
 <script>
-/* ============ UYGULAMA KAYIT DEFTERİ ============
-   Yeni araç eklemek: APPS.push({id,name,tag,icon,ready,open}) — open(container) sahneyi kurar. */
-const APPS = [];
-window.APPS = APPS;
-
 /* ============ ARAÇLAR ============ */
+const APPS = window.APPS;
 /* apps/*.js kendini APPS'e ekler. Eksik yuvalar "yakında" olarak tamamlanır. */
 for (let i = APPS.length + 1; i <= 4; i++) {
   APPS.push({ id: "slot" + i, name: "Boş yuva", tag: "yakında", ready: false,
@@ -147,6 +160,7 @@ for (let i = APPS.length + 1; i <= 4; i++) {
 
   function openApp(app) {
     if (!app.ready) return;
+    var ub = document.getElementById("updateBtn"); if (ub) ub.style.display = "none";
     if (cur) closeApp();
     appEl.classList.add("on");
     ttl.textContent = app.name;
@@ -168,11 +182,20 @@ for (let i = APPS.length + 1; i <= 4; i++) {
     if (cur && cur.api && cur.api.destroy) { try { cur.api.destroy(); } catch (e) {} }
     cur = null;
     appEl.classList.remove("on");
+    var ub2 = document.getElementById("updateBtn"); if (ub2) ub2.style.display = "";
     hint.style.opacity = "1";
     if (location.hash) history.replaceState(null, "", location.pathname);
   }
 
   document.getElementById("back").addEventListener("click", closeApp);
+
+  // Yenile: uygulamayı yeniden başlatır (sahneyi yeniden kurar)
+  document.getElementById("reload").addEventListener("click", function () {
+    if (!cur) return;
+    var app = cur.app;
+    closeApp();
+    setTimeout(function () { openApp(app); }, 30);
+  });
   window.addEventListener("popstate", function () {
     if (appEl.classList.contains("on")) closeApp();
   });
@@ -185,6 +208,23 @@ for (let i = APPS.length + 1; i <= 4; i++) {
     const app = window.APPS.find(function (a) { return a.id === want && a.ready; });
     if (app) openApp(app);
   }
+
+  // Güncelle: service worker'ı güncelle, önbelleği boşalt, sayfayı tazele
+  var updBtn = document.getElementById("updateBtn");
+  if (updBtn) updBtn.addEventListener("click", async function () {
+    updBtn.textContent = "⟳ Güncelleniyor…";
+    try {
+      if ("caches" in window) {
+        var keys = await caches.keys();
+        await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }
+      if ("serviceWorker" in navigator) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }
+    } catch (e) {}
+    location.reload();
+  });
 
   // PWA
   if ("serviceWorker" in navigator) {

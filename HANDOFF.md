@@ -17,6 +17,7 @@ Site artık **"Uygulama Merkezi"**: mobil uygulama emülatörü gibi çalışan 
 - **Şu an:** 1 makine (hareketli pres bloğu) + 1 arena (daire) + top-top çarpışması (sort-and-sweep) + ezilince çoğalma + parçacık + HUD.
 - **Test:** `node tools/test-ezme.js` → **14/14 geçiyor**. Kritik bulgu: grid çarpışması üst üste binen toplarda başarısızdı → **sort-and-sweep**'e geçildi (min mesafe 0,98, 10 sn sim 102 ms).
 - **Ayarlar (`P`):** gravity 1500, restitution 0.58, ballR 9, startBalls 26, spawnPerCrush 3, maxBalls 620, pressSpeed 0.5, crushChance 0.045, growRate 1.0
+- **Kritik kabuk sırası:** `window.APPS` tanımı araç scriptlerinden ÖNCE gelir (yoksa araç kaydı kaybolur). Doğrulama: `node tools/test-shell.js` (18 test).
 - **Kabuk sözleşmesi:** `init(container) -> {loop, start, pause, resume, reset, destroy}`; kayıt `window.APPS.push({...,ready:true,init})`
 - **Sıradaki parçalar:** (2) ayar paneli, (3) makine/arena/efekt çeşitleri, (4) ses, (5) video kaydı (ekran kaydı+MediaRecorder), (6) galeri/kaydetme.
 
@@ -93,6 +94,7 @@ Bilinen: `fraktal` sahnesi yavaş (~13 dk tam set); `SCALE` sözlüğünde çöz
 - [ ] "Uygulamayı indir" düğmesinin Chrome/Safari'de testi.
 - [x] Ana ekran 4 yuva (sarkaç kaldırıldı)
 - [x] Ezme motoru parça 1 + 14 test
+- [x] Kabuk: uygulamalar görünür + ⟳ yenile (uygulama içi) + güncelle (ana ekran)
 - [ ] Ezme parça 2: ayar paneli (top sayısı, pres hızı, arena boyu)
 - [ ] Ezme parça 3: makine çeşitleri, arena şekilleri, efekt/ses
 - [ ] Ezme parça 4: video kaydı (MediaRecorder) + genel ayarlar
