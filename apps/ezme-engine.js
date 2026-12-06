@@ -25,16 +25,20 @@
       friction: 0.995,
       ballR: 9,
       startBalls: 26,
-      spawnPerCrush: 3,
+      spawnPerCrush: 2,
       maxBalls: 620,
       arenaR: 0,
       pressSpeed: 0.5,
       crushChance: 0.045,
-      growRate: 1.0
+      growRate: 1.2
     };
 
     var balls = [];
     var targetBalls = P.startBalls;   // zamanla büyür: 26 → maxBalls
+    var machineId = opts.machine || "c-press";
+    var machine = (window.EzmeMachines ? window.EzmeMachines.get(machineId) : null);
+    var mInst = machine ? machine.build({ cx: 0, cy: 0, r: 1 }) : null;
+    var machState = null;
     var parts = [];
     var crushed = 0;
     var t = 0;
@@ -44,16 +48,21 @@
       var R = P.arenaR || Math.min(W * 0.46, H * 0.40);
       return { cx: W / 2, cy: H * 0.55, r: R };
     }
+    function machineState() {
+      if (!machine) return { parts: [], down: false, k: 0 };
+      var _ph = t * P.pressSpeed * Math.PI * 2;
+      if (!mInst || mInst._forR !== arena().r) { mInst = machine.build(arena()); mInst._forR = arena().r; }
+      machState = mInst.parts(t, P);
+      machState.cycle = Math.floor(t * P.pressSpeed);
+      return machState;
+    }
 
-    // pres: küçük hareketli blok. aşağı inerken çarptığını ezer, sonra yükselir.
+    // pres/makine durumu (çizim ve test için dışa açık)
     function ram() {
-      var A = arena();
-      var ph = t * P.pressSpeed * Math.PI * 2;
-      var k = 0.5 - 0.5 * Math.cos(ph);              // 0→1→0
-      var y = (A.cy - A.r * 0.55) + (A.r * 1.40) * k;
-      var x = A.cx + Math.sin(ph * 0.5) * A.r * 0.30; // hafif yatay süpürme
-      return { x: x, y: y, r: A.r * 0.24, k: k, down: Math.sin(ph) > 0,
-               cycle: Math.floor(t * P.pressSpeed) };
+      var st = machineState();
+      var first = st.parts && st.parts[0];
+      if (first && first.geom) { var g = first.geom; return { x: g.cx != null ? g.cx : (g.x1 != null ? g.x1 : arena().cx), y: g.cy != null ? g.cy : (g.y1 != null ? g.y1 : arena().cy), r: g.r || g.w || 20, down: !!st.down, k: st.k || 0 }; }
+      return { x: arena().cx, y: arena().cy, r: 0, down: !!st.down, k: st.k || 0 };
     }
     function pads() { return [ram()]; }
 
@@ -90,7 +99,9 @@
       b.alive = false;
       crushed++;
       burst(b.x, b.y, b.hue, 4);
-      var n = Math.max(0, Math.min(P.spawnPerCrush, targetBalls - (balls.length - 1)));
+      // hedefe göre doğur: hedefin üstündeyken doğurma (arena taşmaz)
+      var deficit = targetBalls - (balls.length - 1);
+      var n = deficit <= 0 ? 0 : Math.min(P.spawnPerCrush, deficit);
       for (var i = 0; i < n; i++) {
         var a = rand() * 6.2832, s = 40 + rand() * 180;
         addBall(b.x + Math.cos(a) * (6 + rand() * 10), b.y + Math.sin(a) * (6 + rand() * 10),
@@ -99,27 +110,31 @@
       }
     }
 
-    // sınırlar: pres bloğu + arena. dönen değer: ezilme oldu mu
+    // sınırlar: makine parçaları + arena. dönen değer: ezilme
     function bounds(b) {
       var A = arena(), hit = false;
-      var r = ram();
-      var dx = b.x - r.x, dy = b.y - r.y;
-      var d = Math.sqrt(dx * dx + dy * dy);
-      var minD = r.r + b.r;
-      if (d < minD) {
-        var inv = 1 / (d || 1), nx = dx * inv, ny = dy * inv;
-        b.x = r.x + nx * minD;
-        b.y = r.y + ny * minD;
-        var vn = b.vx * nx + b.vy * ny;
-        if (vn < 0) {
-          b.vx -= (1 + P.restitution) * vn * nx;
-          b.vy -= (1 + P.restitution) * vn * ny;
-        }
-        // blok aşağı inerken temas eden topu ez (top başına vuruş başına 1 kez)
-        if (r.down && b.ramCycle !== r.cycle) {
-          b.ramCycle = r.cycle;
-          // temas eden top ezilir, yerine 1 top doğar → sayı yavaş büyür
-          hit = true;
+      var st = machineState();
+      var parts = st.parts || [];
+      for (var i = 0; i < parts.length; i++) {
+        var pt = parts[i];
+        var sdf = pt.sdf(b.x, b.y);
+        if (sdf < b.r) {
+          var d = pt.dir ? pt.dir(b.x, b.y) : null;
+          if (!d) continue;
+          var nx = d[0], ny = d[1];
+          var pushOut = (b.r - sdf) + 0.01;
+          b.x += nx * pushOut; b.y += ny * pushOut;
+          var vn = b.vx * nx + b.vy * ny;
+          if (vn < 0) {
+            b.vx -= (1 + P.restitution) * vn * nx;
+            b.vy -= (1 + P.restitution) * vn * ny;
+          }
+          // makine kapanıyorsa temas eden top ezilir (top başına vuruş başına 1 kez)
+          var key = pt.tag + ":" + (st.cycle || 0);
+          if (st.down && b.lastHit !== key && pt.closing) {
+            b.lastHit = key;
+            hit = true;
+          }
         }
       }
       var ax = b.x - A.cx, ay = b.y - A.cy;
@@ -216,7 +231,13 @@
 
     return {
       P: P, balls: balls, parts: parts,
-      step: step, reset: reset, arena: arena, pads: pads,
+      step: step, reset: reset, arena: arena, pads: pads, machineState: machineState,
+      setMachine: function (id) {
+        if (!window.EzmeMachines) return;
+        machineId = id; machine = window.EzmeMachines.get(id);
+        mInst = machine.build(arena()); mInst._forR = arena().r;
+      },
+      machineId: function () { return machineId; },
       stats: function () {
         var alive = 0;
         for (var i = 0; i < balls.length; i++) if (balls[i].alive) alive++;
