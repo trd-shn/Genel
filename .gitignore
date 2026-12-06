@@ -3,3 +3,11 @@ output/
 *.pyc
 __pycache__/
 .DS_Store
+
+# tasarım referansları (başkasının görüntüsü — yayına girmez)
+ref/
+image-search/
+
+# npm
+node_modules/
+package-lock.json

@@ -34,29 +34,57 @@
     };
   }
 
+  /* C-şekli: a0..a1 açı bandı, t kalınlık. Kapanış yönü = yayın içi. */
+  function arc(cx, cy, R, a0, a1, t) {
+    function inSpan(a) {
+      var x = ((a - a0) % 6.2832 + 6.2832) % 6.2832;
+      var span = ((a1 - a0) % 6.2832 + 6.2832) % 6.2832;
+      return x <= span;
+    }
+    function closest(x, y) {
+      var px = x - cx, py = y - cy;
+      var a = Math.atan2(py, px);
+      if (inSpan(a)) {
+        var d = hyp(px, py) || 1;
+        return [cx + (px / d) * R, cy + (py / d) * R];
+      }
+      // en yakın uç
+      var e0x = cx + Math.cos(a0) * R, e0y = cy + Math.sin(a0) * R;
+      var e1x = cx + Math.cos(a1) * R, e1y = cy + Math.sin(a1) * R;
+      var d0 = hyp(x - e0x, y - e0y), d1 = hyp(x - e1x, y - e1y);
+      return d0 < d1 ? [e0x, e0y] : [e1x, e1y];
+    }
+    return {
+      sdf: function (x, y) { var c = closest(x, y); return hyp(x - c[0], y - c[1]) - t; },
+      dir: function (x, y) { var c = closest(x, y), dx = x - c[0], dy = y - c[1], d = hyp(dx, dy) || 1; return [dx / d, dy / d]; },
+      geom: { kind: "arc", cx: cx, cy: cy, R: R, a0: a0, a1: a1, t: t }
+    };
+  }
+
   // ---- MAKİNELER --------------------------------------------------------
   var MACHINES = {};
 
-  /* 1) C-PRESS — iki C kollu hidrolik ram, ortada birleşir */
+  /* 1) C-PRESS — iki C kolu ortada kenetlenir (referans form) */
   MACHINES["c-press"] = {
-    id: "c-press", name: "C-Press", desc: "İki hidrolik ram ortada birleşir",
+    id: "c-press", name: "C-Press", desc: "İki C kol ortada kenetlenir",
     build: function (A) {
-      var parts = [];
+      var Ra = A.r * 0.335, th = A.r * 0.068;
       return {
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
-          var k = 0.5 - 0.5 * Math.cos(ph);           // 0 → 1 → 0
-          var close = 0.02 + 0.86 * k;                // kapanma oranı (tam kapanır)
-          var half = A.r * close;
-          var w = A.r * 0.075, h = A.r * 0.30;
-          var down = Math.sin(ph) > 0;
-          return {
-            down: down, k: k,
-            parts: [
-              Object.assign(roundRect(A.cx - half, A.cy + A.r * 0.52, w, h, w * 0.35), { tag: "ramL", geom: { kind: "rr", cx: A.cx - half, cy: A.cy + A.r * 0.22, hw: w, hh: h, r: w * 0.35 }, closing: true }),
-              Object.assign(roundRect(A.cx + half, A.cy + A.r * 0.52, w, h, w * 0.35), { tag: "ramR", geom: { kind: "rr", cx: A.cx + half, cy: A.cy + A.r * 0.22, hw: w, hh: h, r: w * 0.35 }, closing: true })
-            ]
+          var k = 0.5 - 0.5 * Math.cos(ph);
+          var gap = A.r * (0.60 - 0.42 * k);        // kolların merkezden uzaklığı
+          var out = {
+            down: Math.sin(ph) > 0,
+            k: k,
+            angle: Math.sin(ph) * 0.22,
+            parts: []
           };
+          // sol C: açıklığı sağa bakar (-135°..135° bandı sol tarafı sarar)
+          out.parts.push(Object.assign(arc(A.cx - gap, A.cy, Ra, -2.30, 2.30, th), { tag: "cL", closing: true }));
+          // sağ C: ayna görüntüsü
+          out.parts.push(Object.assign(arc(A.cx + gap, A.cy, Ra, Math.PI - 2.30, Math.PI + 2.30, th), { tag: "cR", closing: true }));
+          return out;
         }
       };
     }
@@ -70,8 +98,8 @@
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
           var k = 0.5 - 0.5 * Math.cos(ph);
-          var off = A.r * (0.92 - 0.62 * k);
-          var s = A.r * 0.20, th = A.r * 0.10;
+          var off = A.r * (0.82 - 0.55 * k);
+          var s = A.r * 0.27;
           var d = A.r * 0.40;
           return {
             down: Math.sin(ph) > 0, k: k,
@@ -101,7 +129,7 @@
           var hh = A.r * 0.12;
           return {
             down: Math.sin(ph) > 0, k: k, bar: { y: y, x0: A.cx - half, x1: A.cx + half, hh: hh },
-            parts: [Object.assign(roundRect(A.cx, y, half, hh, A.r * 0.06), { tag: "head", geom: { kind: "rr", cx: A.cx, cy: y, hw: half, hh: hh, r: A.r * 0.06 }, closing: true })]
+            parts: [Object.assign(roundRect(A.cx, y, Math.max(half, A.r*0.30), hh, A.r * 0.06), { tag: "head", geom: { kind: "rr", cx: A.cx, cy: y, hw: Math.max(half, A.r*0.30), hh: hh, r: A.r * 0.06 }, closing: true })]
           };
         }
       };
@@ -116,13 +144,13 @@
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
           var k = 0.5 - 0.5 * Math.cos(ph);
-          var gap = A.r * (0.62 - 0.44 * k);
-          var hh = A.r * 0.30, w = A.r * 0.085;
+          var gap = A.r * (0.66 - 0.50 * k);
+          var hh = A.r * 0.52, w = A.r * 0.085;
           return {
             down: Math.sin(ph) > 0, k: k,
             parts: [
-              Object.assign(roundRect(A.cx - gap - w, A.cy + A.r * 0.52, w, hh, w), { tag: "stickL", geom: { kind: "rr", cx: A.cx - gap - w, cy: A.cy, hw: w, hh: hh, r: w }, closing: true }),
-              Object.assign(roundRect(A.cx + gap + w, A.cy + A.r * 0.52, w, hh, w), { tag: "stickR", geom: { kind: "rr", cx: A.cx + gap + w, cy: A.cy, hw: w, hh: hh, r: w }, closing: true })
+              Object.assign(roundRect(A.cx - gap - w, A.cy + A.r * 0.06, w, hh, w), { tag: "stickL", geom: { kind: "rr", cx: A.cx - gap - w, cy: A.cy, hw: w, hh: hh, r: w }, closing: true }),
+              Object.assign(roundRect(A.cx + gap + w, A.cy + A.r * 0.06, w, hh, w), { tag: "stickR", geom: { kind: "rr", cx: A.cx + gap + w, cy: A.cy, hw: w, hh: hh, r: w }, closing: true })
             ]
           };
         }
@@ -137,7 +165,7 @@
       var spokes = 3;
       return {
         parts: function (t, P) {
-          var ang = t * P.pressSpeed * Math.PI * 2 * 1.6;
+          var ang = t * P.pressSpeed * Math.PI * 2 * 0.55;
           var parts = [];
           // merkezden uzanan dönen kol (ince kapsül)
           for (var i = 0; i < spokes; i++) {
@@ -184,7 +212,7 @@
               var side = s === 0 ? -1 : 1;
               var baseX = A.cx + side * A.r * 0.95;
               var y = A.cy;
-              var reach = A.r * (0.30 + 0.52 * k);
+              var reach = A.r * (0.34 + 0.66 * k);
               var hook = {
                 tag: "hook" + s, side: side, closing: true,
                 geom: { kind: "hook", x0: baseX, y0: y, x1: A.cx + side * (A.r - reach), y1: y, tip: A.r * 0.16, w: A.r * 0.075, side: side },
@@ -195,7 +223,7 @@
                   var cx2 = x1 + (x2 - x1) * t2, cy2 = y;
                   var d = hyp(x - cx2, y2 - cy2) - A.r * 0.075;
                   // uç kanca
-                  var dd = hyp(x - x2, y2 - (y + side * A.r * 0.16)) - A.r * 0.13;
+                  var dd = hyp(x - x2, y2 - (y + side * A.r * 0.16)) - A.r * 0.17;
                   return Math.min(d, dd);
                 },
                 dir: function (x, y2) {
