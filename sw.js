@@ -1,10 +1,11 @@
 /* Service worker — çevrimdışı çalışma + PWA kurulabilirliği.
    Strateji: ağ önce, başarısızsa önbellek (galeri her zaman taze kalsın). */
-const CACHE = "krend-v1";
+const CACHE = "merkez-v2";
 const CORE = [
   "./",
   "./index.html",
-  "./test.html",
+  "./arsiv/galeri-eski.html",
+  "./arsiv/test-eski.html",
   "./render.html",
   "./assets/engine.js",
   "./assets/scenes-a.js",

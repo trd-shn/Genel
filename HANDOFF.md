@@ -5,6 +5,13 @@
 
 ---
 
+## 0. YÖN DEĞİŞİKLİĞİ (en güncel — 2026-12-06, öğleden sonra)
+Site artık **"Uygulama Merkezi"**: mobil uygulama emülatörü gibi çalışan tek kabuk, içinde buton buton araçlar.
+- `index.html` = kabuk (ana ekran + uygulama ekranı). Yeni araç: `window.APPS.push({id,name,tag,icon,ready,init})`.
+- Şu an **sadece "Sarkaç"** aracı var (30 sarkaç, T=2π√(L/g), dokununca bırakır, 7,2 sn).
+- Eski 10 sahnelik galeri **silinmedi, arşivlendi**: `arsiv/galeri-eski.html`, `arsiv/test-eski.html` (asset yolları `../` olarak düzeltildi). Sahneler `assets/`, videolar `videos/` olarak duruyor.
+- Manifest/sw "Uygulama Merkezi"ne göre güncellendi (cache: `merkez-v2`).
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 
@@ -38,7 +45,7 @@ arastirma-viral-kod-icerik-2026.md (+ -sesli.mp3, ses/ bölümleri)
 PLAN.md               faz planı ve hata önleme kuralları
 ```
 
-## 4. İçerik sıralaması (ölçümlere dayalı)
+## 4. İçerik sıralaması (ölçümlere dayalı) — ARŞİV/REFERANS
 | # | Konsept | Gerekçe (kanıt) |
 |---|---|---|
 | 1 | Kaçış simülasyonu | açık döngü + döngü + konuşmasız [B] |
@@ -76,7 +83,8 @@ Bilinen: `fraktal` sahnesi yavaş (~13 dk tam set); `SCALE` sözlüğünde çöz
 - [ ] **TLS**: `trd-shn.github.io` adresine bu sandbox'tan TLS el sıkışması yapılamıyor (SSL_ERROR_SYSCALL, IPv4/IPv6). Deploy başarılı; sorun büyük olasılıkla sandbox ağı veya sertifika yayılımı. Kullanıcı tarayıcıdan teyit etmeli.
 - [ ] Manifest'in canlıda doğrulanması (`/manifest.json`, `/sw.js` HTTP 200).
 - [ ] "Uygulamayı indir" düğmesinin Chrome/Safari'de testi.
-- [ ] Kullanıcının 2–3 konsept seçimi → uzun (15–30 sn) + sesli/ses efektli gerçek videolar.
+- [ ] **Uygulama Merkezi'ne sıradaki araç eklenecek** (kullanıcı söyleyecek).
+- [ ] (Eski plan, beklemede) 2–3 konsept → uzun (15–30 sn) + sesli/ses efektli videolar.
 - [ ] Ses: tüm yeni anlatımlar **voice-01 (kadın, tr-TR)** ile.
 
 ## 8. Çalışma kuralları (kullanıcının talepleri)
