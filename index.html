@@ -99,6 +99,8 @@
   <div class="hint" id="hint"></div>
 </div>
 
+<script src="apps/ezme-engine.js"></script>
+<script src="apps/ezme.js"></script>
 <script>
 /* ============ UYGULAMA KAYIT DEFTERİ ============
    Yeni araç eklemek: APPS.push({id,name,tag,icon,ready,open}) — open(container) sahneyi kurar. */
@@ -106,8 +108,8 @@ const APPS = [];
 window.APPS = APPS;
 
 /* ============ ARAÇLAR ============ */
-/* Boş yuvalar — yeni araç geldikçe ready:true + init ile doldurulacak. */
-for (let i = 1; i <= 4; i++) {
+/* apps/*.js kendini APPS'e ekler. Eksik yuvalar "yakında" olarak tamamlanır. */
+for (let i = APPS.length + 1; i <= 4; i++) {
   APPS.push({ id: "slot" + i, name: "Boş yuva", tag: "yakında", ready: false,
     icon: '<div style="font-size:34px;opacity:.35">＋</div>' });
 }

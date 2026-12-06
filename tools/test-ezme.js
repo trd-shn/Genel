@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/* Ezme motoru testleri — tarayıcısız.
+   Çalıştır: node tools/test-ezme.js
+   Kural: bir test kırmızıysa arayüz bağlanmaz. */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const sandbox = { console, Math, Map, performance: { now: () => Date.now() } };
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.resolve(__dirname, "../apps/ezme-engine.js"), "utf8"), sandbox);
+
+let pass = 0, fail = 0;
+function ok(name, cond, extra) {
+  if (cond) { pass++; console.log("  ✓ " + name); }
+  else { fail++; console.log("  ✗ " + name + (extra ? "  → " + extra : "")); }
+}
+
+function run(eng, seconds, dt = 1 / 120) {
+  const n = Math.round(seconds / dt);
+  for (let i = 0; i < n; i++) eng.step(dt);
+}
+
+console.log("\n1) Kurulum");
+const eng = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 7 });
+let s = eng.stats();
+ok("başlangıç top sayısı 26", s.balls === 26, "bulunan " + s.balls);
+ok("arena yarıçapı > 0", eng.arena().r > 50, "r=" + eng.arena().r);
+
+console.log("\n2) Fizik — toplar arenadan çıkmamalı");
+let escaped = 0, NaNcount = 0;
+for (let k = 0; k < 20; k++) {
+  run(eng, 0.5);
+  const A = eng.arena();
+  for (const b of eng.balls) {
+    if (!b.alive) continue;
+    if (!isFinite(b.x) || !isFinite(b.y) || !isFinite(b.vx) || !isFinite(b.vy)) NaNcount++;
+    if (Math.hypot(b.x - A.cx, b.y - A.cy) > A.r + b.r + 0.5) escaped++;
+  }
+}
+ok("hiç NaN/Infinity yok", NaNcount === 0, NaNcount + " top");
+ok("hiç top arenadan kaçmadı", escaped === 0, escaped + " kaçış");
+
+console.log("\n3) Toplar birbirinin içine girmemeli (10 sn sonra)");
+const eng2 = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 11 });
+run(eng2, 10);
+let overlapBad = 0;
+// yeni doğan toplar aynı noktada başlar; yerleşmiş (0,5 sn+) toplara bakılır
+const now = eng2.stats().t;
+const list = eng2.balls.filter((b) => b.alive && now - b.born > 0.5);
+for (let i = 0; i < list.length; i++) {
+  for (let j = i + 1; j < list.length; j++) {
+    const d = Math.hypot(list[i].x - list[j].x, list[i].y - list[j].y);
+    if (d < (list[i].r + list[j].r) * 0.55) overlapBad++;
+  }
+}
+ok("ciddi üst üste binme yok (<%45)", overlapBad <= 2, overlapBad + " çift");
+
+console.log("\n4) Ezilme ve çoğalma");
+const eng3 = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 3 });
+const before = eng3.stats().balls;
+run(eng3, 12);
+const after = eng3.stats();
+ok("ezilme gerçekleşti", after.crushed > 0, "crushed=" + after.crushed);
+ok("top sayısı arttı", after.balls > before, before + " → " + after.balls);
+ok("üst sınır aşılmadı", after.balls <= 1400, "balls=" + after.balls);
+
+console.log("\n5) Determinizm (aynı seed = aynı sonuç)");
+function fingerprint(seed) {
+  const e = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed });
+  run(e, 4);
+  const st = e.stats();
+  const b = e.balls.find((x) => x.alive) || {};
+  return [st.balls, st.crushed, Math.round((b.x || 0) * 100), Math.round((b.y || 0) * 100)].join("|");
+}
+const f1 = fingerprint(42), f2 = fingerprint(42), f3 = fingerprint(43);
+ok("aynı seed aynı sonuç", f1 === f2, f1 + " vs " + f2);
+ok("farklı seed farklı sonuç", f1 !== f3, f1 + " vs " + f3);
+
+console.log("\n6) Performans (yük altında 1 sn simülasyon)");
+const engP = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 5 });
+engP.setParam("growRate", 12);
+engP.setParam("maxBalls", 1400);
+run(engP, 45);            // doldur
+const t0 = Date.now();
+run(engP, 1);
+const ms = Date.now() - t0;
+const stP = engP.stats();
+ok("top sayısı yüksek", stP.balls > 300, "balls=" + stP.balls);
+ok("1 sn simülasyon < 400 ms", ms < 400, ms + " ms");
+
+console.log("\n7) reset() temiz çalışıyor");
+engP.reset(1);
+ok("reset sonrası top=26", engP.stats().balls === 26, "balls=" + engP.stats().balls);
+ok("reset sonrası ezilme=0", engP.stats().crushed === 0);
+
+console.log("\n" + (fail ? "SONUÇ: " + pass + " geçti, " + fail + " KALDI" : "SONUÇ: tüm testler geçti (" + pass + ")"));
+process.exit(fail ? 1 : 0);
