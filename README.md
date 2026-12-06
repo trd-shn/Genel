@@ -15,6 +15,10 @@ Her konseptin **çalışan** örneği: [GitHub Pages →](./)
 | 9 | Akış Alanı | 20 sn | canlı kod |
 | 10 | SDF | 14 sn | canlı kod + shader |
 
+## Durum / devam
+- **Devir teslim:** [HANDOFF.md](HANDOFF.md) — tüm kararlar, kronoloji, bekleyen işler, yeni oturum şablonu
+- **PWA:** manifest + sw + kurulum düğmesi (Chrome/Edge "Uygulamayı indir", iOS "Ana Ekrana Ekle")
+
 ## Dosya yapısı
 - `index.html` — galeri (giriş noktası)
 - `assets/engine.js` — ortak yardımcılar (seed, ease, etiket)
@@ -23,6 +27,7 @@ Her konseptin **çalışan** örneği: [GitHub Pages →](./)
 - `test.html` — tarayıcıda kendi kendini test etme
 - `tools/render.py` — sahnelerin mp4 örnekleri (1080×1920)
 - `tools/check-scenes.js` — `node tools/check-scenes.js` ile duman testi
+- `manifest.json`, `sw.js`, `icons/` — PWA
 - `arastirma-viral-kod-icerik-2026.md` — sıralamanın dayandığı ölçümler
 
 ## Doğrulama (3 katman)
