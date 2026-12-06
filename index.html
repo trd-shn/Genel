@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Uygulama Merkezi</title>
+<title>Uygulamalar</title>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0a0a10" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -24,7 +24,9 @@
   .head p{margin:0;color:var(--dim);font-size:14px}
   .head{margin-bottom:26px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);
+    gap:18px;max-width:560px;margin:0 auto}
+  @media (min-width:700px){ .grid{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;max-width:900px} }
 
   .app{position:relative;border:0;background:none;padding:0;cursor:pointer;text-align:center;
     display:flex;flex-direction:column;align-items:center;gap:9px;font-family:inherit;color:inherit}
@@ -35,7 +37,7 @@
   .app:hover .tile,.app:focus-visible .tile{transform:translateY(-3px) scale(1.02);border-color:#3a3a5c;
     box-shadow:0 14px 34px rgba(0,0,0,.5)}
   .app:active .tile{transform:scale(.97)}
-  .app .name{font-size:13.5px;font-weight:650;letter-spacing:-.01em}
+  .app .name{font-size:13px;font-weight:650;letter-spacing:-.01em}
   .app .tag{font-size:11px;color:var(--dim);margin-top:-4px}
   .app.soon{opacity:.42;cursor:not-allowed}
   .app .soonlbl{position:absolute;top:9px;right:9px;font-size:9.5px;font-weight:800;letter-spacing:.08em;
@@ -69,7 +71,11 @@
     border:1px solid rgba(255,255,255,.16);background:rgba(8,8,14,.7);color:#cfcfe2;border-radius:11px;
     padding:8px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
   .drop:hover{border-color:var(--acc);color:var(--acc)}
-  @media (min-width:900px){ .grid{grid-template-columns:repeat(4,minmax(150px,1fr))} }
+  /* tek ekran: 4 karo taşmadan sığsın */
+  #home{display:flex;flex-direction:column}
+  .head{margin-bottom:22px}
+  .wrapgrid{margin:auto 0}
+  @media (max-height:700px){ .head h1{font-size:27px} .head p{display:none} .app .tag{display:none} }
 </style>
 </head>
 <body>
@@ -78,20 +84,19 @@
 <div id="home">
   <div class="head">
     <h1>Uygulamalar</h1>
-    <p>Tek uygulama, çok araç. Bir simgeye dokun.</p>
+    <p>4 araç · sırayla açılacak</p>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="wrapgrid"><div class="grid" id="grid"></div></div>
 </div>
 
 <!-- UYGULAMA EKRANI -->
 <div id="app">
   <div class="topbar">
     <button class="back" id="back" aria-label="Geri">←</button>
-    <div class="ttl" id="ttl">Sarkaç</div>
+    <div class="ttl" id="ttl">Uygulama</div>
   </div>
   <canvas id="cv"></canvas>
-  <button class="drop" id="drop">bırak</button>
-  <div class="hint" id="hint">Ekrana dokun: sarkacı bırak</div>
+  <div class="hint" id="hint"></div>
 </div>
 
 <script>
@@ -100,134 +105,12 @@
 const APPS = [];
 window.APPS = APPS;
 
-/* ============ SARKAÇ ============ */
-(function () {
-  const N = 30;                 // sarkaç sayısı
-  const TOTAL = 7.2;            // toplam süre (sn)
-  let cv, ctx, W, H, dpr, raf = 0;
-  let t0 = 0, running = false, launched = false;
-
-  function init(container) {
-    cv = container.querySelector("#cv");
-    ctx = cv.getContext("2d");
-    resize();
-    window.addEventListener("resize", resize);
-    cv.addEventListener("pointerdown", launch);
-    return {
-      loop: loop,
-      start: function () { running = false; launched = false; t = 0; draw(0); },
-      destroy: function () {
-        cancelAnimationFrame(raf); raf = 0;
-        window.removeEventListener("resize", resize);
-        cv.removeEventListener("pointerdown", launch);
-      },
-      launch: launch
-    };
-  }
-  function resize() {
-    if (!cv) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!running) draw(t);
-  }
-  let t = 0;
-  function launch() {
-    if (running || launched) { /* tekrar dokunuşta yeniden başlat */ }
-    launched = true;
-    t = 0; running = true; t0 = performance.now();
-  }
-  function loop(ts) {
-    raf = requestAnimationFrame(loop);
-    if (!running) return;
-    t = Math.min(1, (ts - t0) / 1000 / TOTAL);
-    draw(t);
-    if (t >= 1) { running = false; }
-  }
-
-  /* fizik: T = 2π√(L/g) — uzunluk kısaldıkça periyot kısalır */
-  function period(L) { return 2 * Math.PI * Math.sqrt(Math.max(L, 0.05) / 9.81); }
-
-  function draw(time) {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, W, H);
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#0b0b14"); g.addColorStop(1, "#05050a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    const topY = H * 0.10;
-    const maxL = H * 0.72;
-    const dt = time * TOTAL;
-
-    // destek çubuğu
-    ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(W * 0.08, topY); ctx.lineTo(W * 0.92, topY); ctx.stroke();
-
-    const amp = 0.62;                       // genlik (rad)
-    let phase = 0;
-    for (let i = N - 1; i >= 0; i--) {
-      const f = i / (N - 1);                // 0 = uzun, 1 = kısa
-      const L = maxL * (0.14 + 0.86 * (1 - f));
-      const T = period(L);
-      // döngü bittiğinde başlangıç konumuna döner (kesintisiz)
-      const p = (dt % T) / T;
-      const ang = amp * Math.cos(2 * Math.PI * p) * Math.sin(Math.PI * Math.min(1, time * 26 / (1 + 26)));
-      const x = W / 2 + Math.sin(ang) * L;
-      const y = topY + Math.cos(ang) * L;
-
-      // ip
-      ctx.strokeStyle = "rgba(140,160,220,.22)"; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(W / 2, topY); ctx.lineTo(x, y); ctx.stroke();
-
-      // top
-      const hue = 190 + f * 150;
-      const r = 5 + 4.5 * (1 - f);
-      ctx.beginPath();
-      ctx.fillStyle = "hsla(" + hue + ",92%,68%,.95)";
-      ctx.shadowColor = "hsla(" + hue + ",95%,65%,.9)"; ctx.shadowBlur = 14;
-      ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // çizgi izi (topun geçmişi)
-      ctx.beginPath();
-      for (let k = 0; k <= 26; k++) {
-        const pp = ((dt - k * 0.045) % T + T) % T / T;
-        const aa = amp * Math.cos(2 * Math.PI * pp) * Math.sin(Math.PI * Math.min(1, time * 26 / (1 + 26)));
-        const xx = W / 2 + Math.sin(aa) * L;
-        const yy = topY + Math.cos(aa) * L;
-        if (k === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
-      }
-      ctx.strokeStyle = "hsla(" + hue + ",90%,65%,.12)"; ctx.lineWidth = 1.6; ctx.stroke();
-    }
-
-    // bitiş bilgisi
-    if (time >= 0.999) {
-      ctx.fillStyle = "rgba(10,10,18,.75)";
-      ctx.fillRect(0, H * 0.42, W, H * 0.16);
-      ctx.fillStyle = "#ececf5"; ctx.textAlign = "center";
-      ctx.font = "700 " + Math.round(W * 0.075) + "px ui-sans-serif,system-ui,sans-serif";
-      ctx.fillText("AYNI ANDA BIRAKTIK", W / 2, H * 0.49);
-      ctx.font = "500 " + Math.round(W * 0.042) + "px ui-sans-serif,system-ui,sans-serif";
-      ctx.fillStyle = "#8d8da8";
-      ctx.fillText("tekrar başlatmak için dokun", W / 2, H * 0.545);
-      launched = false;
-    }
-  }
-
-  APPS.push({
-    id: "sarkac", name: "Sarkaç", tag: "fizik dalgası", ready: true,
-    icon: '<div class="ico"><span class="piv"></span>' +
-          '<span class="bar b1"></span><span class="bar b2"></span>' +
-          '<span class="ball" style="left:6%;bottom:12%"></span>' +
-          '<span class="ball" style="right:8%;top:56%;background:#b28cff;box-shadow:0 0 12px #b28cff"></span></div>',
-    init: init
-  });
-})();
-
-/* yeni araçlar buraya eklenecek (şimdilik "yakında") */
-APPS.push({ id: "bos1", name: "Yeni araç", tag: "yakında", ready: false, icon: '<div style="font-size:30px;opacity:.5">＋</div>' });
-APPS.push({ id: "bos2", name: "Yeni araç", tag: "yakında", ready: false, icon: '<div style="font-size:30px;opacity:.5">＋</div>' });
+/* ============ ARAÇLAR ============ */
+/* Boş yuvalar — yeni araç geldikçe ready:true + init ile doldurulacak. */
+for (let i = 1; i <= 4; i++) {
+  APPS.push({ id: "slot" + i, name: "Boş yuva", tag: "yakında", ready: false,
+    icon: '<div style="font-size:34px;opacity:.35">＋</div>' });
+}
 </script>
 
 <script>
@@ -261,10 +144,11 @@ APPS.push({ id: "bos2", name: "Yeni araç", tag: "yakında", ready: false, icon:
   }
 
   function openApp(app) {
+    if (!app.ready) return;
     if (cur) closeApp();
     appEl.classList.add("on");
     ttl.textContent = app.name;
-    hint.textContent = "Ekrana dokun: sarkacı bırak";
+    hint.textContent = "";
     history.pushState({ app: app.id }, "", "#" + app.id);
     try {
       cur = { app: app, api: app.init(appEl) };
@@ -287,9 +171,6 @@ APPS.push({ id: "bos2", name: "Yeni araç", tag: "yakında", ready: false, icon:
   }
 
   document.getElementById("back").addEventListener("click", closeApp);
-  document.getElementById("drop").addEventListener("click", function () {
-    if (cur && cur.api && cur.api.launch) cur.api.launch();
-  });
   window.addEventListener("popstate", function () {
     if (appEl.classList.contains("on")) closeApp();
   });
