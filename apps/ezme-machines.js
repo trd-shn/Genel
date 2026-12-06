@@ -73,7 +73,7 @@
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
           var k = 0.5 - 0.5 * Math.cos(ph);
-          var gap = A.r * (0.46 - 0.42 * k);        // kolların merkezden uzaklığı
+          var gap = A.r * (0.50 - 0.34 * k);        // kollar yaklaşır ama üst üste binmez
           var out = {
             down: Math.sin(ph) > 0,
             k: k,
@@ -240,6 +240,149 @@
             })(s);
           }
           return { down: Math.sin(ph) > 0, k: k, parts: parts };
+        }
+      };
+    }
+  };
+
+
+  /* 7) GUILLOTINE — ağır bıçak yukarıdan iner, alt tahta sabit */
+  MACHINES["guillotine"] = {
+    id: "guillotine", name: "Guillotine", desc: "Ağır bıçak yukarıdan iner",
+    build: function (A) {
+      return {
+        parts: function (t, P) {
+          var ph = t * P.pressSpeed * Math.PI * 2;
+          var k = 0.5 - 0.5 * Math.cos(ph);
+          var yTop = A.cy - A.r * 0.72, yBot = A.cy + A.r * 0.18;
+          var y = yTop + (yBot - yTop) * k;
+          var hw = A.r * 0.46, th = A.r * 0.045;
+          var boardY = A.cy + A.r * 0.40, bhw = A.r * 0.52, bth = A.r * 0.05;
+          return {
+            down: Math.sin(ph) > 0, k: k,
+            parts: [
+              Object.assign(roundRect(A.cx, y, hw, th, th),
+                { tag: "blade", geom: { kind: "rr", cx: A.cx, cy: y, hw: hw, hh: th, r: th }, closing: true }),
+              Object.assign(roundRect(A.cx, boardY, bhw, bth, bth),
+                { tag: "board", geom: { kind: "rr", cx: A.cx, cy: boardY, hw: bhw, hh: bth, r: bth }, closing: true })
+            ]
+          };
+        }
+      };
+    }
+  };
+
+  /* 8) SCISSORS — iki makas kolu ortada kapanır */
+  MACHINES["scissors"] = {
+    id: "scissors", name: "Scissors", desc: "Makas kolları ortada kapanır",
+    build: function (A) {
+      return {
+        parts: function (t, P) {
+          var ph = t * P.pressSpeed * Math.PI * 2;
+          var k = 0.5 - 0.5 * Math.cos(ph);
+          var ang = 0.10 + 0.62 * k;          // kollar arası açı (rad)
+          var len = A.r * 0.78, w = A.r * 0.055;
+          var parts = [];
+          for (var sd = -1; sd <= 1; sd += 2) {
+            (function (sd) {
+              var a = -Math.PI / 2 + sd * ang;   // yukarı bakar, ortada birleşir
+              var x2 = A.cx + Math.cos(a) * len, y2 = A.cy + Math.sin(a) * len;
+              parts.push({
+                tag: "sc" + sd, closing: true,
+                geom: { kind: "line", x0: A.cx, y0: A.cy, x1: x2, y1: y2, w: w },
+                sdf: function (x, y) {
+                  var px = x - A.cx, py = y - A.cy;
+                  var t2 = Math.max(0, Math.min(1, (px * Math.cos(a) + py * Math.sin(a)) / len));
+                  var dx = px - Math.cos(a) * len * t2, dy = py - Math.sin(a) * len * t2;
+                  return hyp(dx, dy) - w;
+                },
+                dir: function (x, y) {
+                  var px = x - A.cx, py = y - A.cy;
+                  var t2 = Math.max(0, Math.min(1, (px * Math.cos(a) + py * Math.sin(a)) / len));
+                  var dx = px - Math.cos(a) * len * t2, dy = py - Math.sin(a) * len * t2;
+                  var d = hyp(dx, dy) || 1;
+                  return [dx / d, dy / d];
+                }
+              });
+            })(sd);
+          }
+          return { down: Math.sin(ph) > 0, k: k, parts: parts };
+        }
+      };
+    }
+  };
+
+  /* 9) METRONOME — ters sarkaç, uçları arenayı tarar */
+  MACHINES["metronome"] = {
+    id: "metronome", name: "Metronome", desc: "Sarkaç uçları arenayı tarar",
+    build: function (A) {
+      return {
+        parts: function (t, P) {
+          var ang = Math.sin(t * P.pressSpeed * Math.PI * 2) * 0.92;
+          var len = A.r * 0.86, w = A.r * 0.048;
+          var cx0 = A.cx, cy0 = A.cy + A.r * 0.30;
+          var x2 = cx0 + Math.sin(ang) * len, y2 = cy0 - Math.cos(ang) * len;
+          return {
+            down: true, moving: true, alwaysOn: true, k: 0.5,
+            parts: [{
+              tag: "pend", closing: true,
+              geom: { kind: "line", x0: cx0, y0: cy0, x1: x2, y1: y2, w: w },
+              sdf: function (x, y) {
+                var px = x - cx0, py = y - cy0;
+                var ex = x2 - cx0, ey = y2 - cy0;
+                var t2 = Math.max(0, Math.min(1, (px * ex + py * ey) / (ex * ex + ey * ey)));
+                return hyp(px - ex * t2, py - ey * t2) - w;
+              },
+              dir: function (x, y) {
+                var px = x - cx0, py = y - cy0;
+                var ex = x2 - cx0, ey = y2 - cy0;
+                var t2 = Math.max(0, Math.min(1, (px * ex + py * ey) / (ex * ex + ey * ey)));
+                var dx = px - ex * t2, dy = py - ey * t2, d = hyp(dx, dy) || 1;
+                return [dx / d, dy / d];
+              }
+            }]
+          };
+        }
+      };
+    }
+  };
+
+  /* 10) GEAR CRUSHER — iki dişli birbirine döner */
+  MACHINES["gear-crusher"] = {
+    id: "gear-crusher", name: "Gear Crusher", desc: "İki dişli birbirine döner",
+    build: function (A) {
+      var teeth = 8;
+      return {
+        parts: function (t, P) {
+          var ang = t * P.pressSpeed * Math.PI * 2 * 0.7;
+          var gr = A.r * 0.26, gap = A.r * 0.30, tr = A.r * 0.055;
+          var parts = [];
+          for (var s = 0; s < 2; s++) {
+            (function (s) {
+              var dirSign = s === 0 ? -1 : 1;
+              var gx = A.cx + dirSign * gap, gy = A.cy;
+              for (var i = 0; i < teeth; i++) {
+                (function (i) {
+                  var a = ang * (s === 0 ? 1 : -1) + (i * Math.PI * 2) / teeth;
+                  var tx = gx + Math.cos(a) * gr, ty = gy + Math.sin(a) * gr;
+                  parts.push({
+                    tag: "g" + s + "_" + i, closing: true,
+                    geom: { kind: "c", cx: tx, cy: ty, r: tr },
+                    sdf: function (x, y) { return hyp(x - tx, y - ty) - tr; },
+                    dir: function (x, y) { var dx = x - tx, dy = y - ty, d = hyp(dx, dy) || 1; return [dx / d, dy / d]; }
+                  });
+                })(i);
+              }
+              // gövde
+              parts.push({
+                tag: "gb" + s, closing: false,
+                geom: { kind: "c", cx: gx, cy: gy, r: gr * 0.55 },
+                sdf: function (x, y) { return hyp(x - gx, y - gy) - gr * 0.55; },
+                dir: function (x, y) { var dx = x - gx, dy = y - gy, d = hyp(dx, dy) || 1; return [dx / d, dy / d]; }
+              });
+            })(s);
+          }
+          return { down: true, moving: true, alwaysOn: true, k: 0.5, parts: parts };
         }
       };
     }

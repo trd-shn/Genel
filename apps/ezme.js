@@ -21,6 +21,7 @@
     resize();
     window.addEventListener("resize", resize);
     newEngine();
+    buildPanel();          // motor hazır OLMADAN kurulmaz (eng null hatası)
     return {
       loop: loop,
       start: function () { playing = true; lastTs = 0; },
@@ -31,6 +32,8 @@
         cancelAnimationFrame(raf); raf = 0;
         window.removeEventListener("resize", resize);
         var bar = document.getElementById("mch"); if (bar) bar.remove();
+        var pb = document.getElementById("paneBtn"); if (pb) pb.remove();
+        var pn = document.getElementById("pane"); if (pn) pn.remove();
         eng = null; sparks.length = 0; flashes.length = 0;
       }
     };
@@ -56,6 +59,119 @@
         hue: hues[i], a: 0.10 + Math.random() * 0.06
       });
     }
+  }
+
+  /* ------------------- AYAR PANELİ ------------------- */
+  function buildPanel() {
+    var old = document.getElementById("pane"); if (old) old.remove();
+    var btn = document.createElement("button");
+    btn.id = "paneBtn";
+    btn.textContent = "⚙";
+    btn.style.cssText = "position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:8;" +
+      "width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);" +
+      "background:rgba(14,13,16,.9);color:#eee;font-size:18px;line-height:1;backdrop-filter:blur(10px)";
+
+    var pane = document.createElement("div");
+    pane.id = "pane";
+    pane.style.cssText = "position:absolute;left:0;right:0;bottom:0;z-index:9;display:none;" +
+      "background:rgba(10,10,13,.96);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12);" +
+      "border-radius:18px 18px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px);" +
+      "max-height:72%;overflow-y:auto;font-family:inherit";
+
+    function row(label, control) {
+      var r = document.createElement("div");
+      r.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;" +
+        "border-bottom:1px solid rgba(255,255,255,.06)";
+      var l = document.createElement("div");
+      l.textContent = label;
+      l.style.cssText = "font-size:13px;color:#b9b6bf;flex:0 0 auto";
+      r.appendChild(l); r.appendChild(control());
+      pane.appendChild(r);
+      return r;
+    }
+
+    function slider(key, min, max, step, fmt) {
+      return function () {
+        var wrap = document.createElement("div");
+        wrap.style.cssText = "display:flex;align-items:center;gap:9px;flex:1;justify-content:flex-end";
+        var val = document.createElement("span");
+        val.textContent = fmt(eng.P[key]);
+        val.style.cssText = "font:600 12px ui-monospace,monospace;color:#f0d9a8;min-width:46px;text-align:right";
+        var inp = document.createElement("input");
+        inp.type = "range"; inp.min = min; inp.max = max; inp.step = step; inp.value = eng.P[key];
+        inp.style.cssText = "width:118px;accent-color:#e8b464";
+        inp.addEventListener("input", function () {
+          var v = parseFloat(inp.value);
+          if (key === "ballR") { eng.P.ballR = v; val.textContent = fmt(v); }
+          else if (key === "gravity") { eng.P.gravityY = v; val.textContent = fmt(v); }
+          else { eng.P[key] = v; val.textContent = fmt(v); }
+        });
+        wrap.appendChild(inp); wrap.appendChild(val);
+        return wrap;
+      };
+    }
+
+    function chips(key, opts) {
+      return function () {
+        var wrap = document.createElement("div");
+        wrap.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end";
+        opts.forEach(function (o) {
+          var b = document.createElement("button");
+          b.textContent = o.label;
+          b.style.cssText = "border:1px solid rgba(255,255,255,.15);background:transparent;color:#9d9aa6;" +
+            "border-radius:99px;padding:6px 11px;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1";
+          if (eng.P[key] === o.v) { b.style.borderColor = "#e8b464"; b.style.color = "#f0d9a8"; b.style.background = "rgba(232,180,100,.12)"; }
+          b.addEventListener("click", function () {
+            if (key === "ballR") eng.P.ballR = o.v;
+            else if (key === "gravity") eng.P.gravityY = o.v;
+            else if (key === "startBalls") { eng.P.startBalls = o.v; eng.reset((Math.random() * 1e9) | 0); }
+            else eng.P[key] = o.v;
+            buildPanel(); openPane(true);
+          });
+          wrap.appendChild(b);
+        });
+        return wrap;
+      };
+    }
+
+    var h = document.createElement("div");
+    h.textContent = "AYARLAR";
+    h.style.cssText = "font:800 12px ui-monospace,monospace;letter-spacing:.14em;color:#6f6c78;margin-bottom:6px";
+    pane.appendChild(h);
+
+    row("Her ezilmede", chips("spawnPerCrush", [{ v: 2, label: "2 top" }, { v: 3, label: "3 top" }, { v: 4, label: "4 top" }]));
+    row("Top boyutu", slider("ballR", 3, 14, 0.5, function (v) { return Math.round(v) + "px"; }));
+    row("Yerçekimi", slider("gravityY", 0, 1250, 50, function (v) { return Math.round(v); }));
+    row("Zıplama", slider("restitution", 0.1, 0.95, 0.05, function (v) { return v.toFixed(2); }));
+    row("Makine hızı", slider("pressSpeed", 0.06, 0.6, 0.02, function (v) { return (v / 0.22).toFixed(2) + "x"; }));
+    row("Top stili", chips("ballStyle", [{ v: "glossy", label: "Parlak" }, { v: "flat", label: "Düz" }, { v: "neon", label: "Neon" }]));
+    row("Top sayısı", chips("startBalls", [{ v: 24, label: "24" }, { v: 40, label: "40" }, { v: 70, label: "70" }]));
+
+    // kapat / sıfırla
+    var foot = document.createElement("div");
+    foot.style.cssText = "display:flex;gap:8px;margin-top:14px";
+    var rst = document.createElement("button");
+    rst.textContent = "Sıfırla";
+    rst.style.cssText = "flex:1;border:1px solid rgba(255,255,255,.15);background:transparent;color:#ccc;" +
+      "border-radius:11px;padding:11px;font-family:inherit;font-size:13px;font-weight:600";
+    rst.addEventListener("click", function () { newEngine(); openPane(false); });
+    var close = document.createElement("button");
+    close.textContent = "Kapat";
+    close.style.cssText = "flex:1;border:1px solid rgba(232,180,100,.4);background:rgba(232,180,100,.14);color:#f0d9a8;" +
+      "border-radius:11px;padding:11px;font-family:inherit;font-size:13px;font-weight:700";
+    close.addEventListener("click", function () { openPane(false); });
+    foot.appendChild(rst); foot.appendChild(close);
+    pane.appendChild(foot);
+
+    function openPane(on) {
+      pane.style.display = on ? "block" : "none";
+      btn.style.display = on ? "none" : "flex";
+      btn.style.alignItems = "center"; btn.style.justifyContent = "center";
+    }
+    btn.addEventListener("click", function () { openPane(true); });
+
+    var host = document.getElementById("app");
+    host.appendChild(btn); host.appendChild(pane);
   }
 
   function buildPicker() {
@@ -168,9 +284,13 @@
   function draw() {
     var A = eng.arena(), st = eng.stats(), i;
 
-    // 1) zemin
-    ctx.fillStyle = "#05050a";
+    // 1) zemin: derin siyah + sıcak vinyet
+    ctx.fillStyle = "#07070a";
     ctx.fillRect(0, 0, W, H);
+    var vg = ctx.createRadialGradient(W / 2, H * 0.48, A.r * 0.2, W / 2, H * 0.48, A.r * 2.1);
+    vg.addColorStop(0, "rgba(60,38,14,.30)");
+    vg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 
     // 2) arka plandaki bulanık dev toplar
     for (i = 0; i < ghosts.length; i++) {
@@ -182,15 +302,60 @@
       ctx.beginPath(); ctx.arc(gh.x, gh.y, gh.r, 0, 6.2832); ctx.fill();
     }
 
-    // 3) arena gövdesi + ince beyaz halka
-    var ag = ctx.createRadialGradient(A.cx, A.cy - A.r * 0.3, A.r * 0.05, A.cx, A.cy, A.r);
-    ag.addColorStop(0, "rgba(22,24,38,.9)");
-    ag.addColorStop(1, "rgba(9,9,16,.94)");
-    ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r, 0, 6.2832);
+    // 3) arena: metalik çember (dış halka + iç gölge + perçinler)
+    var ringW = A.r * 0.085;
+    // iç zemin
+    var ag = ctx.createRadialGradient(A.cx, A.cy - A.r * 0.35, A.r * 0.05, A.cx, A.cy, A.r);
+    ag.addColorStop(0, "rgba(28,26,28,.97)");
+    ag.addColorStop(0.72, "rgba(14,13,15,.98)");
+    ag.addColorStop(1, "rgba(6,6,8,1)");
+    ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r - ringW * 0.4, 0, 6.2832);
     ctx.fillStyle = ag; ctx.fill();
-    ctx.lineWidth = Math.max(1.4, A.r * 0.011);
-    ctx.strokeStyle = "rgba(255,255,255,.86)";
-    ctx.stroke();
+
+    // metal çember: açısal gradyan (fırçalanmış çelik)
+    var metal = ctx.createConicGradient ? ctx.createConicGradient(0.4, A.cx, A.cy) : null;
+    if (metal) {
+      metal.addColorStop(0.00, "#6b6a6d");
+      metal.addColorStop(0.12, "#d7d5d0");
+      metal.addColorStop(0.25, "#8a888c");
+      metal.addColorStop(0.38, "#e6e3dc");
+      metal.addColorStop(0.50, "#77767a");
+      metal.addColorStop(0.63, "#cfcdc8");
+      metal.addColorStop(0.75, "#7f7d81");
+      metal.addColorStop(0.88, "#ddd9d2");
+      metal.addColorStop(1.00, "#6b6a6d");
+      ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r - ringW * 0.5, 0, 6.2832);
+      ctx.lineWidth = ringW; ctx.strokeStyle = metal; ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r - ringW * 0.5, 0, 6.2832);
+      ctx.lineWidth = ringW; ctx.strokeStyle = "#b9b6b0"; ctx.stroke();
+    }
+    // çember kenarı: dış koyu çizgi + iç açık çizgi
+    ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r, 0, 6.2832);
+    ctx.lineWidth = Math.max(1, A.r * 0.008); ctx.strokeStyle = "rgba(0,0,0,.9)"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r - ringW, 0, 6.2832);
+    ctx.lineWidth = Math.max(1, A.r * 0.006); ctx.strokeStyle = "rgba(255,250,240,.25)"; ctx.stroke();
+    // iç gölge (toplar çemberin içinde dursun)
+    var inner = ctx.createRadialGradient(A.cx, A.cy, A.r * 0.72, A.cx, A.cy, A.r - ringW);
+    inner.addColorStop(0, "rgba(0,0,0,0)");
+    inner.addColorStop(1, "rgba(0,0,0,.55)");
+    ctx.beginPath(); ctx.arc(A.cx, A.cy, A.r - ringW, 0, 6.2832);
+    ctx.fillStyle = inner; ctx.fill();
+
+    // perçinler
+    var rivets = Math.max(16, Math.round(A.r / 9));
+    for (var ri = 0; ri < rivets; ri++) {
+      var ra = (ri / rivets) * 6.2832;
+      var rx = A.cx + Math.cos(ra) * (A.r - ringW * 0.5);
+      var ry = A.cy + Math.sin(ra) * (A.r - ringW * 0.5);
+      var rr2 = Math.max(2.2, ringW * 0.20);
+      ctx.beginPath(); ctx.arc(rx, ry, rr2, 0, 6.2832);
+      ctx.fillStyle = "#f2eee6"; ctx.fill();
+      ctx.beginPath(); ctx.arc(rx, ry, rr2 * 0.62, 0, 6.2832);
+      ctx.fillStyle = "rgba(120,116,110,.55)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(rx - rr2 * 0.22, ry - rr2 * 0.26, rr2 * 0.24, 0, 6.2832);
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill();
+    }
 
     // 4) ezilme anı halkaları (kıvılcımdan önce, arkada)
     for (i = 0; i < flashes.length; i++) {
@@ -214,22 +379,33 @@
       ctx.rotate(ang);
       var sx = b.squash > 0 ? b.sqx : 1, sy = b.squash > 0 ? b.sqy : 1;
       ctx.scale(sx, sy);
-      ctx.shadowColor = "hsla(" + b.hue + ",100%,60%,.85)";
-      ctx.shadowBlur = b.r * 2.2;
-      var bg = ctx.createRadialGradient(-b.r * 0.32, -b.r * 0.34, b.r * 0.1, 0, 0, b.r);
-      bg.addColorStop(0, "hsl(" + b.hue + ",100%,82%)");
-      bg.addColorStop(0.55, "hsl(" + b.hue + ",100%,62%)");
-      bg.addColorStop(1, "hsl(" + b.hue + ",98%,46%)");
-      ctx.fillStyle = bg;
+      var style = eng.P.ballStyle || "glossy";
+      if (style === "glossy") {
+        ctx.shadowColor = "hsla(" + b.hue + ",100%,60%,.7)";
+        ctx.shadowBlur = b.r * 1.6;
+        var bg = ctx.createRadialGradient(-b.r * 0.34, -b.r * 0.36, b.r * 0.08, 0, 0, b.r);
+        bg.addColorStop(0, "hsl(" + b.hue + ",100%,88%)");
+        bg.addColorStop(0.5, "hsl(" + b.hue + ",98%,64%)");
+        bg.addColorStop(1, "hsl(" + b.hue + ",95%,44%)");
+        ctx.fillStyle = bg;
+      } else if (style === "flat") {
+        ctx.fillStyle = "hsl(" + b.hue + ",92%,58%)";
+      } else { // neon
+        ctx.shadowColor = "hsla(" + b.hue + ",100%,62%,.95)";
+        ctx.shadowBlur = b.r * 2.6;
+        ctx.fillStyle = "hsl(" + b.hue + ",100%,60%)";
+      }
       ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 6.2832); ctx.fill();
       ctx.shadowBlur = 0;
       // dış çizgi: neon his
       ctx.beginPath(); ctx.arc(0, 0, b.r - 0.4, 0, 6.2832);
       ctx.strokeStyle = "hsla(" + b.hue + ",100%,86%,.35)"; ctx.lineWidth = 0.9; ctx.stroke();
-      // parlama
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(255,255,255,.5)";
-      ctx.arc(-b.r * 0.34, -b.r * 0.38, b.r * 0.26, 0, 6.2832); ctx.fill();
+      // parlama (sadece glossy)
+      if (style === "glossy") {
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255,.62)";
+        ctx.arc(-b.r * 0.34, -b.r * 0.38, b.r * 0.28, 0, 6.2832); ctx.fill();
+      }
       ctx.restore();
     }
 
