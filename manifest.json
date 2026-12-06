@@ -1,0 +1,23 @@
+{
+  "name": "Kodla Render · Viral İçerik Örnekleri",
+  "short_name": "Kodla Render",
+  "description": "Kodla render edilen 10 viral içerik konseptinin çalışan örnekleri.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06060b",
+  "theme_color": "#06060b",
+  "categories": ["education", "entertainment", "design"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kaçış Simülasyonu", "url": "./render.html?id=kacis" },
+    { "name": "Fraktal Zoom", "url": "./render.html?id=fraktal" }
+  ]
+}
