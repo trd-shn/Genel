@@ -1,12 +1,13 @@
 /* Service worker — çevrimdışı çalışma + PWA kurulabilirliği.
    Strateji: ağ önce, başarısızsa önbellek (galeri her zaman taze kalsın). */
-const CACHE = "merkez-v6";
+const CACHE = "merkez-v7";
 const CORE = [
   "./",
   "./index.html",
   "./arsiv/galeri-eski.html",
   "./arsiv/test-eski.html",
   "./render.html",
+  "./apps/ezme-machines.js",
   "./apps/ezme-engine.js",
   "./apps/ezme.js",
   "./assets/engine.js",

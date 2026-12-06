@@ -12,6 +12,7 @@
   function init(container) {
     cv = document.getElementById("cv");
     ctx = cv.getContext("2d");
+    buildPicker();
     resize();
     window.addEventListener("resize", resize);
     newEngine();
@@ -24,13 +25,47 @@
       destroy: function () {
         cancelAnimationFrame(raf); raf = 0;
         window.removeEventListener("resize", resize);
+        var bar = document.getElementById("mch"); if (bar) bar.remove();
         eng = null;
       }
     };
   }
 
+  var currentMachine = "c-press";
+
   function newEngine() {
-    eng = window.EzmeEngine.create({ w: W, h: H, seed: (Math.random() * 1e9) | 0 });
+    eng = window.EzmeEngine.create({ w: W, h: H, seed: (Math.random() * 1e9) | 0, machine: currentMachine });
+  }
+
+  function buildPicker() {
+    if (!window.EzmeMachines) return;
+    var old = document.getElementById("mch");
+    if (old) old.remove();
+    var bar = document.createElement("div");
+    bar.id = "mch";
+    bar.style.cssText = "position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);z-index:5;" +
+      "display:flex;gap:7px;overflow-x:auto;padding:2px 14px 8px;scrollbar-width:none";
+    window.EzmeMachines.ids.forEach(function (id) {
+      var m = window.EzmeMachines.get(id);
+      var b = document.createElement("button");
+      b.textContent = m.name;
+      b.dataset.id = id;
+      b.style.cssText = "flex:0 0 auto;border:1px solid rgba(255,255,255,.16);background:rgba(12,12,20,.72);" +
+        "backdrop-filter:blur(10px);color:#cfcfe2;border-radius:99px;padding:7px 12px;font:600 12px/1 inherit;" +
+        "font-family:inherit;white-space:nowrap";
+      if (id === currentMachine) { b.style.borderColor = "rgba(126,240,255,.6)"; b.style.color = "#7ef0ff"; }
+      b.addEventListener("click", function () {
+        currentMachine = id;
+        newEngine();
+        Array.prototype.forEach.call(bar.children, function (c) {
+          var on = c.dataset.id === id;
+          c.style.borderColor = on ? "rgba(126,240,255,.6)" : "rgba(255,255,255,.16)";
+          c.style.color = on ? "#7ef0ff" : "#cfcfe2";
+        });
+      });
+      bar.appendChild(b);
+    });
+    document.getElementById("app").appendChild(bar);
   }
 
   function resize() {
@@ -93,18 +128,39 @@
       ctx.fill();
     }
 
-    // pres bloğu
-    var r = eng.pads()[0];
+    // makine
+    var mst = eng.machineState();
     ctx.save();
-    ctx.shadowColor = "rgba(255,120,180,.55)"; ctx.shadowBlur = 22;
-    ctx.beginPath();
-    ctx.fillStyle = r.down ? "#ff5c8a" : "#b8b8d0";
-    ctx.arc(r.x, r.y, r.r, 0, 6.2832);
-    ctx.fill();
+    ctx.shadowColor = "rgba(255,120,180,.45)"; ctx.shadowBlur = 18;
+    (mst.parts || []).forEach(function (pt) {
+      var g = pt.geom; if (!g) return;
+      ctx.beginPath();
+      if (g.kind === "c") ctx.arc(g.cx, g.cy, g.r, 0, 6.2832);
+      else if (g.kind === "rr") {
+        var x = g.cx - g.hw, y = g.cy - g.hh, w2 = g.hw * 2, h2 = g.hh * 2, rad = Math.min(g.r || 0, g.hw, g.hh);
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w2, y, x + w2, y + h2, rad);
+        ctx.arcTo(x + w2, y + h2, x, y + h2, rad);
+        ctx.arcTo(x, y + h2, x, y, rad);
+        ctx.arcTo(x, y, x + w2, y, rad);
+        ctx.closePath();
+      } else if (g.kind === "line") {
+        ctx.lineWidth = g.w * 2; ctx.lineCap = "round";
+        ctx.strokeStyle = mst.down ? "#ff5c8a" : "#b8b8d0";
+        ctx.moveTo(g.x0, g.y0); ctx.lineTo(g.x1, g.y1); ctx.stroke();
+        return;
+      } else if (g.kind === "hook") {
+        ctx.lineWidth = g.w * 2; ctx.lineCap = "round";
+        ctx.strokeStyle = mst.down ? "#ff5c8a" : "#b8b8d0";
+        ctx.moveTo(g.x0, g.y0); ctx.lineTo(g.x1, g.y1);
+        ctx.lineTo(g.x1, g.y1 + (g.side || 1) * g.tip);
+        ctx.stroke();
+        return;
+      }
+      ctx.fillStyle = mst.down ? "#ff5c8a" : "#b8b8d0";
+      ctx.fill();
+    });
     ctx.restore();
-    ctx.beginPath();
-    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
-    ctx.arc(r.x, r.y, r.r * 0.62, 0, 6.2832); ctx.stroke();
 
     // HUD
     ctx.fillStyle = "rgba(255,255,255,.92)";

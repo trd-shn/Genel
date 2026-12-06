@@ -27,6 +27,13 @@ Kurulu uygulama (ana ekrana eklenmiş / standalone) **eski `start_url` HTML'ini 
 - **Kullanıcı adımı:** Chrome → adres çubuğunda `chrome://serviceworker-internals` → "Unregister" VEYA kurulu uygulamayı kaldırıp siteden yeniden kur. Sonrasında sağ üstteki ⟳ yeterli olacak.
 - Animasyonlu ekran görüntüsü "4 boş yuva" gösteriyorsa muhtemelen **eski HTML** çalışıyor; sürüm rozetine bak (v6 olmalı).
 
+## 0d. ÇOK MAKİNELİ MOTOR (parça 2a — tamam)
+- **`apps/ezme-machines.js`**: 6 makine, her biri SDF (imzalı mesafe) döndürür: `c-press, quad-smash, big-press, twin-sticks, revolver, hook-crush`. NexusBoxLab'ın 14 makinesinin mekaniği incelendi (listesi HANDOFF'ta); bunlar aynı mantıkla **kendi kodumuzla** yazıldı.
+- **Motor sözleşmesi:** `create({w,h,seed,machine})`; `setMachine(id)`, `machineState()`, `pads()`. Ezme kuralı: parça kapanıyorsa (down) ve SDF teması varsa top ezilir (top başına vuruş başına 1 kez).
+- **Test:** `node tools/test-ezme.js` → **32/32** (6 makine × ezme/büyüme/NaN-kaçış + fizik/determinizm/performans).
+- **Arayüz:** uygulama içinde üstte makine seçici çubuk; seçince motor sıfırdan kurulur.
+- **BUILD v7** (sürüm rozetinde görünür).
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 

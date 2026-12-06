@@ -9,7 +9,10 @@ const vm = require("vm");
 const sandbox = { console, Math, Map, performance: { now: () => Date.now() } };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(path.resolve(__dirname, "../apps/ezme-engine.js"), "utf8"), sandbox);
+// makine katmanı önce yüklenir (motor onsuz ezme yapmaz)
+for (const f of ["../apps/ezme-machines.js", "../apps/ezme-engine.js"]) {
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname, f), "utf8"), sandbox, { filename: f });
+}
 
 let pass = 0, fail = 0;
 function ok(name, cond, extra) {
@@ -23,7 +26,7 @@ function run(eng, seconds, dt = 1 / 120) {
 }
 
 console.log("\n1) Kurulum");
-const eng = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 7 });
+const eng = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 7, machine: "c-press" });
 let s = eng.stats();
 ok("başlangıç top sayısı 26", s.balls === 26, "bulunan " + s.balls);
 ok("arena yarıçapı > 0", eng.arena().r > 50, "r=" + eng.arena().r);
@@ -43,7 +46,7 @@ ok("hiç NaN/Infinity yok", NaNcount === 0, NaNcount + " top");
 ok("hiç top arenadan kaçmadı", escaped === 0, escaped + " kaçış");
 
 console.log("\n3) Toplar birbirinin içine girmemeli (10 sn sonra)");
-const eng2 = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 11 });
+const eng2 = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 11, machine: "c-press" });
 run(eng2, 10);
 let overlapBad = 0;
 // yeni doğan toplar aynı noktada başlar; yerleşmiş (0,5 sn+) toplara bakılır
@@ -58,7 +61,7 @@ for (let i = 0; i < list.length; i++) {
 ok("ciddi üst üste binme yok (<%45)", overlapBad <= 2, overlapBad + " çift");
 
 console.log("\n4) Ezilme ve çoğalma");
-const eng3 = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 3 });
+const eng3 = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 3, machine: "c-press" });
 const before = eng3.stats().balls;
 run(eng3, 12);
 const after = eng3.stats();
@@ -94,6 +97,24 @@ console.log("\n7) reset() temiz çalışıyor");
 engP.reset(1);
 ok("reset sonrası top=26", engP.stats().balls === 26, "balls=" + engP.stats().balls);
 ok("reset sonrası ezilme=0", engP.stats().crushed === 0);
+
+console.log("\n8) Tüm makineler çalışıyor (20 sn)");
+const ids = sandbox.window.EzmeMachines.ids;
+for (const id of ids) {
+  const e = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 5, machine: id });
+  run(e, 20);
+  const s2 = e.stats();
+  ok(id + " ezme yapıyor", s2.crushed > 0, "crushed=" + s2.crushed);
+  ok(id + " top sayısı büyüyor", s2.balls > 26, "balls=" + s2.balls);
+  let esc = 0, bad2 = 0;
+  const A = e.arena();
+  for (const b of e.balls) {
+    if (!b.alive) continue;
+    if (!isFinite(b.x) || !isFinite(b.y)) bad2++;
+    if (Math.hypot(b.x - A.cx, b.y - A.cy) > A.r + b.r + 1) esc++;
+  }
+  ok(id + " NaN yok, kaçış yok", bad2 === 0 && esc === 0, "nan=" + bad2 + " esc=" + esc);
+}
 
 console.log("\n" + (fail ? "SONUÇ: " + pass + " geçti, " + fail + " KALDI" : "SONUÇ: tüm testler geçti (" + pass + ")"));
 process.exit(fail ? 1 : 0);
