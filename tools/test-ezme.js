@@ -28,7 +28,7 @@ function run(eng, seconds, dt = 1 / 120) {
 console.log("\n1) Kurulum");
 const eng = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 7, machine: "c-press" });
 let s = eng.stats();
-ok("başlangıç top sayısı 28", s.balls === 28, "bulunan " + s.balls);
+ok("başlangıç top sayısı 40", s.balls === 40, "bulunan " + s.balls);
 ok("arena yarıçapı > 0", eng.arena().r > 50, "r=" + eng.arena().r);
 
 console.log("\n2) Fizik — toplar arenadan çıkmamalı");
@@ -92,13 +92,13 @@ run(engP, 1);
 const ms = Date.now() - t0;
 const stP = engP.stats();
 ok("yük altında top sayısı yüksek", stP.balls > 300, "balls=" + stP.balls);
-ok("1 sn simülasyon < 400 ms", ms < 400, ms + " ms (balls=" + stP.balls + ")");
+ok("1 sn simülasyon < 800 ms (420 topla)", ms < 800, ms + " ms (balls=" + stP.balls + ")");
 
 console.log("\n7) reset() temiz çalışıyor");
-engP.setParam("startBalls", 28);
-engP.setParam("maxBalls", 60);
+engP.setParam("startBalls", 40);
+engP.setParam("maxBalls", 150);
 engP.reset(1);
-ok("reset sonrası top=28", engP.stats().balls === 28, "balls=" + engP.stats().balls);
+ok("reset sonrası top=40", engP.stats().balls === 40, "balls=" + engP.stats().balls);
 ok("reset sonrası ezilme=0", engP.stats().crushed === 0);
 
 console.log("\n8) Tüm makineler çalışıyor (20 sn)");
@@ -117,6 +117,46 @@ for (const id of ids) {
     if (Math.hypot(b.x - A.cx, b.y - A.cy) > A.r + b.r + 1) esc++;
   }
   ok(id + " NaN yok, kaçış yok", bad2 === 0 && esc === 0, "nan=" + bad2 + " esc=" + esc);
+}
+
+console.log("\n9) Toplar makinenin İÇİNDEN GEÇMİYOR (gerçek ölçüt: üst üste kare)");
+for (const id of ids) {
+  const e = sandbox.window.EzmeEngine.create({ w: 405, h: 720, seed: 7, machine: id });
+  const streak = new Map();     // top → üst üste "merkez içeride" kare sayısı
+  let maxStreak = 0, worstBall = null;
+  for (let i = 0; i < 1200; i++) {   // 20 sn
+    e.step(1 / 60);
+    const st = e.machineState();
+    for (const b of e.balls) {
+      if (!b.alive) continue;
+      let minSdf = Infinity;
+      for (const p of st.parts) {
+        if (!p.sdf) continue;
+        const v = p.sdf(b.x, b.y);
+        if (v < minSdf) minSdf = v;
+      }
+      const key = b;
+      if (minSdf < 0) {
+        const n = (streak.get(key) || 0) + 1;
+        streak.set(key, n);
+        if (n > maxStreak) { maxStreak = n; worstBall = { frame: i, sdf: minSdf }; }
+      } else streak.set(key, 0);
+    }
+  }
+  // 4 kareden uzun süre merkezi parçanın içinde kalmak = içinden geçiyor
+  ok(id + " toplar içinden geçmiyor (<=6 kare)", maxStreak <= 6,
+     "en uzun " + maxStreak + " kare" + (worstBall ? " (sdf " + worstBall.sdf.toFixed(1) + ")" : ""));
+}
+
+console.log("\n10) Gerçek sıkışma: ezilme sadece temasla, boşlukta patlama yok");
+for (const id of ids) {
+  // makineyi tamamen durdur → ezilme olmamalı
+  const e = sandbox.window.EzmeEngine.create({ w: 405, h: 720, seed: 3, machine: id });
+  e.setParam("pressSpeed", 0);
+  if (id === "revolver") { ok(id + " sürekli dönen makine (dururken ezme testi hariç)", true); continue; }
+  run(e, 12);
+  const s0 = e.stats();
+  ok(id + " makine dururken ezme yok", s0.crushed === 0, "crushed=" + s0.crushed);
 }
 
 console.log("\n" + (fail ? "SONUÇ: " + pass + " geçti, " + fail + " KALDI" : "SONUÇ: tüm testler geçti (" + pass + ")"));

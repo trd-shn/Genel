@@ -41,6 +41,22 @@ Kurulu uygulama (ana ekrana eklenmiş / standalone) **eski `start_url` HTML'ini 
 **GÖRSEL DOĞRULAMA (kritik yeni araç):** `node tools/preview.js <makine> <sn> <png>` → @napi-rs/canvas ile uygulamayı Node'da çalıştırır, gerçek kare üretir. Ben bu PNG'yi görebiliyorum. Bu olmadan bir daha yayın yok.
 **Video izleme:** `python3 tools/frames.py <video> --n 9` → kare çıkarır (Drive'daki kaydı görmek için).
 
+## 0f. SIKIŞMA FİZİĞİ + GÖRSEL ONAY (BUILD v9)
+**Kullanıcı şikâyeti:** "makinenin içinden geçiyor, sıkışmadan patlıyor". Doğruydu.
+**Ölçülen gerçek hatalar ve çözümleri:**
+1. **Makine parçaları arena duvarının dışına taşıyordu** → top duvar+pres arasında sıkışıp içeride kalıyordu. Tüm makineler arena içine alındı (`taşma < 1.5px` ölçülüyor).
+2. **Yanlış sınır kutusu elemesi** (`partBounds` hatalı) → top kontrol edilmeden geçiyordu. Eleme kaldırıldı.
+3. **Kopyalar presin yüzeyinde doğuyordu** → doğdukları yerde `resolveMachine` uygulanıyor, yüzeyin dışına doğuyor.
+4. **Ezilme yassılması makinenin altında kalıyordu** → `fx` listesi eklendi, ezilen top fizikten **anında** çıkıyor, yassılma presin ÜSTÜNE çiziliyor.
+5. **Ezme kuralı** (tek ve net): makine kapanırken (`kRate>0.005` veya `alwaysOn`/`down`) ve top kapanan parçanın yüzeyine `r*0.95` içine girdiyse **ezilir**; aksi hâlde sadece itilir.
+6. **Top-top itişi makinenin içine sokabiliyordu** → çarpışmadan sonra `resolveMachine` + duvar yeniden uygulanıyor.
+7. **Girdap (swirl/spin)** eklendi: toplar sürekli merkezden akar (referanstaki gibi); arena dolar (`maxBalls 190`, `growRate 4.5`).
+**Araçlar (kalıcı):**
+- `node tools/preview.js <makine> <sn> <png>` — tek kare
+- `node tools/filmstrip.js <makine> <sn> <png>` — 6 kareli film şeridi (HAREKET doğrulaması; tek kare yeterli değil)
+- `node tools/test-ezme.js` → **44/44** (fizik, sızıntı, gerçek sıkışma, performans, 6 makine)
+**Kural:** görsel onay (film şeridi) olmadan yayın yok.
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 

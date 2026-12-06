@@ -68,12 +68,12 @@
   MACHINES["c-press"] = {
     id: "c-press", name: "C-Press", desc: "İki C kol ortada kenetlenir",
     build: function (A) {
-      var Ra = A.r * 0.335, th = A.r * 0.068;
+      var Ra = A.r * 0.30, th = A.r * 0.065;
       return {
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
           var k = 0.5 - 0.5 * Math.cos(ph);
-          var gap = A.r * (0.60 - 0.42 * k);        // kolların merkezden uzaklığı
+          var gap = A.r * (0.46 - 0.42 * k);        // kolların merkezden uzaklığı
           var out = {
             down: Math.sin(ph) > 0,
             k: k,
@@ -98,8 +98,8 @@
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
           var k = 0.5 - 0.5 * Math.cos(ph);
-          var off = A.r * (0.82 - 0.55 * k);
-          var s = A.r * 0.27;
+          var s = A.r * 0.20;
+          var off = A.r * (0.66 - 0.44 * k);
           var d = A.r * 0.40;
           return {
             down: Math.sin(ph) > 0, k: k,
@@ -129,14 +129,14 @@
           var hh = A.r * 0.12;
           return {
             down: Math.sin(ph) > 0, k: k, bar: { y: y, x0: A.cx - half, x1: A.cx + half, hh: hh },
-            parts: [Object.assign(roundRect(A.cx, y, Math.max(half, A.r*0.30), hh, A.r * 0.06), { tag: "head", geom: { kind: "rr", cx: A.cx, cy: y, hw: Math.max(half, A.r*0.30), hh: hh, r: A.r * 0.06 }, closing: true })]
+            parts: [Object.assign(roundRect(A.cx, y, Math.max(A.r * 0.34, Math.min(half, A.r*0.70)), hh, A.r * 0.06), { tag: "head", geom: { kind: "rr", cx: A.cx, cy: y, hw: Math.max(A.r * 0.34, Math.min(half, A.r*0.70)), hh: hh, r: A.r * 0.06 }, closing: true })]
           };
         }
       };
     }
   };
 
-  /* 4) TWIN STICKS — iki çubuk yatay hareket eder, aralarında sıkıştırır */
+  /* 4) TWIN STICKS — iki yatay çubuk dikeyde kapanır, ortada sıkıştırır */
   MACHINES["twin-sticks"] = {
     id: "twin-sticks", name: "Twin Sticks", desc: "İki çubuk topları ortada sıkıştırır",
     build: function (A) {
@@ -144,13 +144,15 @@
         parts: function (t, P) {
           var ph = t * P.pressSpeed * Math.PI * 2;
           var k = 0.5 - 0.5 * Math.cos(ph);
-          var gap = A.r * (0.66 - 0.50 * k);
-          var hh = A.r * 0.52, w = A.r * 0.085;
+          var gap = A.r * (0.38 - 0.34 * k);      // çubuklar merkeze yaklaşır
+          var hw = A.r * 0.58, th = A.r * 0.085;
           return {
             down: Math.sin(ph) > 0, k: k,
             parts: [
-              Object.assign(roundRect(A.cx - gap - w, A.cy + A.r * 0.06, w, hh, w), { tag: "stickL", geom: { kind: "rr", cx: A.cx - gap - w, cy: A.cy, hw: w, hh: hh, r: w }, closing: true }),
-              Object.assign(roundRect(A.cx + gap + w, A.cy + A.r * 0.06, w, hh, w), { tag: "stickR", geom: { kind: "rr", cx: A.cx + gap + w, cy: A.cy, hw: w, hh: hh, r: w }, closing: true })
+              Object.assign(roundRect(A.cx, A.cy - gap, hw, th, th),
+                { tag: "barT", geom: { kind: "rr", cx: A.cx, cy: A.cy - gap, hw: hw, hh: th, r: th }, closing: true }),
+              Object.assign(roundRect(A.cx, A.cy + gap, hw, th, th),
+                { tag: "barB", geom: { kind: "rr", cx: A.cx, cy: A.cy + gap, hw: hw, hh: th, r: th }, closing: true })
             ]
           };
         }
@@ -192,7 +194,7 @@
               }
             });
           }
-          return { down: true, k: 0.5, parts: parts, spin: ang };
+          return { down: true, moving: true, alwaysOn: true, k: 0.5, parts: parts, spin: ang };
         }
       };
     }
@@ -210,12 +212,12 @@
           for (var s = 0; s < 2; s++) {
             (function (s) {
               var side = s === 0 ? -1 : 1;
-              var baseX = A.cx + side * A.r * 0.88;
+              var baseX = A.cx + side * A.r * 0.56;
               var y = A.cy;
-              var reach = A.r * (0.18 + 0.50 * k);   // uç merkeze yaklaşır ama geçmez
+              var reach = A.r * (0.12 + 0.66 * k);
               var hook = {
                 tag: "hook" + s, side: side, closing: true,
-                geom: { kind: "hook", x0: baseX, y0: y, x1: A.cx + side * (A.r - reach), y1: y, tip: A.r * 0.20, w: A.r * 0.055, side: side },
+                geom: { kind: "hook", x0: baseX, y0: y, x1: A.cx + side * (A.r - reach), y1: y, tip: A.r * 0.12, w: A.r * 0.055, side: side },
                 sdf: function (x, y2) {
                   // yatay kapsül + uçta daire
                   var x1 = baseX, x2 = A.cx + side * (A.r - reach);
@@ -223,12 +225,12 @@
                   var cx2 = x1 + (x2 - x1) * t2, cy2 = y;
                   var d = hyp(x - cx2, y2 - cy2) - A.r * 0.055;
                   // uç kanca
-                  var dd = hyp(x - x2, y2 - (y + side * A.r * 0.16)) - A.r * 0.17;
+                  var dd = hyp(x - x2, y2 - (y - A.r * 0.12)) - A.r * 0.12;
                   return Math.min(d, dd);
                 },
                 dir: function (x, y2) {
                   var x2 = A.cx + side * (A.r - reach);
-                  var nx = x - x2, ny = y2 - (y + side * A.r * 0.16), d2 = hyp(nx, ny);
+                  var nx = x - x2, ny = y2 - (y - A.r * 0.14), d2 = hyp(nx, ny);
                   if (d2 < A.r * 0.24) return [nx / (d2 || 1), ny / (d2 || 1)];
                   var cy2 = y, dy = y2 - cy2, d = Math.abs(dy) || 1;
                   return [0, dy / d];
