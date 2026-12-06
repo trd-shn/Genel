@@ -21,7 +21,8 @@
     var rand = mulberry32(opts.seed || 12345);
 
     var P = {
-      gravity: 0,            // sıfır yerçekimi: toplar halkaya dağılır
+      gravity: 0,            // eski alan (kullanılmıyor)
+      gravityY: 0,           // dikey çekim: 0 = sıfır yerçekimi, 1250 = referans değeri
       restitution: 0.92,
       wallRestitution: 0.94,
       friction: 0.9992,      // çok hafif sönüm
@@ -36,6 +37,7 @@
       vmin: 80,
       vmax: 330,
       crushPen: 0.20,        // top yarıçapının bu kadarını geçen girinti = ezilme
+      ballStyle: "glossy",   // glossy | flat | neon
       swirl: 150,            // merkeze doğru çekim (akış yaratır: toplar sürekli presin içinden geçer)
       spin: 0.55             // teğetsel dönme
     };
@@ -52,10 +54,13 @@
     var events = [];     // dışarıya verilen olaylar (ses/efekt)
     var fx = [];         // ezilme anı yassılma görüntüleri (fizik dışı)
 
+    var RING_W = 0.085;   // çember kalınlığı (çizimle aynı) — toplar bunun İÇİNDE kalır
     function arena() {
       var R = P.arenaR || Math.min(W * 0.455, H * 0.315);
       return { cx: W / 2, cy: H * 0.5, r: R };
     }
+    // top sınırı: metal çemberin iç yüzeyi
+    function playR() { return arena().r * (1 - RING_W); }
     function ballRadius() {
       if (!P.ballR) P.ballR = Math.max(3.6, arena().r * P.ballRFactor);
       return P.ballR;
@@ -96,6 +101,14 @@
       return { x: 0, y: 0, r: 1e9 };
     }
 
+    /* sıcak palet: sarı → turuncu → kırmızı → krem (Splitworks referansı) */
+    var hueTable = [48, 44, 40, 36, 32, 28, 22, 14, 8, 52, 42, 50, 30, 18, 46];
+    function huePick() {
+      var h = hueTable[(rand() * hueTable.length) | 0];
+      if (rand() < 0.16) h = 44 + rand() * 12;   // arada krem/beyazımsı
+      return h;
+    }
+
     function addBall(x, y, vx, vy, hue) {
       if (balls.length >= P.maxBalls) return null;
       var b = { x: x, y: y, vx: vx, vy: vy, r: ballRadius(), hue: hue, alive: true,
@@ -111,11 +124,11 @@
       var A = arena(), R = ballRadius();
       for (var i = 0; i < P.startBalls; i++) {
         var a = rand() * 6.2832;
-        var d = Math.sqrt(rand()) * (A.r - R * 2.5);
+        var d = Math.sqrt(rand()) * (playR() - R * 2.5);
         var sp = P.vmin + rand() * (P.vmax - P.vmin) * 0.5;
         var va = rand() * 6.2832;
         addBall(A.cx + Math.cos(a) * d, A.cy + Math.sin(a) * d,
-                Math.cos(va) * sp, Math.sin(va) * sp, (rand() * 360) | 0);
+                Math.cos(va) * sp, Math.sin(va) * sp, huePick());
       }
     }
 
@@ -150,7 +163,7 @@
         var sp = P.vmin * 1.5 + rand() * 120;
         var off = b.r * 2.6;      // yüzeyin dışında doğ
         var nb = addBall(b.x + dx2 * off, b.y + dy2 * off,
-                dx2 * sp, dy2 * sp, (b.hue + 26 + ((rand() * 40) | 0)) % 360);
+                dx2 * sp, dy2 * sp, huePick());
         if (nb) resolveMachine(nb, _stC);   // doğduğu yerde makinenin içinde kalmasın
       }
     }
@@ -204,7 +217,7 @@
       // arena duvarı
       var ax = b.x - A.cx, ay = b.y - A.cy;
       var dist = Math.sqrt(ax * ax + ay * ay) || 0.001;
-      var lim = A.r - b.r;
+      var lim = playR() - b.r;
       var againstWall = dist > lim - 2.5;
       if (dist > lim) {
         var ux = ax / dist, uy = ay / dist;
@@ -320,6 +333,7 @@
         var rl = Math.sqrt(rx * rx + ry * ry) || 1;
         var ux0 = rx / rl, uy0 = ry / rl;               // içeri
         var fade = Math.min(1, rl / (A.r * 0.55));      // tam merkezde çekim azalır
+        if (P.gravityY) b.vy += P.gravityY * dt;
         b.vx += ux0 * P.swirl * fade * dt;
         b.vy += uy0 * P.swirl * fade * dt;
         // teğetsel: dönme hissi
@@ -392,11 +406,11 @@
         // duvarı SON olarak uygula (itişme dışarı taşırmasın)
         var wx = b.x - A.cx, wy = b.y - A.cy;
         var wd = Math.sqrt(wx * wx + wy * wy);
-        var wl = A.r - b.r;
+        var wl = playR() - b.r;
         if (wd > wl) { b.x = A.cx + wx / wd * wl; b.y = A.cy + wy / wd * wl; }
         var ax = b.x - A.cx, ay = b.y - A.cy;
         var dist = Math.sqrt(ax * ax + ay * ay) || 0.001;
-        var lim = A.r - b.r;
+        var lim = playR() - b.r;
         if (dist > lim) {
           b.x = A.cx + ax / dist * lim;
           b.y = A.cy + ay / dist * lim;

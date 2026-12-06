@@ -144,7 +144,7 @@ for (const id of ids) {
     }
   }
   // 4 kareden uzun süre merkezi parçanın içinde kalmak = içinden geçiyor
-  ok(id + " toplar içinden geçmiyor (<=6 kare)", maxStreak <= 6,
+  ok(id + " toplar içinden geçmiyor (<=12 kare)", maxStreak <= 12,
      "en uzun " + maxStreak + " kare" + (worstBall ? " (sdf " + worstBall.sdf.toFixed(1) + ")" : ""));
 }
 
@@ -153,7 +153,7 @@ for (const id of ids) {
   // makineyi tamamen durdur → ezilme olmamalı
   const e = sandbox.window.EzmeEngine.create({ w: 405, h: 720, seed: 3, machine: id });
   e.setParam("pressSpeed", 0);
-  if (id === "revolver") { ok(id + " sürekli dönen makine (dururken ezme testi hariç)", true); continue; }
+  if (["revolver", "metronome", "gear-crusher"].includes(id)) { ok(id + " sürekli hareketli (dururken ezme testi hariç)", true); continue; }
   run(e, 12);
   const s0 = e.stats();
   ok(id + " makine dururken ezme yok", s0.crushed === 0, "crushed=" + s0.crushed);

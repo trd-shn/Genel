@@ -57,6 +57,15 @@ Kurulu uygulama (ana ekrana eklenmiş / standalone) **eski `start_url` HTML'ini 
 - `node tools/test-ezme.js` → **44/44** (fizik, sızıntı, gerçek sıkışma, performans, 6 makine)
 **Kural:** görsel onay (film şeridi) olmadan yayın yok.
 
+## 0g. SPLITWORKS ÖZELLİK SETİ + SICAK PALET (BUILD v10)
+**Splitworks incelendi** (kapalı kaynak, oyunlar alınamaz; motor lisansı $129). Ama özellik listesi ve kurallar açık yazılmış → **aynı özellik seti kendi motorumuzda** kuruldu.
+**Görsel:** referans = perçinli **metal çember**, **sıcak palet** (sarı/turuncu/kırmızı/krem), derin siyah zemin + sıcak vinyet. Neon soğuk palet bırakıldı. Toplar artık **çemberin İÇİNDE** kalır (`playR() = arena.r * (1 - RING_W)`, çizimle aynı sabit).
+**10 makine:** c-press, quad-smash, big-press, twin-sticks, revolver, hook-crush, **guillotine, scissors, metronome, gear-crusher** (son 4'ü yeni).
+**AYAR PANELİ (parça 2 tamam):** ⚙ düğmesi → her ezilmede 2/3/4 top · top boyutu (3-14px) · yerçekimi (0-1250) · zıplama · makine hızı · top stili (parlak/düz/neon) · top sayısı · sıfırla/kapat.
+**Kritik hata yakalandı:** panel motor oluşmadan kuruluyordu (`eng` null) → tarayıcıda patlardı; `newEngine()` sonrasına alındı. Bu hata **test sayesinde** bulundu.
+**Testler:** `test-ezme.js` **64/64** · `test-panel.js` **12/12** (yeni) · `test-shell.js` 19/19.
+**Görsel onay:** `output/tum-makineler.png` (10 makine kontak sayfası), `output/serit-*.png` (film şeritleri).
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 
@@ -131,7 +140,7 @@ Bilinen: `fraktal` sahnesi yavaş (~13 dk tam set); `SCALE` sözlüğünde çöz
 - [x] Ana ekran 4 yuva (sarkaç kaldırıldı)
 - [x] Ezme motoru parça 1 + 14 test
 - [x] Kabuk: uygulamalar görünür + ⟳ yenile (uygulama içi) + güncelle (ana ekran)
-- [ ] Ezme parça 2: ayar paneli (top sayısı, pres hızı, arena boyu)
+- [x] Ezme parça 2: ayar paneli (⚙) — 12/12 test (top sayısı, pres hızı, arena boyu)
 - [ ] Ezme parça 3: makine çeşitleri, arena şekilleri, efekt/ses
 - [ ] Ezme parça 4: video kaydı (MediaRecorder) + genel ayarlar
 - [ ] Kalan 3 yuvaya yeni araçlar (kullanıcı söyleyecek)
