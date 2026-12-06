@@ -1,0 +1,92 @@
+# HANDOFF — Kodla Render projesi devir teslim dosyası
+
+> **Amaç:** Bu sohbet bozulsa bile başka bir sohbette / başka bir yapay zekâyla kesintisiz devam edebilmek.
+> **Son güncelleme:** 2026-12-06 · **Durum:** PWA tamamlandı, Pages deploy başarılı, TLS doğrulaması bekliyor.
+
+---
+
+## 1. Proje tek cümlede
+Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
+
+## 2. Depo ve yayın
+| | |
+|---|---|
+| Depo | `github.com/trd-shn/Genel` (public, admin erişimli) |
+| Yayın | GitHub Pages, `build_type=workflow` |
+| Adres | `https://trd-shn.github.io/Genel/` |
+| Deploy akışı | `.github/workflows/pages.yml` (push → main → deploy-pages) |
+| Son deploy | PR #3 sonrası **success** (run 47643209826) |
+
+## 3. Dosya haritası
+```
+index.html            galeri (giriş noktası) — 10 kart, CANLI/VİDEO/SABİT modları
+test.html             tarayıcıda kendi kendini test (gerçek canvas)
+render.html           tek sahne tam ekran; ?render=1 ile kare-kare API (window.__drawFrame)
+manifest.json         PWA manifest (tr, standalone, shortcuts)
+sw.js                 service worker — ağ-önce + önbellek, çevrimdışı çalışır
+icons/                192, 512, apple-touch-icon
+assets/engine.js      ortak çekirdek: seed, ease, etiket, vignette
+assets/scenes-a.js    1–5  (kacis, fraktal, ritim, veri, kaos)
+assets/scenes-b.js    6–10 (phyllo, yikim, olcek, akis, sdf)
+videos/*.mp4          10 sahnenin 6 sn / 1080×1920 örnekleri
+covers/*.jpg          kapak kareleri
+tools/render.py       mp4 üretici (numpy+pillow+ffmpeg); sahne başına try/except
+tools/check-scenes.js node ile 10/10 duman testi (mock canvas)
+tools/extract_shader.py  Mandelbrot + SDF matematiği (Python)
+.github/workflows/pages.yml  Pages deploy
+arastirma-viral-kod-icerik-2026.md (+ -sesli.mp3, ses/ bölümleri)
+PLAN.md               faz planı ve hata önleme kuralları
+```
+
+## 4. İçerik sıralaması (ölçümlere dayalı)
+| # | Konsept | Gerekçe (kanıt) |
+|---|---|---|
+| 1 | Kaçış simülasyonu | açık döngü + döngü + konuşmasız [B] |
+| 2 | Fraktal zoom | TikTok'ta 10,1M/2,5M beğeni, seri olmuş [C] |
+| 3 | Ritmik çarpışma | en yüksek yorum/duet potansiyeli [B] |
+| 4 | Bar chart race | kaydetme oranı yüksek referans [B] |
+| 5 | Kaos / sarkaç | beklenti ihlali = paylaşım [B] |
+| 6 | Phyllotaxis | animasyon beğeni oranı %8,4 [A] |
+| 7 | Yıkım | ilerleme-çubuğu etkisi [B] |
+| 8 | Ölçek şoku | kavrayış anı, ekran görüntüsü [C] |
+| 9 | Akış alanı | tavan 279K–433K [C] |
+| 10 | SDF | viral sinyal yok, estetik [C] |
+
+Anahtar ölçümler: yüzsüz video +%70 medyan izlenme; <40 karakter konuşma 123K vs 300+ karakter 68K; animasyon beğeni %8,4; AI etiketi −%32 etkileşim; ilk 3 sn'de %40–70 kayıp.
+
+## 5. Kronoloji (bu oturumda yapılanlar)
+1. Yazılı + sesli araştırma dokümanı (ilk taslak, sezgisel).
+2. Derin araştırma: Revid, Metricool, Content Labs, viral.app, BTK, Hyperiser → veriye dayalı 10'lu sıralama.
+3. Sesli sürüm üretildi; erkek ses → **sonra kadın ses (İstanbul Türkçesi)** ile yenilendi.
+4. `PLAN.md`: 6 faz + hata önleme kuralları.
+5. 10 sahne modüler olarak kodlandı; galeri, render, test sayfaları.
+6. `tools/render.py` ile 10 mp4 üretildi (10/10 başarı).
+7. Pages: build_type=workflow olduğu için 404 → `pages.yml` eklendi → deploy success.
+8. PWA: manifest + sw + ikonlar + kurulum düğmesi → PR #3 merge.
+
+## 6. Doğrulama komutları
+```bash
+node tools/check-scenes.js        # 10/10 sahne geçmeli
+python3 tools/render.py <id>      # tek sahne mp4 (id: kacis, fraktal, ...)
+python3 -m http.server 8000       # yerel önizleme
+```
+Bilinen: `fraktal` sahnesi yavaş (~13 dk tam set); `SCALE` sözlüğünde çözünürlüğü 0.62'ye düşürülmüş.
+
+## 7. Açık konular / bekleyenler
+- [ ] **TLS**: `trd-shn.github.io` adresine bu sandbox'tan TLS el sıkışması yapılamıyor (SSL_ERROR_SYSCALL, IPv4/IPv6). Deploy başarılı; sorun büyük olasılıkla sandbox ağı veya sertifika yayılımı. Kullanıcı tarayıcıdan teyit etmeli.
+- [ ] Manifest'in canlıda doğrulanması (`/manifest.json`, `/sw.js` HTTP 200).
+- [ ] "Uygulamayı indir" düğmesinin Chrome/Safari'de testi.
+- [ ] Kullanıcının 2–3 konsept seçimi → uzun (15–30 sn) + sesli/ses efektli gerçek videolar.
+- [ ] Ses: tüm yeni anlatımlar **voice-01 (kadın, tr-TR)** ile.
+
+## 8. Çalışma kuralları (kullanıcının talepleri)
+1. Kurulum gerektiren işlerde **önce bildir**, kullanıcının yapacağı adımları söyle.
+2. Sorun çıkarsa **en fazla 2 deneme**, sonra dur ve bildir.
+3. Üretim dışı araç/render kararlarını **kendin verme, sor**.
+4. **Kısa yaz**, ayrıntıyı **sesli** ver.
+5. Bağlamı zorlayan işi **bölerek** bitir.
+6. Bekleyen işleri **her mesajda ekrana yaz** (sesli söyleme).
+7. Her iş bitiminde **GitHub'a kaydet** (bu dosya güncel tutulmalı).
+
+## 9. Yeni oturumda ilk mesaj şablonu
+> "Genel reposunda HANDOFF.md ve PLAN.md'yi oku. Kurallar HANDOFF bölüm 8'de. Bekleyen işler bölüm 7'de. Sıradaki iş: <X>."
