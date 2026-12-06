@@ -20,6 +20,9 @@
 
   /* ---- ana ekran ---- */
   #home{position:fixed;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 34px) 22px 40px}
+  .ver{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:60;
+    font:600 10px/1 ui-monospace,Menlo,monospace;color:#5f5f7a;background:rgba(12,12,20,.7);
+    border:1px solid #202034;border-radius:6px;padding:4px 7px;letter-spacing:.04em}
   .head h1{font-size:34px;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
   .head p{margin:0;color:var(--dim);font-size:14px}
   .head{margin-bottom:26px}
@@ -91,6 +94,7 @@
 <body>
 
 <!-- ANA EKRAN -->
+<div class="ver" id="ver">sürüm ?</div>
 <button id="updateBtn" class="upd floating" title="Önbelleği temizle ve yenile">⟳</button>
 
 <div id="home">
@@ -115,6 +119,7 @@
 <script>
 /* ============ UYGULAMA KAYIT DEFTERİ ============ */
 window.APPS = window.APPS || [];
+window.BUILD = "v6";
 </script>
 <script src="apps/ezme-engine.js"></script>
 <script src="apps/ezme.js"></script>
@@ -199,6 +204,9 @@ for (let i = APPS.length + 1; i <= 4; i++) {
   window.addEventListener("popstate", function () {
     if (appEl.classList.contains("on")) closeApp();
   });
+
+  var verEl = document.getElementById("ver");
+  if (verEl) verEl.textContent = "sürüm " + (window.BUILD || "?") + " · " + window.APPS.length + " araç";
 
   buildHome();
 
