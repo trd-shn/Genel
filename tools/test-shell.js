@@ -16,8 +16,8 @@ function ok(name, cond, extra) {
 
 console.log("\n1) Script sırası");
 const iApps = html.indexOf('window.APPS = window.APPS || []');
-const iEngine = html.indexOf('src="apps/ezme-engine.js"');
-const iApp = html.indexOf('src="apps/ezme.js"');
+const iEngine = html.indexOf('src="apps/kristal-engine.js"');
+const iApp = html.indexOf('src="apps/kristal.js"');
 ok("APPS tanımı motor script'inden önce", iApps > -1 && iApps < iEngine, iApps + " vs " + iEngine);
 ok("motor, uygulamadan önce", iEngine > -1 && iEngine < iApp);
 ok("document.write kullanılmıyor", !html.includes("document.write"));
@@ -43,7 +43,7 @@ console.log("\n4) Araç kaydı (motor yüklenince)");
 const sb = { console, Math, Map, document: { getElementById: () => null } };
 sb.window = sb;
 vm.createContext(sb);
-for (const f of ["apps/ezme-engine.js", "apps/ezme.js"]) {
+for (const f of ["apps/kristal-engine.js", "apps/kristal.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sb, { filename: f });
 }
 const apps = sb.window.APPS || [];

@@ -57,6 +57,36 @@ Kurulu uygulama (ana ekrana eklenmiş / standalone) **eski `start_url` HTML'ini 
 - `node tools/test-ezme.js` → **44/44** (fizik, sızıntı, gerçek sıkışma, performans, 6 makine)
 **Kural:** görsel onay (film şeridi) olmadan yayın yok.
 
+## 0h. KRİSTAL — SIFIRDAN YENİ MOTOR (BUILD v11, 2026-12-06)
+
+**Neden:** Kullanıcı v10'u "tamamen çöp" buldu → motor sıfırdan yazıldı. Referans: `google_drive/diamond-roller-mill_seed39162_1080x1920.mp4` (7.45 sn, 1080×1920, 60fps).
+
+**Dosyalar (tek gerçek kaynak):**
+- `apps/kristal-engine.js` — fizik motoru, deterministik (`create({w,h,seed})`).
+- `apps/kristal.js` — çizim + kabuk kaydı (`id: "ezme"`, ad "Kristal").
+- `apps/kristal-engine.js` + `apps/kristal.js` `index.html`'de yükleniyor; eski `ezme-*.js` **`arsiv/v2-cember/`** altında (silinmedi).
+
+**Motor (ölçülen, seed 39162, 405×720):**
+| Özellik | Değer |
+|---|---|
+| Başlangıç taşı | 2 |
+| Halka kırılma | **~3.9 sn / ~516 taş** |
+| Ölçüm eğrisi | 0.5s:4 · 1s:15 · 2s:74 · 3s:223 · 4s:516 → **kırılma** |
+| Halka sonrası | taşlar ekrana saçılır (ekran kenarında seker, 0 taş dışarı kaçar) |
+| Döngü | kırılmadan **3.2 sn** sonra yeni tur otomatik başlar |
+| Taş | 5–6 kenarlı çokgen kristal, 5 renk (348/14/38/50/28), `stoneR .036` (≈6 px) |
+| Silindir | 2 dişli silindir, `rollerR .295`, `rollerX .300`, `rollerY .400`, 9 diş |
+
+**Akış kuralı (kritik):** taşlar halka içinde **boğaza doğru** çekilir (`feed 620`, `swirl 190`); boğaz bandında (`inThroatX && inThroatY`) silindir gövdeleri **itmez** → taş dişlilerin arasına girer → `crushHold .006` saniye temasta kalınca ezilir ve `splitInto` kadar çocuk **yukarı** fırlar (`born = t+0.30` koruması).
+
+**Görünüm:** siyah-kahve zemin, perçinli metal halka (`conicGradient`), 9 dişli turuncu göbekli silindirler, **Λ huni + turuncu-siyah tehlike şeritleri**, taşların altında kalan **dev sayaç**, üstte "Silindir **1.100** taşı parçalayabilir mi?" metni (ekrana sığdırılır).
+
+**Test:** `node tools/test-kristal.js` → kontak sayfası `output/kristal-kontak.png` + `output/kristal-son.jpg`. `node tools/test-shell.js` → 18/18.
+
+**Ayarlar paneli (`⚙`):** her ezilmede 2/3/4 · taş boyutu · yerçekimi · silindir hızı · zıplama · Sıfırla / Kapat.
+
+---
+
 ## 0g. SPLITWORKS ÖZELLİK SETİ + SICAK PALET (BUILD v10)
 **Splitworks incelendi** (kapalı kaynak, oyunlar alınamaz; motor lisansı $129). Ama özellik listesi ve kurallar açık yazılmış → **aynı özellik seti kendi motorumuzda** kuruldu.
 **Görsel:** referans = perçinli **metal çember**, **sıcak palet** (sarı/turuncu/kırmızı/krem), derin siyah zemin + sıcak vinyet. Neon soğuk palet bırakıldı. Toplar artık **çemberin İÇİNDE** kalır (`playR() = arena.r * (1 - RING_W)`, çizimle aynı sabit).
