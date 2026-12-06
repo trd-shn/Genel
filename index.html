@@ -119,7 +119,7 @@
 <script>
 /* ============ UYGULAMA KAYIT DEFTERİ ============ */
 window.APPS = window.APPS || [];
-window.BUILD = "v11";
+window.BUILD = "v12";
 </script>
 <script src="apps/kristal-engine.js"></script>
 <script src="apps/kristal.js"></script>
@@ -234,10 +234,20 @@ for (let i = APPS.length + 1; i <= 4; i++) {
     location.reload();
   });
 
-  // PWA
+  // PWA — eski sürüm önbellekte takılı kalmasın:
+  // her açılışta önbellek + kayıt temizlenir, sw yeniden kaydedilir.
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+    window.addEventListener("load", async function () {
+      try {
+        if ("caches" in window) {
+          var ks = await caches.keys();
+          await Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }
+        var regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+      } catch (e) {}
+      // önbelleksiz kayıt: yeni sw hemen devreye girsin
+      try { await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); } catch (e) {}
     });
   }
 })();
