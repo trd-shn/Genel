@@ -4,6 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Kodla Render · 10 Viral Konsept Örneği</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#06060b" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Kodla Render" />
+<meta name="description" content="Kodla render edilen 10 viral içerik konseptinin çalışan örnekleri." />
 <style>
   :root{
     --bg:#06060b; --panel:#0d0d16; --line:#1d1d2b; --txt:#ececf5; --dim:#8b8ba3;
@@ -23,6 +29,9 @@
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
   .chip{border:1px solid var(--line);background:#0b0b13;border-radius:999px;padding:6px 12px;font-size:12px;color:#c9c9dc}
   .chip b{color:var(--accent)}
+  .chip.install{cursor:pointer;border-color:rgba(126,240,255,.4);background:rgba(126,240,255,.1);
+    color:var(--accent);font-weight:700;font-family:inherit;font-size:12px}
+  .chip.install:hover{background:rgba(126,240,255,.18)}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
@@ -87,6 +96,7 @@
       biri hata verirse diğerleri ve menü çalışmaya devam eder.
     </p>
     <div class="chips">
+      <button id="install" class="chip install" hidden>⬇ Uygulamayı indir</button>
       <span class="chip">Sıralama: <b>ölçümlere göre</b></span>
       <span class="chip">Yüzsüz format: <b>+%70 medyan izlenme</b></span>
       <span class="chip">Animasyon beğeni oranı: <b>%8,4</b></span>
@@ -296,6 +306,43 @@
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 })();
+
+  // ---- PWA: service worker + kurulum ----
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function (e) {
+        console.warn("sw kaydı başarısız", e);
+      });
+    });
+  }
+  var installBtn = document.getElementById("install");
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (!deferred) {
+        installBtn.textContent = "Tarayıcı menüsünden yükle";
+        setTimeout(function () { installBtn.textContent = "⬇ Uygulamayı indir"; }, 4000);
+        return;
+      }
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; installBtn.hidden = true; });
+    });
+  }
+  window.addEventListener("appinstalled", function () { if (installBtn) installBtn.hidden = true; });
+  // iOS Safari: beforeinstallprompt yok — yönerge göster
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS && installBtn && !window.navigator.standalone) {
+    installBtn.hidden = false;
+    installBtn.addEventListener("click", function () {
+      installBtn.textContent = "Paylaş → Ana Ekrana Ekle";
+      setTimeout(function () { installBtn.textContent = "⬇ Uygulamayı indir"; }, 5000);
+    });
+  }
 </script>
 </body>
 </html>
