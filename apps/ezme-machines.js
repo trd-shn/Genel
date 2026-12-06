@@ -210,18 +210,18 @@
           for (var s = 0; s < 2; s++) {
             (function (s) {
               var side = s === 0 ? -1 : 1;
-              var baseX = A.cx + side * A.r * 0.95;
+              var baseX = A.cx + side * A.r * 0.88;
               var y = A.cy;
-              var reach = A.r * (0.34 + 0.66 * k);
+              var reach = A.r * (0.18 + 0.50 * k);   // uç merkeze yaklaşır ama geçmez
               var hook = {
                 tag: "hook" + s, side: side, closing: true,
-                geom: { kind: "hook", x0: baseX, y0: y, x1: A.cx + side * (A.r - reach), y1: y, tip: A.r * 0.16, w: A.r * 0.075, side: side },
+                geom: { kind: "hook", x0: baseX, y0: y, x1: A.cx + side * (A.r - reach), y1: y, tip: A.r * 0.20, w: A.r * 0.055, side: side },
                 sdf: function (x, y2) {
                   // yatay kapsül + uçta daire
                   var x1 = baseX, x2 = A.cx + side * (A.r - reach);
                   var t2 = Math.max(0, Math.min(1, (x - x1) / (x2 - x1)));
                   var cx2 = x1 + (x2 - x1) * t2, cy2 = y;
-                  var d = hyp(x - cx2, y2 - cy2) - A.r * 0.075;
+                  var d = hyp(x - cx2, y2 - cy2) - A.r * 0.055;
                   // uç kanca
                   var dd = hyp(x - x2, y2 - (y + side * A.r * 0.16)) - A.r * 0.17;
                   return Math.min(d, dd);
@@ -229,7 +229,7 @@
                 dir: function (x, y2) {
                   var x2 = A.cx + side * (A.r - reach);
                   var nx = x - x2, ny = y2 - (y + side * A.r * 0.16), d2 = hyp(nx, ny);
-                  if (d2 < A.r * 0.2) return [nx / (d2 || 1), ny / (d2 || 1)];
+                  if (d2 < A.r * 0.24) return [nx / (d2 || 1), ny / (d2 || 1)];
                   var cy2 = y, dy = y2 - cy2, d = Math.abs(dy) || 1;
                   return [0, dy / d];
                 }
