@@ -121,17 +121,17 @@
     for (var i = 0; i < ev.length; i++) {
       var e = ev[i];
       if (e.type !== "crush") continue;
-      var n = 9 + ((Math.random() * 4) | 0);
+      var n = 5 + ((Math.random() * 3) | 0);
       for (var j = 0; j < n; j++) {
         var a = Math.random() * 6.2832, s = 70 + Math.random() * 210;
         sparks.push({ x: e.x, y: e.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
-                      life: 0.42 + Math.random() * 0.34, max: 0.76,
+                      life: 0.30 + Math.random() * 0.22, max: 0.52,
                       hue: (e.hue + (Math.random() * 50 - 25) + 360) % 360, r: 1.2 + Math.random() * 1.5 });
       }
       flashes.push({ x: e.x, y: e.y, r: eng.ballRadius() * 0.8, life: 0.34, max: 0.34, hue: e.hue });
     }
     ev.length = 0;
-    if (sparks.length > 420) sparks.splice(0, sparks.length - 420);
+    if (sparks.length > 260) sparks.splice(0, sparks.length - 260);
     if (flashes.length > 60) flashes.splice(0, flashes.length - 60);
   }
 
@@ -271,6 +271,21 @@
       ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.stroke();
     });
     ctx.restore();
+
+    // 6.5) ezilme anı: yassılan top MAKİNENİN ÜSTÜNDE görünür
+    for (i = 0; i < eng.fx.length; i++) {
+      var q = eng.fx[i];
+      var t01 = 1 - q.life / q.max;              // 0 → 1
+      var sc = q.r * (1 + t01 * 0.55);
+      ctx.save();
+      ctx.translate(q.x, q.y);
+      ctx.rotate(q.ang);
+      ctx.scale(q.sqx * (1 + t01 * 0.7), q.sqy * (1 - t01 * 0.35));
+      ctx.beginPath();
+      ctx.fillStyle = "hsla(" + q.hue + ",100%," + (72 + t01 * 20) + "%," + (1 - t01 * 0.75) + ")";
+      ctx.arc(0, 0, sc, 0, 6.2832); ctx.fill();
+      ctx.restore();
+    }
 
     // 7) kıvılcımlar
     for (i = 0; i < sparks.length; i++) {
