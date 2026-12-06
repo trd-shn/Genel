@@ -1,6 +1,6 @@
 /* Service worker — çevrimdışı çalışma + PWA kurulabilirliği.
    Strateji: ağ önce, başarısızsa önbellek (galeri her zaman taze kalsın). */
-const CACHE = "merkez-v5";
+const CACHE = "merkez-v6";
 const CORE = [
   "./",
   "./index.html",
@@ -42,6 +42,18 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // HTML / navigasyon: her zaman ağdan al (güncellemeler anında görünsün)
+  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        return res;
+      }).catch(function () { return caches.match(req).then(function (h) { return h || caches.match("./index.html"); }); })
+    );
+    return;
+  }
 
   e.respondWith(
     fetch(req).then(function (res) {

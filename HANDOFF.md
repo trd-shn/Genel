@@ -21,6 +21,12 @@ Site artık **"Uygulama Merkezi"**: mobil uygulama emülatörü gibi çalışan 
 - **Kabuk sözleşmesi:** `init(container) -> {loop, start, pause, resume, reset, destroy}`; kayıt `window.APPS.push({...,ready:true,init})`
 - **Sıradaki parçalar:** (2) ayar paneli, (3) makine/arena/efekt çeşitleri, (4) ses, (5) video kaydı (ekran kaydı+MediaRecorder), (6) galeri/kaydetme.
 
+## 0c. KURULU PWA'YI GÜNCELLEME (önemli operasyonel not)
+Kurulu uygulama (ana ekrana eklenmiş / standalone) **eski `start_url` HTML'ini önbellekten** açabiliyor; yeni dağıtım otomatik gelmiyor.
+- **Düzeltmeler:** sw v6 → HTML istekleri her zaman ağdan (network-first); `window.BUILD` sürüm rozeti ekranda görünür (sol alt).
+- **Kullanıcı adımı:** Chrome → adres çubuğunda `chrome://serviceworker-internals` → "Unregister" VEYA kurulu uygulamayı kaldırıp siteden yeniden kur. Sonrasında sağ üstteki ⟳ yeterli olacak.
+- Animasyonlu ekran görüntüsü "4 boş yuva" gösteriyorsa muhtemelen **eski HTML** çalışıyor; sürüm rozetine bak (v6 olmalı).
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 
