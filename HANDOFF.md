@@ -34,6 +34,13 @@ Kurulu uygulama (ana ekrana eklenmiş / standalone) **eski `start_url` HTML'ini 
 - **Arayüz:** uygulama içinde üstte makine seçici çubuk; seçince motor sıfırdan kurulur.
 - **BUILD v7** (sürüm rozetinde görünür).
 
+## 0e. GÖRSEL MOTOR v2 — NEON / SIFIR YERÇEKİMİ (BUILD v8)
+**Kök sorun (kullanıcı haklıydı):** v1'de yerçekimi 1500 vardı → toplar dipte yığılıyordu, pres boş yere iniyordu, ezilme görünmüyordu.
+**Referanstan çıkarılan gerçek davranış** (nexus-showcase görseli): toplar arena halkasının HER YERİNE dağılır, makine MERKEZDE çalışır, top ezilince yassılıp patlar, canlı neon renkler, siyah zemin, ince beyaz halka, gri makine, arkada bulanık dev top.
+**Değişenler:** `gravity 0`; `rest` 0.92/duvar 0.94; `crushPen 0.20`; yassılma (`squash/sqx/sqy`) + `finishCrush` kopya fırlatma; `events` dizisi (ses/efekt için); merkez yakını filtresi (performans); `maxBalls 60`; `growRate 2.2`; `pressSpeed 0.34`; C-Press artık iki **C yayı** (arc SDF).
+**GÖRSEL DOĞRULAMA (kritik yeni araç):** `node tools/preview.js <makine> <sn> <png>` → @napi-rs/canvas ile uygulamayı Node'da çalıştırır, gerçek kare üretir. Ben bu PNG'yi görebiliyorum. Bu olmadan bir daha yayın yok.
+**Video izleme:** `python3 tools/frames.py <video> --n 9` → kare çıkarır (Drive'daki kaydı görmek için).
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 

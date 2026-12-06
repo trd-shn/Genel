@@ -1,7 +1,8 @@
-/* EZME MOTORU — v1.1
-   Kapsam: pres + toplar + arena + ezilince çoğalma + parçacık.
-   Tasarım kuralı: motor deterministik, çizimden bağımsız, tarayıcısız test edilebilir.
-   API: EzmeEngine.create({w,h,seed}) -> {step, stats, reset, arena, pads, P, balls, parts} */
+/* EZME MOTORU — v2 (neon / sıfır yerçekimi / merkez makine)
+   Referans davranış: toplar arena halkasının her yerine dağılır, makine merkezde
+   çalışır, ezilen top yassılıp patlar ve kopyaları dışarı fırlar.
+   Kural: motor deterministik + çizimden bağımsız + tarayıcısız test edilebilir.
+   API: create({w,h,seed,machine}) -> {step,stats,reset,arena,machineState,events,balls,parts} */
 (function () {
   "use strict";
 
@@ -20,138 +21,140 @@
     var rand = mulberry32(opts.seed || 12345);
 
     var P = {
-      gravity: 1500,
-      restitution: 0.58,
-      friction: 0.995,
-      ballR: 9,
-      startBalls: 26,
+      gravity: 0,            // sıfır yerçekimi: toplar halkaya dağılır
+      restitution: 0.92,
+      wallRestitution: 0.94,
+      friction: 0.9992,      // çok hafif sönüm
+      ballR: 0,              // arena yarıçapından hesaplanır
+      ballRFactor: 0.042,
+      startBalls: 28,
       spawnPerCrush: 2,
-      maxBalls: 620,
+      maxBalls: 60,
       arenaR: 0,
-      pressSpeed: 0.5,
-      crushChance: 0.045,
-      growRate: 1.2
+      pressSpeed: 0.34,      // yavaş, ağır, tatmin edici ritim
+      growRate: 2.2,
+      vmin: 60,
+      vmax: 330,
+      crushPen: 0.20         // top yarıçapının bu kadarını geçen girinti = ezilme
     };
 
     var balls = [];
-    var targetBalls = P.startBalls;   // zamanla büyür: 26 → maxBalls
+    var targetBalls = P.startBalls;
     var machineId = opts.machine || "c-press";
     var machine = (window.EzmeMachines ? window.EzmeMachines.get(machineId) : null);
-    var mInst = machine ? machine.build({ cx: 0, cy: 0, r: 1 }) : null;
-    var machState = null;
-    var parts = [];
+    var mInst = null;
     var crushed = 0;
     var t = 0;
-    var grid = new Map();
+    var events = [];     // dışarıya verilen olaylar (ses/efekt): {type:'crush',x,y,hue,n}
 
     function arena() {
-      var R = P.arenaR || Math.min(W * 0.46, H * 0.40);
-      return { cx: W / 2, cy: H * 0.55, r: R };
+      var R = P.arenaR || Math.min(W * 0.455, H * 0.315);
+      return { cx: W / 2, cy: H * 0.5, r: R };
     }
+    function ballRadius() {
+      if (!P.ballR) P.ballR = Math.max(3.6, arena().r * P.ballRFactor);
+      return P.ballR;
+    }
+
     function machineState() {
-      if (!machine) return { parts: [], down: false, k: 0 };
-      var _ph = t * P.pressSpeed * Math.PI * 2;
-      if (!mInst || mInst._forR !== arena().r) { mInst = machine.build(arena()); mInst._forR = arena().r; }
-      machState = mInst.parts(t, P);
-      machState.cycle = Math.floor(t * P.pressSpeed);
-      return machState;
-    }
-
-    // pres/makine durumu (çizim ve test için dışa açık)
-    function ram() {
-      var st = machineState();
-      var first = st.parts && st.parts[0];
-      if (first && first.geom) { var g = first.geom; return { x: g.cx != null ? g.cx : (g.x1 != null ? g.x1 : arena().cx), y: g.cy != null ? g.cy : (g.y1 != null ? g.y1 : arena().cy), r: g.r || g.w || 20, down: !!st.down, k: st.k || 0 }; }
-      return { x: arena().cx, y: arena().cy, r: 0, down: !!st.down, k: st.k || 0 };
-    }
-    function pads() { return [ram()]; }
-
-    function reset(seed) {
-      rand = mulberry32(seed == null ? 12345 : seed);
-      balls.length = 0; parts.length = 0; crushed = 0; t = 0;
+      if (!machine) return { parts: [], down: false, k: 0, cycle: 0 };
       var A = arena();
-      for (var i = 0; i < P.startBalls; i++) {
-        var a = rand() * Math.PI * 2;
-        var d = Math.sqrt(rand()) * (A.r - P.ballR - 6);
-        addBall(A.cx + Math.cos(a) * d, A.cy + Math.sin(a) * d,
-                (rand() - 0.5) * 220, (rand() - 0.5) * 220,
-                P.ballR | 0, (rand() * 360) | 0);
-      }
+      if (!mInst || mInst._forR !== A.r) { mInst = machine.build(A); mInst._forR = A.r; }
+      var st = mInst.parts(t, P);
+      st.cycle = Math.floor(t * P.pressSpeed);
+      return st;
     }
 
-    function addBall(x, y, vx, vy, r, hue) {
+    function addBall(x, y, vx, vy, hue) {
       if (balls.length >= P.maxBalls) return null;
-      var b = { x: x, y: y, vx: vx, vy: vy, r: r, hue: hue, alive: true, born: t };
+      var b = { x: x, y: y, vx: vx, vy: vy, r: ballRadius(), hue: hue, alive: true,
+                born: t, squash: 0, sqx: 1, sqy: 0, phase: rand() * 6.2832 };
       balls.push(b);
       return b;
     }
 
-    function burst(x, y, hue, n) {
-      for (var i = 0; i < n; i++) {
-        var a = rand() * 6.2832, s = 80 + rand() * 260;
-        parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 50,
-                     life: 0.4 + rand() * 0.3, max: 0.7, hue: hue });
+    function reset(seed) {
+      rand = mulberry32(seed == null ? 12345 : seed);
+      balls.length = 0; crushed = 0; t = 0; events.length = 0;
+      P.ballR = 0;
+      var A = arena(), R = ballRadius();
+      for (var i = 0; i < P.startBalls; i++) {
+        var a = rand() * 6.2832;
+        var d = Math.sqrt(rand()) * (A.r - R * 2.5);
+        var sp = P.vmin + rand() * (P.vmax - P.vmin) * 0.5;
+        var va = rand() * 6.2832;
+        addBall(A.cx + Math.cos(a) * d, A.cy + Math.sin(a) * d,
+                Math.cos(va) * sp, Math.sin(va) * sp, (rand() * 360) | 0);
       }
-      if (parts.length > 260) parts.splice(0, parts.length - 260);
     }
 
-    function crush(b) {
+    /* ezilme: top kısa süre yassılır, sonra patlar ve kopyaları fırlar */
+    function startCrush(b, nx, ny) {
+      b.squash = 0.10;           // yassılma süresi
+      b.sqx = Math.abs(nx) > Math.abs(ny) ? 0.55 : 1.35;   // baskı ekseni
+      b.sqy = Math.abs(nx) > Math.abs(ny) ? 1.35 : 0.55;
+      b.crushDir = [nx, ny];
+    }
+
+    function finishCrush(b) {
       b.alive = false;
       crushed++;
-      burst(b.x, b.y, b.hue, 4);
-      // hedefe göre doğur: hedefin üstündeyken doğurma (arena taşmaz)
+      events.push({ type: "crush", x: b.x, y: b.y, hue: b.hue });
+      // kopyalar: hedefe göre
       var deficit = targetBalls - (balls.length - 1);
       var n = deficit <= 0 ? 0 : Math.min(P.spawnPerCrush, deficit);
+      var A = arena();
       for (var i = 0; i < n; i++) {
-        var a = rand() * 6.2832, s = 40 + rand() * 180;
-        addBall(b.x + Math.cos(a) * (6 + rand() * 10), b.y + Math.sin(a) * (6 + rand() * 10),
-                b.vx * 0.35 + Math.cos(a) * s, b.vy * 0.35 + Math.sin(a) * s - 30,
-                P.ballR, (b.hue + 30 + ((rand() * 50) | 0)) % 360);
+        var a = Math.atan2(b.y - A.cy, b.x - A.cx) + (rand() - 0.5) * 1.5;
+        var s = P.vmin * 1.4 + rand() * 120;
+        addBall(b.x + Math.cos(a) * b.r * 0.6, b.y + Math.sin(a) * b.r * 0.6,
+                Math.cos(a) * s, Math.sin(a) * s, (b.hue + 26 + ((rand() * 40) | 0)) % 360);
       }
     }
 
-    // sınırlar: makine parçaları + arena. dönen değer: ezilme
-    function bounds(b) {
-      var A = arena(), hit = false;
+    /* sınırlar: makine parçaları (ezme) + arena duvarı */
+    function collideWorld(b, dt) {
+      var A = arena();
       var st = machineState();
-      var parts = st.parts || [];
-      for (var i = 0; i < parts.length; i++) {
-        var pt = parts[i];
+      var pl = st.parts || [];
+      // merkezdeki makine: uzaktaki toplar makine SDF'sini hiç hesaplamasın
+      var bx = b.x - A.cx, by = b.y - A.cy;
+      var nearMachine = (bx * bx + by * by) < Math.pow(A.r * 0.78, 2);
+      for (var i = 0; nearMachine && i < pl.length; i++) {
+        var pt = pl[i];
+        if (!pt.sdf) continue;
         var sdf = pt.sdf(b.x, b.y);
-        if (sdf < b.r) {
-          var d = pt.dir ? pt.dir(b.x, b.y) : null;
-          if (!d) continue;
-          var nx = d[0], ny = d[1];
-          var pushOut = (b.r - sdf) + 0.01;
-          b.x += nx * pushOut; b.y += ny * pushOut;
-          var vn = b.vx * nx + b.vy * ny;
-          if (vn < 0) {
-            b.vx -= (1 + P.restitution) * vn * nx;
-            b.vy -= (1 + P.restitution) * vn * ny;
-          }
-          // makine kapanıyorsa temas eden top ezilir (top başına vuruş başına 1 kez)
-          var key = pt.tag + ":" + (st.cycle || 0);
-          if (st.down && b.lastHit !== key && pt.closing) {
-            b.lastHit = key;
-            hit = true;
-          }
+        var pen = b.r - sdf;
+        if (pen <= 0) continue;
+        var d = pt.dir ? pt.dir(b.x, b.y) : null;
+        if (!d) continue;
+        var nx = d[0], ny = d[1];
+        b.x += nx * (pen + 0.02);
+        b.y += ny * (pen + 0.02);
+        var vn = b.vx * nx + b.vy * ny;
+        if (vn < 0) {
+          b.vx -= (1 + P.restitution) * vn * nx;
+          b.vy -= (1 + P.restitution) * vn * ny;
+        }
+        // ezilme: kapanan parçaya yeterince gömüldüyse
+        if (pt.closing && st.down && pen > b.r * P.crushPen && b.squash <= 0 && b.born < t - 0.12) {
+          startCrush(b, nx, ny);
         }
       }
+      // arena duvarı
       var ax = b.x - A.cx, ay = b.y - A.cy;
-      var dist = Math.sqrt(ax * ax + ay * ay);
+      var dist = Math.sqrt(ax * ax + ay * ay) || 0.001;
       var lim = A.r - b.r;
       if (dist > lim) {
-        var k2 = 1 / (dist || 1), ux = ax * k2, uy = ay * k2;
+        var ux = ax / dist, uy = ay / dist;
         b.x = A.cx + ux * lim;
         b.y = A.cy + uy * lim;
         var avn = b.vx * ux + b.vy * uy;
         if (avn > 0) {
-          b.vx -= (1 + P.restitution) * avn * ux;
-          b.vy -= (1 + P.restitution) * avn * uy;
-          if (avn > 560) burst(b.x, b.y, b.hue, 2);
+          b.vx -= (1 + P.wallRestitution) * avn * ux;
+          b.vy -= (1 + P.wallRestitution) * avn * uy;
         }
       }
-      return hit;
     }
 
     function step(dt) {
@@ -160,90 +163,102 @@
       t += dt;
       targetBalls = Math.min(P.maxBalls, P.startBalls + Math.floor(t * P.growRate));
 
-      var i, b;
-      var n = balls.length;
+      var i, b, A = arena(), R = ballRadius();
 
-      // 1) hareket + sınır + ezilme
-      for (i = 0; i < n; i++) {
+      // 1) hareket
+      for (i = 0; i < balls.length; i++) {
         b = balls[i];
         if (!b.alive) continue;
-        b.vy += P.gravity * dt;
-        b.vx *= P.friction;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        if (bounds(b)) crush(b);
+        if (b.squash > 0) {
+          b.squash -= dt;
+          if (b.squash <= 0) { finishCrush(b); continue; }
+        }
+        b.phase += dt * 1.7;
+        // hafif dolaşım (organik, yerçekimsiz akışkan hissi)
+        b.vx += Math.cos(b.phase) * 26 * dt;
+        b.vy += Math.sin(b.phase * 0.83) * 26 * dt;
+        b.vx *= P.friction; b.vy *= P.friction;
+        var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+        if (sp > P.vmax) { b.vx *= P.vmax / sp; b.vy *= P.vmax / sp; }
+        else if (sp < P.vmin && sp > 0.0001) { b.vx *= P.vmin / sp; b.vy *= P.vmin / sp; }
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        collideWorld(b, dt);
       }
 
-      // 1.5) ölü topları kaldır
+      // 2) ölüleri temizle (çarpışmadan ÖNCE — kritik)
       if (balls.length) {
-        var keep0 = [];
-        for (i = 0; i < balls.length; i++) if (balls[i].alive) keep0.push(balls[i]);
-        if (keep0.length !== balls.length) { balls.length = 0; for (i = 0; i < keep0.length; i++) balls.push(keep0[i]); }
+        var keep = [];
+        for (i = 0; i < balls.length; i++) if (balls[i].alive) keep.push(balls[i]);
+        if (keep.length !== balls.length) {
+          balls.length = 0;
+          for (i = 0; i < keep.length; i++) balls.push(keep[i]);
+        }
       }
 
-      // 2) top-top çarpışması: sort-and-sweep (x'e göre sıralı, yakın komşular)
-      var D = P.ballR * 2;              // maksimum etkileşim mesafesi (eşit yarıçaplar)
-      var order = [];
-      for (i = 0; i < balls.length; i++) if (balls[i].alive) order.push(balls[i]);
-      order.sort(function (a, b) { return a.x - b.x; });
+      // 3) top-top çarpışması: sort-and-sweep, 2 geçiş
+      var order = balls.slice(0);
+      order.sort(function (a, c) { return a.x - c.x; });
       for (var it = 0; it < 2; it++) {
         for (i = 0; i < order.length; i++) {
           b = order[i];
           for (var j = i + 1; j < order.length; j++) {
             var q = order[j];
             var dx = q.x - b.x;
-            if (dx > D) break;                 // x sıralı: gerisi çok uzak
+            if (dx > 2 * R) break;
             var dy = q.y - b.y;
-            if (dy > D || dy < -D) continue;
-            var d2 = dx * dx + dy * dy;
-            var rr = b.r + q.r;
+            if (dy > 2 * R || dy < -2 * R) continue;
+            var d2 = dx * dx + dy * dy, rr = b.r + q.r;
             if (d2 >= rr * rr) continue;
-            var d = Math.sqrt(d2);
-            var nx, ny;
-            if (d < 0.5) { var ang = (i * 2.399963 + j * 0.7) % 6.2832; nx = Math.cos(ang); ny = Math.sin(ang); d = 0.5; }
-            else { nx = dx / d; ny = dy / d; }
-            var push = (rr - d) * 0.5 + 0.01;
-            b.x -= nx * push; b.y -= ny * push;
-            q.x += nx * push; q.y += ny * push;
+            var dd = Math.sqrt(d2), nx2, ny2;
+            if (dd < 0.4) {
+              var ang = (i * 2.399963 + j * 0.717) % 6.2832;
+              nx2 = Math.cos(ang); ny2 = Math.sin(ang); dd = 0.4;
+            } else { nx2 = dx / dd; ny2 = dy / dd; }
+            var push = (rr - dd) * 0.5 + 0.01;
+            b.x -= nx2 * push; b.y -= ny2 * push;
+            q.x += nx2 * push; q.y += ny2 * push;
             var rvx = q.vx - b.vx, rvy = q.vy - b.vy;
-            var vn = rvx * nx + rvy * ny;
-            if (vn < 0) {
-              var imp = -(1 + P.restitution) * vn * 0.5;
-              b.vx -= imp * nx; b.vy -= imp * ny;
-              q.vx += imp * nx; q.vy += imp * ny;
+            var vn2 = rvx * nx2 + rvy * ny2;
+            if (vn2 < 0) {
+              var imp = -(1 + P.restitution) * vn2 * 0.5;
+              b.vx -= imp * nx2; b.vy -= imp * ny2;
+              q.vx += imp * nx2; q.vy += imp * ny2;
             }
           }
         }
       }
 
-      // 3) parçacıklar
-      for (i = parts.length - 1; i >= 0; i--) {
-        var p = parts[i];
-        p.life -= dt;
-        if (p.life <= 0) { parts.splice(i, 1); continue; }
-        p.vy += 1100 * dt;
-        p.x += p.vx * dt; p.y += p.vy * dt;
+      // duvarı tekrar uygula (itilme sonrası taşma olmasın)
+      for (i = 0; i < balls.length; i++) {
+        b = balls[i];
+        var ax = b.x - A.cx, ay = b.y - A.cy;
+        var dist = Math.sqrt(ax * ax + ay * ay) || 0.001;
+        var lim = A.r - b.r;
+        if (dist > lim) {
+          b.x = A.cx + ax / dist * lim;
+          b.y = A.cy + ay / dist * lim;
+        }
       }
-
     }
 
     reset(opts.seed);
 
     return {
-      P: P, balls: balls, parts: parts,
-      step: step, reset: reset, arena: arena, pads: pads, machineState: machineState,
+      P: P, balls: balls, events: events,
+      step: step, reset: reset, arena: arena, machineState: machineState,
+      ballRadius: ballRadius,
       setMachine: function (id) {
         if (!window.EzmeMachines) return;
         machineId = id; machine = window.EzmeMachines.get(id);
-        mInst = machine.build(arena()); mInst._forR = arena().r;
+        var A = arena(); mInst = machine.build(A); mInst._forR = A.r;
       },
       machineId: function () { return machineId; },
       stats: function () {
         var alive = 0;
         for (var i = 0; i < balls.length; i++) if (balls[i].alive) alive++;
-        return { balls: alive, crushed: crushed, parts: parts.length, t: t };
+        return { balls: alive, crushed: crushed, t: t };
       },
-      resize: function (w, h) { W = w; H = h; },
+      resize: function (w, h) { W = w; H = h; P.ballR = 0; },
       setParam: function (k, v) { if (k in P) P[k] = v; }
     };
   }

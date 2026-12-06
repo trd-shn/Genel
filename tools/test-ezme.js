@@ -28,7 +28,7 @@ function run(eng, seconds, dt = 1 / 120) {
 console.log("\n1) Kurulum");
 const eng = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 7, machine: "c-press" });
 let s = eng.stats();
-ok("başlangıç top sayısı 26", s.balls === 26, "bulunan " + s.balls);
+ok("başlangıç top sayısı 28", s.balls === 28, "bulunan " + s.balls);
 ok("arena yarıçapı > 0", eng.arena().r > 50, "r=" + eng.arena().r);
 
 console.log("\n2) Fizik — toplar arenadan çıkmamalı");
@@ -82,20 +82,23 @@ ok("aynı seed aynı sonuç", f1 === f2, f1 + " vs " + f2);
 ok("farklı seed farklı sonuç", f1 !== f3, f1 + " vs " + f3);
 
 console.log("\n6) Performans (yük altında 1 sn simülasyon)");
-const engP = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 5 });
-engP.setParam("growRate", 12);
-engP.setParam("maxBalls", 1400);
-run(engP, 45);            // doldur
+const engP = sandbox.window.EzmeEngine.create({ w: 400, h: 700, seed: 5, machine: "c-press" });
+engP.setParam("startBalls", 420);   // yük: 420 top
+engP.setParam("maxBalls", 520);
+engP.reset(5);             // 420 topla yeniden kur
+run(engP, 0.3);            // toplar dağılsın
 const t0 = Date.now();
 run(engP, 1);
 const ms = Date.now() - t0;
 const stP = engP.stats();
-ok("top sayısı yüksek", stP.balls > 300, "balls=" + stP.balls);
-ok("1 sn simülasyon < 400 ms", ms < 400, ms + " ms");
+ok("yük altında top sayısı yüksek", stP.balls > 300, "balls=" + stP.balls);
+ok("1 sn simülasyon < 400 ms", ms < 400, ms + " ms (balls=" + stP.balls + ")");
 
 console.log("\n7) reset() temiz çalışıyor");
+engP.setParam("startBalls", 28);
+engP.setParam("maxBalls", 60);
 engP.reset(1);
-ok("reset sonrası top=26", engP.stats().balls === 26, "balls=" + engP.stats().balls);
+ok("reset sonrası top=28", engP.stats().balls === 28, "balls=" + engP.stats().balls);
 ok("reset sonrası ezilme=0", engP.stats().crushed === 0);
 
 console.log("\n8) Tüm makineler çalışıyor (20 sn)");
@@ -105,7 +108,7 @@ for (const id of ids) {
   run(e, 20);
   const s2 = e.stats();
   ok(id + " ezme yapıyor", s2.crushed > 0, "crushed=" + s2.crushed);
-  ok(id + " top sayısı büyüyor", s2.balls > 26, "balls=" + s2.balls);
+  ok(id + " top sayısı büyüyor", s2.balls > 28, "balls=" + s2.balls);
   let esc = 0, bad2 = 0;
   const A = e.arena();
   for (const b of e.balls) {
