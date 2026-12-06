@@ -12,6 +12,14 @@ Site artık **"Uygulama Merkezi"**: mobil uygulama emülatörü gibi çalışan 
 - Eski 10 sahnelik galeri **silinmedi, arşivlendi**: `arsiv/galeri-eski.html`, `arsiv/test-eski.html` (asset yolları `../` olarak düzeltildi). Sahneler `assets/`, videolar `videos/` olarak duruyor.
 - Manifest/sw "Uygulama Merkezi"ne göre güncellendi (cache: `merkez-v2`).
 
+## 0b. EZME MOTORU (parça 1 — tamam)
+- **Dosyalar:** `apps/ezme-engine.js` (fizik, deterministik) · `apps/ezme.js` (çizim + kabuk kaydı) · `tools/test-ezme.js` (14 test)
+- **Şu an:** 1 makine (hareketli pres bloğu) + 1 arena (daire) + top-top çarpışması (sort-and-sweep) + ezilince çoğalma + parçacık + HUD.
+- **Test:** `node tools/test-ezme.js` → **14/14 geçiyor**. Kritik bulgu: grid çarpışması üst üste binen toplarda başarısızdı → **sort-and-sweep**'e geçildi (min mesafe 0,98, 10 sn sim 102 ms).
+- **Ayarlar (`P`):** gravity 1500, restitution 0.58, ballR 9, startBalls 26, spawnPerCrush 3, maxBalls 620, pressSpeed 0.5, crushChance 0.045, growRate 1.0
+- **Kabuk sözleşmesi:** `init(container) -> {loop, start, pause, resume, reset, destroy}`; kayıt `window.APPS.push({...,ready:true,init})`
+- **Sıradaki parçalar:** (2) ayar paneli, (3) makine/arena/efekt çeşitleri, (4) ses, (5) video kaydı (ekran kaydı+MediaRecorder), (6) galeri/kaydetme.
+
 ## 1. Proje tek cümlede
 Genel kitleye yönelik, **kodla render edilen** (yüzsüz, konuşmasız, döngülenebilir) viral kısa video konseptlerini **araştırma → sıralama → çalışan örnek → dağıtım** zinciriyle üretmek.
 
@@ -83,7 +91,12 @@ Bilinen: `fraktal` sahnesi yavaş (~13 dk tam set); `SCALE` sözlüğünde çöz
 - [ ] **TLS**: `trd-shn.github.io` adresine bu sandbox'tan TLS el sıkışması yapılamıyor (SSL_ERROR_SYSCALL, IPv4/IPv6). Deploy başarılı; sorun büyük olasılıkla sandbox ağı veya sertifika yayılımı. Kullanıcı tarayıcıdan teyit etmeli.
 - [ ] Manifest'in canlıda doğrulanması (`/manifest.json`, `/sw.js` HTTP 200).
 - [ ] "Uygulamayı indir" düğmesinin Chrome/Safari'de testi.
-- [ ] **Uygulama Merkezi'ne sıradaki araç eklenecek** (kullanıcı söyleyecek).
+- [x] Ana ekran 4 yuva (sarkaç kaldırıldı)
+- [x] Ezme motoru parça 1 + 14 test
+- [ ] Ezme parça 2: ayar paneli (top sayısı, pres hızı, arena boyu)
+- [ ] Ezme parça 3: makine çeşitleri, arena şekilleri, efekt/ses
+- [ ] Ezme parça 4: video kaydı (MediaRecorder) + genel ayarlar
+- [ ] Kalan 3 yuvaya yeni araçlar (kullanıcı söyleyecek)
 - [ ] (Eski plan, beklemede) 2–3 konsept → uzun (15–30 sn) + sesli/ses efektli videolar.
 - [ ] Ses: tüm yeni anlatımlar **voice-01 (kadın, tr-TR)** ile.
 
