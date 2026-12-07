@@ -85,23 +85,23 @@ vm.createContext(sb);
 
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 ok("catalog.js bağlı", html.indexOf('src="catalog.js"') > 0);
-ok("sade tek tip arayüz", html.indexOf("brandbar") > 0 && html.indexOf('id="sheet"') > 0);
+ok("sade tek tip arayüz", html.indexOf("brandbar") > 0 && html.indexOf('class="grid" id="grid"') > 0);
 ok("iframe sahne var", html.indexOf('<iframe id="frame"') > 0);
-ok("ortak panel sekmeleri", html.indexOf('data-p="rec"') > 0 && html.indexOf('data-p="scene"') > 0);
+
 ok("marka TrdAsmr", html.indexOf("TrdAsmr") > 0 && html.indexOf("NexusBoxLab") < 0);
 ok("ekran kaydı modeli kaldırıldı", html.indexOf("getDisplayMedia") < 0);
-ok("kayıt köprüden (canvas captureStream)", html.indexOf('trdasmr: "recStart"') > 0);
-ok("patlayana kadar kayıt seçeneği", /data-v="0"[^>]*>Patlayana kadar/.test(html));
-ok("kalite seçenekleri", html.indexOf('id="segQ"') > 0 && /data-v="24"/.test(html));
-ok("süre bitmeden inen dosya", html.indexOf("recBlob") > 0 && html.indexOf('id="dlNow"') > 0);
-ok("oyun menüsü panele taşınıyor", html.indexOf("renderNative") > 0 && html.indexOf('trdasmr: "set"') > 0);
-ok("pahalı filtre yok", !/\.filter\s*=/.test(html));
-ok("tek rAF ile ölçü", html.indexOf("raf") > 0);
+ok("ortak panel sekmeleri kaldırıldı (menü sahnede)", html.indexOf('id="sheet"') < 0);
+ok("kabuk sadece sahne taşıyor", html.indexOf('<iframe id="frame"') > 0 && html.indexOf("nativeBar") < 0);
 const bridge = fs.readFileSync(path.join(root, "bridge.js"), "utf8");
-ok("köprü: captureStream + MediaRecorder", bridge.indexOf("captureStream") > 0 && bridge.indexOf("MediaRecorder") > 0);
-ok("köprü: patlama algılama", /BREACH_RE/.test(bridge) && bridge.indexOf('"breach"') > 0);
-ok("köprü: gerçek ayar kopyalama", bridge.indexOf("input[type=range]") > 0 && bridge.indexOf("setNative") > 0);
-ok("köprü: sahne menüsünü gizleme", bridge.indexOf("hideChrome") > 0);
+ok("köprü: sahne içi alt menü", bridge.indexOf("trdasmr-sheet") > 0 && /Sahne Ayarları/.test(bridge));
+ok("köprü: gerçek düğüm taşıma", bridge.indexOf("movePanel") > 0 && bridge.indexOf('data-trdasmr-moved') > 0);
+ok("köprü: menü gerçekten çalışıyor", bridge.indexOf("src.click()") > 0);
+ok("köprü: oyun şeridi gizleniyor", bridge.indexOf('data-trdasmr-hidden') > 0);
+ok("köprü: canvas captureStream kaydı", bridge.indexOf("captureStream") > 0 && bridge.indexOf("MediaRecorder") > 0);
+ok("köprü: patlayana kadar kayıt", bridge.indexOf("BREACH_RE") > 0 && bridge.indexOf("stopOnBreach") > 0);
+ok("köprü: kalite seçenekleri", /Ultra/.test(bridge) && bridge.indexOf("videoBitsPerSecond") > 0);
+ok("köprü: kayıt süresi + indirme", bridge.indexOf("lastBlob") > 0 && bridge.indexOf("download") > 0);
+ok("köprü: sürekli DOM taraması yok", !/setInterval[\s\S]{0,120}querySelectorAll\("input,select,button"\)/.test(bridge));
 ok("15 oyunda ortak köprü bağlı", fs.readdirSync(path.join(root,"games")).every(d => {
   const f = path.join(root,"games",d,"index.html");
   return !fs.existsSync(f) || fs.readFileSync(f,"utf8").indexOf("bridge.js") > 0;

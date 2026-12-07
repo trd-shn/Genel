@@ -10,13 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="TrdAsmr" />
 <style>
-  html.light{--bg:#eef0f6;--panel:#f7f8fc;--line:#d7dae6;--txt:#14141c;--dim:#5a5a72;--acc:#d9601a;--acc2:#0b7d8c}
-  :root{--bg:#08080c;--panel:#0e0e15;--line:#1d1d29;--txt:#ececf5;--dim:#7c7c95;--acc:#ff8a3d;--acc2:#7ef0ff;--red:#ff5a5a}
+  html.light{--bg:#eef0f6;--panel:#f7f8fc;--line:#d7dae6;--txt:#14141c;--dim:#5a5a72;--acc:#d9601a}
+  :root{--bg:#08080c;--panel:#0e0e15;--line:#1d1d29;--txt:#ececf5;--dim:#7c7c95;--acc:#ff8a3d}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--txt)}
   body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 
-  /* ---------- ana ekran ---------- */
+  /* -------- ana ekran -------- */
   #home{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
     padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 14px)}
   .brandbar{display:flex;align-items:center;gap:8px;margin:0 4px 11px}
@@ -41,11 +41,11 @@
   .sechead{grid-column:1/-1;font-size:11px;font-weight:800;color:#6d6d88;margin:4px 2px 0}
   .empty{grid-column:1/-1;text-align:center;color:#5f5f78;font-size:12.5px;padding:24px 0}
 
-  /* ---------- oyun ---------- */
+  /* -------- sahne -------- */
   #app{position:fixed;inset:0;background:#000;display:none;z-index:50;flex-direction:column}
   #app.on{display:flex}
   #app .bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;
-    padding:calc(env(safe-area-inset-top) + 7px) 10px 7px;background:#0b0b11}
+    padding:calc(env(safe-area-inset-top) + 7px) 10px 7px;background:#0b0b11;z-index:5}
   #app .bar .ic{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid #262635;
     background:#12121a;color:#fff;font-size:15px;display:grid;place-items:center;cursor:pointer}
   #app .bar b{flex:1 1 auto;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -57,47 +57,6 @@
   html.light #app .bar{background:#f2f3f9}
   html.light #app .bar .ic{background:#fff;color:#14141c;border-color:#d7dae6}
   html.light #app .bar b{color:#14141c}
-
-  /* ---------- alt menü ---------- */
-  #sheet{flex:0 0 auto;background:var(--panel);border-top:1px solid var(--line);
-    padding:7px 10px calc(env(safe-area-inset-bottom) + 7px);z-index:4;max-height:52vh;display:flex;flex-direction:column}
-  #sheet .handle{width:36px;height:3.5px;border-radius:9px;background:#2a2a3c;margin:0 auto 6px;flex:0 0 auto}
-  #sheet .tabs{display:flex;gap:5px;margin-bottom:6px;flex:0 0 auto}
-  #sheet .tabs button{flex:1;border:1px solid var(--line);background:#12121a;color:#8f8fa8;
-    border-radius:9px;padding:8px 3px;font:700 10.5px/1 inherit;font-family:inherit;cursor:pointer}
-  #sheet .tabs button.on{border-color:rgba(255,138,61,.55);background:rgba(255,138,61,.12);color:var(--acc)}
-  #sheet .panes{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}
-  #sheet .pane{display:none}
-  #sheet .pane.on{display:block}
-
-  .ctl{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #15151e}
-  .ctl:last-child{border-bottom:0}
-  .ctl > label{flex:0 0 auto;width:76px;font-size:11.5px;color:#9a9ab2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ctl input[type=range]{flex:1;accent-color:var(--acc);height:20px}
-  .ctl .val{flex:0 0 44px;text-align:right;font:700 11px ui-monospace,monospace;color:var(--acc)}
-  .ctl select,.ctl input[type=text],.ctl input[type=number]{flex:1;background:#12121a;color:var(--txt);
-    border:1px solid #26263a;border-radius:8px;padding:6px;font:600 11.5px inherit;font-family:inherit;min-width:0}
-  .seg{display:flex;gap:5px;flex:1;flex-wrap:wrap;justify-content:flex-end}
-  .seg button{border:1px solid #26263a;background:transparent;color:#8f8fa8;border-radius:8px;
-    padding:6px 8px;font:700 10.5px/1 inherit;font-family:inherit;cursor:pointer}
-  .seg button.on{border-color:rgba(255,138,61,.6);background:rgba(255,138,61,.14);color:var(--acc)}
-  .row2{display:flex;gap:6px;margin:7px 0 0}
-  .row2 button{flex:1;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;border-radius:9px;
-    padding:10px 5px;font:700 11px/1 inherit;font-family:inherit;cursor:pointer}
-  .row2 button.pri{border-color:rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:var(--acc2)}
-  .row2 button.rec{border-color:rgba(255,90,90,.6);background:rgba(255,90,90,.14);color:#ff9b9b}
-  .row2 button:disabled{opacity:.38}
-  .hintline{margin:6px 0 0;font-size:10.3px;color:#5f5f78;line-height:1.5}
-  html.light .hintline{color:#6b6b85}
-  .recinfo{display:flex;align-items:center;gap:8px;margin-top:6px;font:700 11px ui-monospace,monospace;color:var(--acc2)}
-  .recinfo .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
-  @keyframes blink{50%{opacity:.25}}
-  .recinfo span.sz{margin-left:auto;color:#8f8fa8;font-weight:600}
-  .nativebar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
-  .nativebar button{border:1px solid #26263a;background:transparent;color:#8f8fa8;border-radius:8px;
-    padding:7px 10px;font:700 10.5px/1 inherit;font-family:inherit;cursor:pointer}
-  .nativebar button.on{border-color:rgba(255,138,61,.6);background:rgba(255,138,61,.14);color:var(--acc)}
-  .secHead{font-size:10px;font-weight:800;letter-spacing:.08em;color:#5f5f78;margin:8px 0 2px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -115,67 +74,13 @@
     <button class="ic" id="restart" aria-label="Yeniden başlat">⟳</button>
     <button class="ic" id="fullsc" aria-label="Tam ekran">⛶</button>
   </div>
-
   <div class="stagebox">
     <iframe id="frame" title="Sahne" allow="fullscreen; autoplay" allowfullscreen></iframe>
     <div class="loading" id="loading">sahne yükleniyor…</div>
   </div>
-
-  <div id="sheet">
-    <div class="handle"></div>
-    <div class="tabs">
-      <button data-p="rec" class="on">Kayıt</button>
-      <button data-p="scene">Sahne Ayarları</button>
-    </div>
-    <div class="panes">
-
-      <!-- KAYIT (kalite: kaynak çözünürlüğü, yeniden sıkıştırma yok) -->
-      <div class="pane on" id="p-rec">
-        <div class="ctl"><label>Kayıt</label>
-          <div class="seg" id="segLen">
-            <button data-v="0" class="on">Patlayana kadar</button>
-            <button data-v="10">10 sn</button>
-            <button data-v="20">20 sn</button>
-            <button data-v="30">30 sn</button>
-          </div>
-        </div>
-        <div class="ctl"><label>Kalite</label>
-          <div class="seg" id="segQ">
-            <button data-v="8">İyi</button>
-            <button data-v="14" class="on">Yüksek</button>
-            <button data-v="24">Ultra</button>
-          </div>
-        </div>
-        <div class="ctl" style="border:0"><label>FPS</label>
-          <div class="seg" id="segFps">
-            <button data-v="30" class="on">30</button>
-            <button data-v="60">60</button>
-          </div>
-          <div class="seg" id="segSnd" style="flex:0 0 auto">
-            <button data-v="on" class="on">Sesli</button>
-            <button data-v="off">Sessiz</button>
-          </div>
-        </div>
-        <div class="row2">
-          <button id="recGo" class="rec">● Kaydet</button>
-          <button id="recStop" disabled>■ Durdur</button>
-          <button id="dlNow" class="pri" disabled>⬇ İndir</button>
-        </div>
-        <div class="recinfo" id="recInfo" style="display:none"><i class="dot"></i><span id="recTime">0.0 sn</span><span class="sz" id="recSize"></span></div>
-        <p class="hintline" id="recHint">Sahnenin kendi görüntüsünden kayıt alınır (ekran izni yok). Makine patlarsa kayıt o anda kesilir; kaç saniye sürdüyse o kadar video iner.</p>
-      </div>
-
-      <!-- SAHNE AYARLARI: oyunun kendi menüsü buraya taşınır -->
-      <div class="pane" id="p-scene">
-        <div id="nativeBar" class="nativebar"></div>
-        <div id="nativeCtl"></div>
-        <p class="hintline" id="sceneHint">Sahnenin kendi menüsü buraya taşınır.</p>
-      </div>
-    </div>
-  </div>
 </div>
 
-<script>window.BUILD = "v22";</script>
+<script>window.BUILD = "v23";</script>
 <script src="catalog.js"></script>
 <script>
 (function () {
@@ -188,11 +93,9 @@
     s: (k, v) => { try { localStorage.setItem("trdasmr:" + k, String(v)); } catch (e) {} }
   };
   let cur = null, tab = "all";
-  let recLen = +LS.g("len", 0), bps = +LS.g("q", 14), fps = +LS.g("fps", 30), recSound = LS.g("snd", "on") === "on";
-
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------------- ana ekran ---------------- */
+  /* ---- ana ekran ---- */
   function drawTabs() {
     tabsEl.innerHTML = "";
     const mk = (k, l) => {
@@ -214,19 +117,23 @@
     });
     return out;
   }
+  function cellEl(name, icon, color, badge, onClick) {
+    const b = document.createElement("button");
+    b.className = "cell";
+    b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (color || "#191926") + ',#0c0c13)">' +
+      esc(icon || "▶") + (badge ? '<span class="badge">' + badge + "</span>" : "") + "</div>" +
+      '<div class="nm">' + esc(name) + "</div>";
+    b.onclick = onClick;
+    return b;
+  }
   function drawGrid() {
     gridEl.innerHTML = "";
-    let items = tab === "all" ? GAMES : GAMES.filter(g => g.cat === tab);
+    const items = tab === "all" ? GAMES : GAMES.filter(g => g.cat === tab);
     if (!items.length) { gridEl.innerHTML = '<div class="empty">Bu kategoride sahne yok.</div>'; return; }
     cards(items).forEach(g => {
-      const b = document.createElement("button");
-      b.className = "cell";
       const name = g.__folder ? (GROUPS[g.__folder] || {}).name || g.__folder : g.name;
-      b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
-        esc(g.icon || "▶") + (g.__folder ? '<span class="badge">' + g.mates.length + "</span>" : "") + "</div>" +
-        '<div class="nm">' + esc(name) + "</div>";
-      b.onclick = () => g.__folder ? openFolder(g.__folder, g.mates) : open(g);
-      gridEl.appendChild(b);
+      gridEl.appendChild(cellEl(name, g.icon, g.color, g.__folder ? g.mates.length : 0,
+        () => g.__folder ? openFolder(g.__folder, g.mates) : open(g)));
     });
     $("cnt").textContent = items.length + " sahne";
   }
@@ -234,17 +141,10 @@
     gridEl.innerHTML = "";
     const h = document.createElement("div"); h.className = "sechead";
     h.textContent = (GROUPS[k] || {}).name || k; gridEl.appendChild(h);
-    mates.forEach(m => {
-      const b = document.createElement("button");
-      b.className = "cell";
-      b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (m.color || "#191926") + ',#0c0c13)">' +
-        esc(m.icon || "▶") + '</div><div class="nm">' + esc(m.name) + "</div>";
-      b.onclick = () => open(m);
-      gridEl.appendChild(b);
-    });
+    mates.forEach(m => gridEl.appendChild(cellEl(m.name, m.icon, m.color, 0, () => open(m))));
   }
 
-  /* ---------------- sahne ---------------- */
+  /* ---- sahne ---- */
   function open(g) {
     cur = g;
     $("ttl").textContent = g.name;
@@ -255,21 +155,19 @@
     fit();
   }
   function close() {
-    stopRecSoft();
     frame.src = "about:blank";
     app.classList.remove("on");
-    $("nativeBar").innerHTML = ""; $("nativeCtl").innerHTML = "";
     cur = null;
     history.replaceState(null, "", location.pathname);
   }
-  $("back").onclick = () => close();
+  $("back").onclick = close;
   $("restart").onclick = () => { if (!cur) return; const g = cur; close(); setTimeout(() => open(g), 40); };
   $("fullsc").onclick = async () => {
     try {
       if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
       else await document.exitFullscreen();
     } catch (e) {}
-    setTimeout(fit, 260);
+    setTimeout(fit, 250);
   };
 
   let raf = 0;
@@ -281,8 +179,7 @@
       const box = frame.parentElement;
       const aw = box.clientWidth, ah = box.clientHeight;
       if (!aw || !ah) return;
-      const GW = 390, GH = 780;
-      const s = Math.min(aw / GW, ah / GH);
+      const GW = 390, GH = 780, s = Math.min(aw / GW, ah / GH);
       frame.style.transform = "scale(" + s.toFixed(4) + ")";
       frame.style.left = Math.round((aw - GW * s) / 2) + "px";
       frame.style.top = Math.round((ah - GH * s) / 2) + "px";
@@ -291,17 +188,7 @@
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".stagebox"));
 
-  document.querySelectorAll("#sheet .tabs button").forEach(b => {
-    b.onclick = () => {
-      document.querySelectorAll("#sheet .tabs button").forEach(x => x.classList.toggle("on", x === b));
-      document.querySelectorAll("#sheet .pane").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
-      if (b.dataset.p === "scene") askPanel();
-      fit();
-    };
-  });
-
-  /* ---------------- köprü mesajları ---------------- */
-  let recBlob = null, recStarted = 0, tickTimer = 0;
+  function post(m) { try { frame.contentWindow.postMessage(m, "*"); } catch (e) {} }
 
   window.addEventListener("message", ev => {
     const d = ev.data || {};
@@ -309,163 +196,16 @@
     if (d.trdasmr === "ready") {
       $("loading").style.display = "none";
       post({ trdasmr: "theme", theme: LS.g("theme", "dark") });
-      setTimeout(askPanel, 400);
-    } else if (d.trdasmr === "panel") {
-      renderNative(d);
-    } else if (d.trdasmr === "recStarted") {
-      recStarted = Date.now();
-      $("recStop").disabled = false;
-      $("recGo").disabled = true;
-      $("recInfo").style.display = "flex";
-      $("recSize").textContent = d.w + "×" + d.h;
-      tickTimer = setInterval(() => {
-        const sec = ((Date.now() - recStarted) / 1000).toFixed(1);
-        $("recTime").textContent = sec + " sn";
-        if (recLen > 0 && Date.now() - recStarted > (recLen + 2) * 1000) stopRec();
-      }, 100);
-    } else if (d.trdasmr === "recTick") {
-      $("recTime").textContent = (d.ms / 1000).toFixed(1) + " sn";
-      if (recLen > 0 && d.ms > recLen * 1000) stopRec();
-    } else if (d.trdasmr === "breach") {
-      $("recHint").textContent = "Patlama algılandı — kayıt " + (d.ms / 1000).toFixed(1) + " sn'de kesildi.";
-    } else if (d.trdasmr === "recDone") {
-      clearInterval(tickTimer);
-      recBlob = d.blob;
-      $("recGo").disabled = false;
-      $("recStop").disabled = true;
-      $("recInfo").style.display = "none";
-      const sec = (d.ms / 1000).toFixed(1);
-      const mb = (d.blob.size / 1048576).toFixed(1);
-      $("dlNow").disabled = false;
-      $("dlNow").textContent = "⬇ İndir " + sec + " sn · " + mb + " MB";
-      $("recHint").textContent = "Hazır: " + sec + " sn, " + d.w + "×" + d.h + " (" + mb + " MB)." + (d.breach ? " Patlama anında kesildi." : "");
+      setTimeout(() => post({ trdasmr: "refresh" }), 300);
     } else if (d.trdasmr === "recFail") {
-      clearInterval(tickTimer);
-      $("recGo").disabled = false;
-      $("recStop").disabled = true;
-      $("recInfo").style.display = "none";
-      $("recHint").textContent = "Bu sahnede kayıt başlatılamadı (" + d.why + ").";
+      post({ trdasmr: "resize" });
     }
   });
 
-  function post(m) { try { frame.contentWindow.postMessage(m, "*"); } catch (e) {} }
-  function askPanel() { post({ trdasmr: "panelRefresh" }); }
-
-  /* ---------------- oyun menüsünü panele bas ---------------- */
-  function renderNative(d) {
-    const bar = $("nativeBar"), host = $("nativeCtl");
-    bar.innerHTML = "";
-    (d.header || []).forEach(h => {
-      const b = document.createElement("button");
-      b.textContent = h.label; if (h.on) b.className = "on";
-      b.onclick = () => post({ trdasmr: "headerClick", i: h.i });
-      bar.appendChild(b);
-    });
-    host.innerHTML = "";
-    (d.controls || []).forEach(c => {
-      if (c.k === "btn") return;         // tekil düğmeler şeritte zaten var
-      const row = document.createElement("div");
-      row.className = "ctl";
-      const lab = document.createElement("label");
-      lab.textContent = c.l || "";
-      row.appendChild(lab);
-
-      if (c.k === "rng") {
-        const r = document.createElement("input");
-        r.type = "range"; r.min = c.min; r.max = c.max; r.step = c.step; r.value = c.v;
-        const v = document.createElement("span");
-        v.className = "val"; v.textContent = c.v;
-        r.oninput = () => { v.textContent = r.value; post({ trdasmr: "set", i: c.i, v: +r.value }); };
-        row.appendChild(r); row.appendChild(v);
-      } else if (c.k === "sel") {
-        const s = document.createElement("select");
-        (c.o || []).forEach(o => {
-          const op = document.createElement("option");
-          op.value = o.v; op.textContent = o.l;
-          if (String(o.v) === String(c.v)) op.selected = true;
-          s.appendChild(op);
-        });
-        s.onchange = () => post({ trdasmr: "set", i: c.i, v: s.value });
-        row.appendChild(s);
-      } else if (c.k === "chk") {
-        const s = document.createElement("select");
-        [["1", "Açık"], ["0", "Kapalı"]].forEach(([vv, ll]) => {
-          const op = document.createElement("option");
-          op.value = vv; op.textContent = ll;
-          if ((vv === "1") === !!c.v) op.selected = true;
-          s.appendChild(op);
-        });
-        s.onchange = () => post({ trdasmr: "set", i: c.i, v: s.value === "1" });
-        row.appendChild(s);
-      } else {
-        const t = document.createElement("input");
-        t.type = "text"; t.value = c.v == null ? "" : c.v;
-        t.onchange = () => post({ trdasmr: "set", i: c.i, v: t.value });
-        row.appendChild(t);
-      }
-      host.appendChild(row);
-    });
-
-    const n = (d.header || []).length, m = (d.controls || []).filter(c => c.k !== "btn").length;
-    $("sceneHint").textContent = n || m
-      ? n + " menü, " + m + " ayar ana panele taşındı. Sahnenin kendi şeridi gizlendi."
-      : "Bu sahnede okunabilen menü bulunamadı.";
-  }
-
-  /* ---------------- kayıt ---------------- */
-  function startRec() {
-    if (!cur) return;
-    recBlob = null;
-    $("dlNow").disabled = true;
-    $("dlNow").textContent = "⬇ İndir";
-    $("recGo").disabled = true;
-    $("recHint").textContent = "Kayıt başlıyor…";
-    post({ trdasmr: "recStart", fps: fps, audio: recSound, bps: bps * 1000000, stopOnBreach: true });
-    setTimeout(() => {
-      if ($("recGo").disabled && !recStarted) {
-        $("recGo").disabled = false;
-        $("recHint").textContent = "Kayıt başlamadı — sahneyi bir kez açıp tekrar dene.";
-      }
-    }, 2500);
-  }
-  function stopRec() { post({ trdasmr: "recStop" }); }
-  function stopRecSoft() { try { post({ trdasmr: "recStop" }); } catch (e) {} clearInterval(tickTimer); }
-
-  $("recGo").onclick = startRec;
-  $("recStop").onclick = stopRec;
-  $("dlNow").onclick = () => {
-    if (!recBlob) return;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(recBlob);
-    a.download = "trdasmr-" + (cur ? cur.id : "sahne") + "-" + Date.now() + ".webm";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
-  };
-
-  const segSet = (id, val, key) => {
-    const box = $(id);
-    [...box.children].forEach(x => x.classList.toggle("on", String(x.dataset.v) === String(val)));
-    box.onclick = e => {
-      const b = e.target.closest("button"); if (!b) return;
-      [...box.children].forEach(x => x.classList.toggle("on", x === b));
-      if (key === "len") recLen = +b.dataset.v;
-      if (key === "q") bps = +b.dataset.v;
-      if (key === "fps") fps = +b.dataset.v;
-      if (key === "snd") recSound = b.dataset.v === "on";
-      LS.s(key, key === "snd" ? (recSound ? "on" : "off") : (key === "len" ? recLen : key === "q" ? bps : fps));
-    };
-  };
-  segSet("segLen", recLen, "len");
-  segSet("segQ", bps, "q");
-  segSet("segFps", fps, "fps");
-  segSet("segSnd", recSound ? "on" : "off", "snd");
-
   drawTabs(); drawGrid();
-  const want = location.hash.replace("#", "");
-  const g0 = GAMES.find(g => g.id === want);
+  const g0 = GAMES.find(g => g.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
-  /* eski service worker / önbellek temizliği */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
       try {
