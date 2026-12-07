@@ -115,24 +115,29 @@ ok("görünen kart = oyun - (aile-1)", totalVisibleCards > 0 && totalVisibleCard
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 // Basit bir önizleme: başlık + kart kutuları (gerçek tarayıcı yok)
 ctx.fillStyle = "#0a0a10"; ctx.fillRect(0, 0, W, H);
-ctx.fillStyle = "#ececf5"; ctx.font = "800 30px sans-serif";
-ctx.fillText("Oyunlar", 18, 56);
+ctx.fillStyle = "#ececf5"; ctx.font = "800 28px sans-serif";
+ctx.fillText("Oyunlar", 16, 48);
 ctx.fillStyle = "#8d8da8"; ctx.font = "500 13px sans-serif";
-ctx.fillText((nodes.sub.textContent || ""), 18, 78);
-let y = 110;
+ctx.fillText((nodes.sub.textContent || ""), 16, 68);
+let y = 96;
+const COLS = 4, GAP = 9, PAD = 16;
 catNodes.forEach(sec => {
   const title = (sec.innerHTML.match(/<h2>([^<]*)/) || [, "?"])[1];
   ctx.fillStyle = "#ececf5"; ctx.font = "800 15px sans-serif";
   ctx.fillText(title, 18, y); y += 20;
   const row = sec.children.find(c => c.className === "row");
-  let x = 18;
-  (row ? row.children : []).forEach(() => {
+  const items = row ? row.children : [];
+  const cw = (W - PAD * 2 - GAP * (COLS - 1)) / COLS;
+  items.forEach((c, i) => {
+    const x = PAD + (i % COLS) * (cw + GAP);
+    const yy = y + Math.floor(i / COLS) * (cw + 22);
     ctx.fillStyle = "#191926"; ctx.strokeStyle = "#23233a";
-    roundRect(ctx, x, y, (W - 36 - 11) / 2, 120, 14); ctx.fill(); ctx.stroke();
-    x += (W - 36 - 11) / 2 + 11;
-    if (x > W - 120) { x = 18; y += 132; }
+    roundRect(ctx, x, yy, cw, cw, 13); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#6c6c85"; ctx.font = "700 10px sans-serif";
+    const nm = (c.innerHTML.match(/class="nm">([^<]*)/) || [, ""])[1];
+    ctx.fillText(nm.slice(0, 12), x + 1, yy + cw + 12);
   });
-  y += 138;
+  y += Math.ceil(items.length / COLS) * (cw + 22) + 16;
 });
 function roundRect(c, x, y, w, h, r) {
   c.beginPath();

@@ -1,6 +1,6 @@
 /* Service worker — çevrimdışı çalışma + PWA kurulabilirliği.
    Strateji: ağ önce, başarısızsa önbellek (galeri her zaman taze kalsın). */
-const CACHE = "oyun-v4";
+const CACHE = "oyun-v5";
 const CORE = [
   "./",
   "./index.html",
