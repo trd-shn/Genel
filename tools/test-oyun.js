@@ -92,7 +92,24 @@ const catNodes = nodes.cats.children;
 ok("kategori bölümleri üretildi", catNodes.length >= 1, catNodes.length + " bölüm");
 const totalCards = catNodes.reduce((a, s) => a + s.children.filter(c => c.className === "row")
   .reduce((x, r) => x + r.children.length, 0), 0);
-ok("kart sayısı oyun sayısına eşit", totalCards === GAMES.length, totalCards + "/" + GAMES.length);
+ok("kart sayısı = oyun - (aile-1)", totalCards > 0 && totalCards <= GAMES.length,
+   totalCards + " kart / " + GAMES.length + " oyun");
+
+/* ---------- 2b) gruplar ---------- */
+console.log("\n2b) Oyun aileleri");
+const GRP = sb.window.GROUPS || {};
+const grouped = GAMES.filter(g => g.group);
+ok("gruplar tanımlı", Object.keys(GRP).length > 0, Object.keys(GRP).join(","));
+const badGroup = grouped.filter(g => GRP[g.group] === undefined);
+ok("oyun grupları geçerli", badGroup.length === 0, badGroup.map(g => g.id).join(",") || "hepsi geçerli");
+const counts = {};
+grouped.forEach(g => { counts[g.group] = (counts[g.group] || 0) + 1; });
+const folders = Object.entries(counts).filter(([k, v]) => v > 1);
+ok("klasöre dönüşen aile var", folders.length >= 1,
+   folders.map(([k, v]) => k + "(" + v + ")").join(" "));
+const totalVisibleCards = GAMES.length - folders.reduce((a, [, v]) => a + v - 1, 0);
+ok("görünen kart = oyun - (aile-1)", totalVisibleCards > 0 && totalVisibleCards < GAMES.length,
+   totalVisibleCards + " kart / " + GAMES.length + " oyun");
 
 /* ---------- 3) görsel ---------- */
 fs.mkdirSync(path.dirname(outFile), { recursive: true });

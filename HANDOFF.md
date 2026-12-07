@@ -44,6 +44,22 @@ sw.js               çevrimdışı önbellek (oyun-v1)
 ---
 
 
+## 0c. OYUN AİLELERİ / KLASÖRLER (BUILD v16, 2026-12-07)
+
+Aynı aileden **2+ oyun** artık menüde **tek klasör kartı** olarak görünüyor; içine girince varyantlar listeleniyor.
+
+| klasör | sürüm | içindekiler |
+|---|---|---|
+| NexusBoxLab | 5 | nexusboxlab, -studio, -pro, -max, -plus |
+| Forge Lab | 3 | forge-lab, -nexus, -triple |
+| Nexus Industrial | 2 | nexus-industrial, -2 |
+| Physics Machine Lab | 2 | physics-machine-lab, makine-lab |
+
+Tek oyunlu aileler doğrudan kart: `crush-lab`, `physics-lab-suite`, `simforge`.
+Menüde **7 kart** (15 oyun). `catalog.js`: `GROUPS` + `GAMES[].group`.
+
+**Ayarlar/modlar hakkında ölçüm:** derlenmiş dosyalarda her oyunda mod/makine listesi + ayar etiketleri var (Crush Lab: 5 ayar etiketi, 52 ad; physics-lab-suite: 169 ad). Yani "hiç değiştirilmiyor" şikayeti büyük olasılıkla **eski önbellek** (v12 uygulama merkezi) veya **iframe içinde tıklama/dokunma** sorunu. Tarayıcı bu ortamda çalıştırılamadığı için tıklama testi yapılamadı.
+
 ## 0b. TÜM OYUNLAR YERLEŞTİ (BUILD v15, 2026-12-07)
 
 15 zip Drive'dan indirildi (`ok*.zip`), **vite + vite-plugin-singlefile** ile tek dosyaya derlendi → `games/<id>/index.html`.

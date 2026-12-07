@@ -66,6 +66,11 @@
   .card .nm{font-size:12.8px;font-weight:700;letter-spacing:-.01em;line-height:1.25;
     display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   .card .tg{font-size:10.5px;color:#6c6c85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .stack{position:absolute;inset:0;display:grid;place-items:center;font-size:38px}
+  .card.folder .thumb::after{content:"";position:absolute;left:10px;bottom:10px;right:10px;height:5px;
+    border-radius:9px;background:rgba(255,255,255,.14)}
+  .card .cnt{position:absolute;top:8px;left:8px;font:800 9.5px/1 ui-monospace,monospace;letter-spacing:.06em;
+    background:rgba(10,10,16,.72);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:3px 6px;color:#cfcfe6}
   .card.new::after{content:"YENİ";position:absolute;top:8px;right:8px;font:800 8.5px/1 ui-monospace,monospace;
     letter-spacing:.09em;background:rgba(126,240,255,.16);color:var(--acc);border-radius:5px;padding:3px 5px}
   .empty{max-width:640px;margin:34px auto;text-align:center;color:#6c6c85;font-size:13.5px;line-height:1.7}
@@ -119,7 +124,7 @@
 </div>
 
 <script>
-window.BUILD = "v15";
+window.BUILD = "v16";
 </script>
 <script src="catalog.js"></script>
 <script>
@@ -166,6 +171,59 @@ window.BUILD = "v15";
     return b;
   }
 
+  /* ---------- klasör kartı ---------- */
+  function folderCard(f) {
+    const meta = (window.GROUPS || {})[f.__folder] || { name: f.__folder, desc: "" };
+    const first = f.mates[0];
+    const b = document.createElement("button");
+    b.className = "card folder";
+    b.innerHTML =
+      '<div class="thumb" style="background:linear-gradient(160deg,' + (first.color || "#20203a") + ',#0d0d15)">' +
+        '<div class="stack">' + (first.icon || "📁") + "</div>" +
+        '<span class="cnt">' + f.mates.length + " sürüm</span>" +
+      "</div>" +
+      '<div class="meta"><div class="nm">' + esc(meta.name) + "</div>" +
+      '<div class="tg">' + esc(meta.desc || f.mates.length + " varyant") + "</div></div>";
+    b.addEventListener("click", function () { openFolder(f.__folder, f.mates); });
+    return b;
+  }
+
+  /* ---------- klasör sayfası (alt menü) ---------- */
+  const folderEl = document.createElement("div");
+  folderEl.id = "folder";
+  folderEl.style.cssText = "position:fixed;inset:0;z-index:55;background:#0a0a10;display:none;" +
+    "overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 30px)";
+  document.body.appendChild(folderEl);
+
+  function openFolder(key, mates) {
+    const meta = (window.GROUPS || {})[key] || { name: key, desc: "" };
+    folderEl.innerHTML = "";
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;align-items:center;gap:11px;margin-bottom:16px";
+    const back = document.createElement("button");
+    back.className = "iconbtn";
+    back.style.cssText += "border:1px solid #202034;background:#12121c;color:#fff";
+    back.textContent = "←";
+    back.addEventListener("click", closeFolder);
+    const t = document.createElement("div");
+    t.innerHTML = '<div style="font:800 20px/1.2 inherit">' + esc(meta.name) + '</div>' +
+      '<div style="font-size:12px;color:#8d8da8;margin-top:3px">' + esc(meta.desc || "") + "</div>";
+    bar.appendChild(back); bar.appendChild(t);
+    folderEl.appendChild(bar);
+
+    const row = document.createElement("div");
+    row.className = "row";
+    mates.forEach(function (g) { row.appendChild(card(g)); });
+    folderEl.appendChild(row);
+    folderEl.style.display = "block";
+    history.pushState({ folder: key }, "", "#" + key);
+  }
+  function closeFolder(silent) {
+    folderEl.style.display = "none";
+    folderEl.innerHTML = "";
+    if (!silent && location.hash) history.replaceState(null, "", location.pathname);
+  }
+
   /* ---------- ana ekran ---------- */
   function render(filter) {
     const f = (filter || "").trim().toLowerCase();
@@ -183,6 +241,24 @@ window.BUILD = "v15";
     }
 
     let shown = 0;
+    const GRP = window.GROUPS || {};
+
+    /* Aynı aileden 2+ oyun → tek klasör kartı; tek oyun → normal kart */
+    function cardsOf(items) {
+      const groups = {};
+      items.forEach(function (g) { if (g.group) (groups[g.group] = groups[g.group] || []).push(g); });
+      const out = [], done = {};
+      items.forEach(function (g) {
+        if (!g.group) { out.push(g); return; }
+        if (done[g.group]) return;
+        done[g.group] = true;
+        const mates = groups[g.group] || [];
+        if (mates.length > 1) out.push({ __folder: g.group, mates: mates, cat: g.cat });
+        else out.push(g);
+      });
+      return out;
+    }
+
     CATS.forEach(function (cat) {
       const inCat = list.filter(function (g) { return (g.cat || "diger") === cat.key; });
       if (!inCat.length) return;
@@ -193,7 +269,10 @@ window.BUILD = "v15";
         (cat.desc ? '<p class="cdesc">' + esc(cat.desc) + "</p>" : "");
       const row = document.createElement("div");
       row.className = "row";
-      inCat.forEach(function (g) { row.appendChild(card(g)); });
+      cardsOf(inCat).forEach(function (g) {
+        if (g.__folder) row.appendChild(folderCard(g));
+        else row.appendChild(card(g));
+      });
       sec.appendChild(row);
       catsEl.appendChild(sec);
     });
@@ -268,6 +347,7 @@ window.BUILD = "v15";
     setTimeout(function () { open(g); }, 20);
   });
   window.addEventListener("popstate", function () {
+    if (folderEl.style.display === "block" && !(history.state && history.state.folder)) { closeFolder(true); }
     if (stage.classList.contains("on")) {
       if (history.state && history.state.game && byId[history.state.game]) {
         const g = byId[history.state.game];
