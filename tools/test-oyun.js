@@ -81,14 +81,19 @@ console.log("\n5) Harita");
 const map = JSON.parse(fs.readFileSync(path.join(root, "map.json"), "utf8"));
 const md2 = fs.readFileSync(path.join(root, "MAP.md"), "utf8");
 ok("map.json 15 oyun", map.length === 15, map.length + " oyun");
-ok("her oyunun listesi var", map.every(o => o.listeler.length >= 1),
-   map.filter(o => !o.listeler.length).map(o => o.id).join(",") || "hepsi dolu");
-ok("toplam öğe > 500", map.reduce((a, o) => a + o.listeler.reduce((b, l) => b + l.n, 0), 0) > 500);
+ok("her oyunun grubu var", map.every(o => (o.gruplar || []).length >= 1),
+   map.filter(o => !(o.gruplar || []).length).map(o => o.id).join(",") || "hepsi dolu");
+ok("toplam öğe > 500", map.reduce((a, o) => a + o.gruplar.reduce((b, g) => b + g.n, 0), 0) > 500);
 ok("harita sırası katalogla aynı", map.every((o, i) => o.id === GAMES[i].id));
 ok("MAP.md üretildi", md2.indexOf("Oyun Haritası") > 0 && md2.length > 5000);
 ok("uygulamada harita paneli", html.indexOf('id="mapPanel"') > 0 && html.indexOf("renderMap") > 0);
 ok("harita: öğeyi aç", html.indexOf('trdasmr: "clickLabel"') > 0);
-ok("harita: gizle", html.indexOf("trdasmr:harita-gizli") > 0);
+ok("harita: gruplu liste", html.indexOf("gName(") > 0 && html.indexOf('trdasmr: "rowLabels"') > 0);
+ok("harita: canlı satır eşleşmesi", html.indexOf("liveRowsOf") > 0);
+ok("grup adı verilebiliyor", html.indexOf("trdasmr:grup-adlari") > 0);
+ok("map.json gruplu", map.every(o => o.gruplar) && map.some(o => o.gruplar.some(g => g.label)));
+const mods2 = fs.readFileSync(path.join(root, "mods.js"), "utf8");
+ok("oyun içinde satır adı görünüyor", mods2.indexOf("paintRowLabel") > 0 && mods2.indexOf("rowLabels") > 0);
 
 console.log("\nSONUÇ: " + (fail ? fail + " test BAŞARISIZ" : "tüm testler geçti"));
 process.exit(fail ? 1 : 0);
