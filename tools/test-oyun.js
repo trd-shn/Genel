@@ -7,7 +7,6 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { createCanvas } = require("@napi-rs/canvas");
 
 const root = path.join(__dirname, "..");
 const outFile = process.argv[2] || "output/oyun-merkezi.png";
@@ -36,9 +35,7 @@ ok("klasörler var", missing.length === 0, missing.map(g => g.id).join(",") || "
 
 /* ---------- 2) ana ekran ---------- */
 console.log("\n2) Ana ekran çizimi");
-const W = 430, H = 900;
-const cv = createCanvas(W, H);
-const ctx = cv.getContext("2d");
+const W = 430, H = 900; // referans ölçü (DOM taklidi için)
 
 function el(tag) {
   const e = {
@@ -51,7 +48,9 @@ function el(tag) {
     get innerHTML() { return this._html; },
     setAttribute() {}, removeAttribute() {}, focus() {}, click() {},
     getBoundingClientRect() { return { left: 0, top: 0, width: W, height: H }; },
-    querySelectorAll() { return []; }
+    querySelectorAll() { return []; }, querySelector() { return null; },
+    closest() { return null; }, parentElement: null, children: [],
+    onclick: null,
   };
   return e;
 }
@@ -62,6 +61,7 @@ nodes.frame.src = "";
 
 const doc = {
   addEventListener() {}, removeEventListener() {},
+  querySelectorAll() { return []; }, querySelector() { return null; },
   getElementById(id) { return nodes[id] || (nodes[id] = el("div")); },
   createElement: el,
   title: "",
@@ -73,28 +73,30 @@ const sb = {
   requestAnimationFrame: () => 1, cancelAnimationFrame: () => {},
   document: doc, location: { hash: "", pathname: "/", reload() {} },
   history: { pushState() {}, replaceState() {}, state: null, back() {} },
-  addEventListener() {}, navigator: {}
+  addEventListener() {}, navigator: {},
+  localStorage: { _d: {}, getItem(k) { return this._d[k] ?? null; }, setItem(k, v) { this._d[k] = String(v); } },
+  MediaRecorder: function () {}, screen: {}, caches: undefined
 };
 sb.window = sb;
 vm.createContext(sb);
 
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-ok("index.html'de catalog.js var", html.indexOf('src="catalog.js"') > 0);
-ok("eski uygulama betiği yok", html.indexOf("kristal") < 0 && html.indexOf("ezme-engine") < 0);
-ok("iframe var", html.indexOf('<iframe id="frame"') > 0);
+ok("catalog.js bağlı", html.indexOf('src="catalog.js"') > 0);
+ok("sade tek tip arayüz", html.indexOf("brandbar") > 0 && html.indexOf('id="sheet"') > 0);
+ok("iframe sahne var", html.indexOf('<iframe id="frame"') > 0);
+ok("ortak panel sekmeleri", html.indexOf('data-p="rec"') > 0 && html.indexOf('data-p="disp"') > 0 && html.indexOf('data-p="scene"') > 0);
+ok("marka TrdAsmr", html.indexOf("TrdAsmr") > 0 && html.indexOf("NexusBoxLab") < 0);
 
 vm.runInContext(fs.readFileSync(path.join(root, "catalog.js"), "utf8"), sb);
 // kabuk scriptini çıkar ve çalıştır
-const m = html.match(/<script>\s*\/\* ============ OYUN MERKEZİ KABUĞU[\s\S]*?<\/script>/);
+const m = html.match(/<script>\s*\/\* ============ TrdAsmr[\s\S]*?<\/script>/);
 ok("kabuk scripti bulundu", !!m);
 if (m) vm.runInContext(m[0].replace(/<\/?script>/g, ""), sb);
 
-const catNodes = nodes.cats.children;
-ok("kategori bölümleri üretildi", catNodes.length >= 1, catNodes.length + " bölüm");
-const totalCards = catNodes.reduce((a, s) => a + s.children.filter(c => c.className === "row")
-  .reduce((x, r) => x + r.children.length, 0), 0);
-ok("kart sayısı = oyun - (aile-1)", totalCards > 0 && totalCards <= GAMES.length,
-   totalCards + " kart / " + GAMES.length + " oyun");
+const cells = nodes.grid.children.filter(c => c.className === "cell");
+ok("ızgara kartları üretildi", cells.length >= 1, cells.length + " kart");
+ok("kart sayısı = oyun - (aile-1)", cells.length > 0 && cells.length <= GAMES.length,
+   cells.length + " kart / " + GAMES.length + " oyun");
 
 /* ---------- 2b) gruplar ---------- */
 console.log("\n2b) Oyun aileleri");
@@ -112,40 +114,5 @@ const totalVisibleCards = GAMES.length - folders.reduce((a, [, v]) => a + v - 1,
 ok("görünen kart = oyun - (aile-1)", totalVisibleCards > 0 && totalVisibleCards < GAMES.length,
    totalVisibleCards + " kart / " + GAMES.length + " oyun");
 
-/* ---------- 3) görsel ---------- */
-fs.mkdirSync(path.dirname(outFile), { recursive: true });
-// Basit bir önizleme: başlık + kart kutuları (gerçek tarayıcı yok)
-ctx.fillStyle = "#0a0a10"; ctx.fillRect(0, 0, W, H);
-ctx.fillStyle = "#ececf5"; ctx.font = "800 28px sans-serif";
-ctx.fillText("Oyunlar", 16, 48);
-ctx.fillStyle = "#8d8da8"; ctx.font = "500 13px sans-serif";
-ctx.fillText((nodes.sub.textContent || ""), 16, 68);
-let y = 96;
-const COLS = 4, GAP = 9, PAD = 16;
-catNodes.forEach(sec => {
-  const title = (sec.innerHTML.match(/<h2>([^<]*)/) || [, "?"])[1];
-  ctx.fillStyle = "#ececf5"; ctx.font = "800 15px sans-serif";
-  ctx.fillText(title, 18, y); y += 20;
-  const row = sec.children.find(c => c.className === "row");
-  const items = row ? row.children : [];
-  const cw = (W - PAD * 2 - GAP * (COLS - 1)) / COLS;
-  items.forEach((c, i) => {
-    const x = PAD + (i % COLS) * (cw + GAP);
-    const yy = y + Math.floor(i / COLS) * (cw + 22);
-    ctx.fillStyle = "#191926"; ctx.strokeStyle = "#23233a";
-    roundRect(ctx, x, yy, cw, cw, 13); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#6c6c85"; ctx.font = "700 10px sans-serif";
-    const nm = (c.innerHTML.match(/class="nm">([^<]*)/) || [, ""])[1];
-    ctx.fillText(nm.slice(0, 12), x + 1, yy + cw + 12);
-  });
-  y += Math.ceil(items.length / COLS) * (cw + 22) + 16;
-});
-function roundRect(c, x, y, w, h, r) {
-  c.beginPath();
-  c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-}
-fs.writeFileSync(outFile, cv.toBuffer("image/png"));
-console.log("\nönizleme:", outFile);
 console.log("\nSONUÇ: " + (fail ? fail + " test BAŞARISIZ" : "tüm testler geçti"));
 process.exit(fail ? 1 : 0);
