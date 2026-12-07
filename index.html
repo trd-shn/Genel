@@ -21,7 +21,9 @@
   .brandbar{display:flex;align-items:center;gap:8px;margin:0 4px 12px}
   .brandbar .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
   .brandbar b{font-size:15px;font-weight:800}
-  .brandbar small{margin-left:auto;font:600 10px ui-monospace,monospace;color:#464659}
+  .brandbar small{font:600 10px ui-monospace,monospace;color:#464659}
+  .brandbar #ver{margin-left:auto;color:#5c8;border:1px solid #244;border-radius:6px;padding:2px 5px;cursor:pointer}
+  .brandbar #cnt{margin-left:6px}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   @media (min-width:760px){ .grid{grid-template-columns:repeat(6,1fr)} }
   .cell{border:0;padding:0;background:none;font-family:inherit;color:inherit;cursor:pointer;
@@ -67,7 +69,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v24.1</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -76,6 +78,7 @@
   <div class="lh">Uygulama logu
     <button id="logCopy">Kopyala</button>
     <button id="logDl">İndir</button>
+    <button id="logUpd">Güncelle</button>
     <button id="logClose">Kapat</button>
   </div>
   <pre id="logTxt"></pre>
@@ -94,8 +97,15 @@
   </div>
 </div>
 
-<script>window.BUILD = "v24";</script>
-<script src="catalog.js"></script>
+<script>
+/* eski service worker / önbellek kalıntısı varsa hemen temizle */
+window.BUILD = "v24.1";
+try{
+  if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
+  if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
+}catch(e){}
+</script>
+<script src="catalog.js?b=v24.1"></script>
 <script>
 /* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
    Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
@@ -119,6 +129,20 @@
 
   $("logBtn").onclick = () => { $("logPanel").classList.toggle("on"); $("logTxt").textContent = LOG.join("\n"); };
   $("logClose").onclick = () => $("logPanel").classList.remove("on");
+  $("logUpd").onclick = () => forceUpdate();
+  $("ver").onclick = () => forceUpdate();
+
+  async function forceUpdate() {
+    log("güncelleme zorlanıyor…");
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    } catch (e) {}
+    try {
+      if ("caches" in window) { const k = await caches.keys(); await Promise.all(k.map(x => caches.delete(x))); }
+    } catch (e) {}
+    location.replace(location.pathname + "?v=" + Date.now() + (location.hash || ""));
+  }
   $("logCopy").onclick = async () => {
     const txt = LOG.join("\n") || "(boş)";
     try { await navigator.clipboard.writeText(txt); $("logCopy").textContent = "kopyalandı"; }

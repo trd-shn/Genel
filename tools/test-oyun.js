@@ -35,7 +35,9 @@ ok("iframe sahne", html.indexOf('<iframe id="frame"') > 0);
 ok("alt/üst panel yok", !/id="sheet"|nativeBar|Sahne Ayarları/.test(html));
 ok("kayıt kodu yok", !/MediaRecorder|getDisplayMedia|captureStream/.test(html));
 ok("marka TrdAsmr", html.indexOf("TrdAsmr") > 0);
-ok("build v24", /BUILD = "v24"/.test(html));
+ok("sürüm etiketi görünür", html.indexOf('id="ver"') > 0);
+ok("zorla güncelleme var", html.indexOf("forceUpdate") > 0);
+ok("catalog sürüm parametreli", /catalog\.js\?b=/.test(html));
 ok("uygulama içi log", html.indexOf('id="logBtn"') > 0 && html.indexOf('id="logTxt"') > 0
    && html.indexOf("unhandledrejection") > 0);
 ok("log kopyala/indir", html.indexOf('id="logCopy"') > 0 && html.indexOf('id="logDl"') > 0);
