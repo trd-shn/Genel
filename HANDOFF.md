@@ -44,6 +44,21 @@ sw.js               çevrimdışı önbellek (oyun-v1)
 ---
 
 
+## 0d. ⚠️ YAYIN HATASI (açık sorun)
+
+- PR #22'den sonra main'e yapılan push'lar **hiç workflow çalıştırmıyor** (run oluşmuyor; #23–#27 denendi).
+- İlk belirti `startup_failure` (run 47900573890, sha 9ecb6fd), sonrasında hiç run yok.
+- Denenenler: action sürümleri güncellendi (v5/v6), `environment` + `concurrency` kaldırıldı, workflow yeniden adlandırıldı (`pages.yml`, name: pages).
+- **Yapılamayan:** `gh api repos/.../actions/permissions` → 403 (token'da yetki yok), `gh workflow run` → 403.
+- **Muhtemel sebep:** depo/hesap düzeyinde Actions kısıtı (Settings → Actions → General) veya Pages kaynak ayarı.
+- **Kullanıcı adımı:** GitHub → depo → Settings → Actions → General → "Allow all actions and reusable workflows" + Save; sonra Actions sekmesi → "pages" → Run workflow.
+
+### Bu ortamın kısıtları (tekrar denemeyin)
+- Playwright/Chrome indirme: Google CDN kapalı → başarısız.
+- `@sparticuz/chromium` npm'den geliyor ama `/tmp/chromium` **libnspr4.so** istiyor, apt kapalı, sudo yok → çalışmıyor.
+- jsdom: Vite `type="module"` betiklerini çalıştırmıyor → oyun içi tıklama testi yapılamıyor.
+- github.io'ya curl: TLS kapalı → canlı site doğrulanamıyor.
+
 ## 0c. OYUN AİLELERİ / KLASÖRLER (BUILD v16, 2026-12-07)
 
 Aynı aileden **2+ oyun** artık menüde **tek klasör kartı** olarak görünüyor; içine girince varyantlar listeleniyor.
