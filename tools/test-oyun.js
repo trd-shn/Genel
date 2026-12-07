@@ -37,6 +37,11 @@ ok("kayıt kodu yok", !/MediaRecorder|getDisplayMedia|captureStream/.test(html))
 ok("marka TrdAsmr", html.indexOf("TrdAsmr") > 0);
 ok("sürüm etiketi görünür", html.indexOf('id="ver"') > 0);
 ok("zorla güncelleme var", html.indexOf("forceUpdate") > 0);
+ok("klasörler numaralı", html.indexOf('class="no"') > 0 || html.indexOf("'no'") > 0);
+ok("uygulama içi düzenleme modu", html.indexOf('id="editBtn"') > 0 && html.indexOf('id="editBar"') > 0);
+ok("sıra / ad / gizle", html.indexOf('id="eMove"') > 0 && html.indexOf('id="eRename"') > 0 && html.indexOf('id="eHide"') > 0);
+ok("ayarları gönder (JSON)", html.indexOf('id="eSend"') > 0 && html.indexOf("trdasmr-duzen.json") > 0);
+ok("düzen cihazda saklanıyor", html.indexOf("trdasmr:duzen") > 0);
 ok("catalog sürüm parametreli", /catalog\.js\?b=/.test(html));
 ok("uygulama içi log", html.indexOf('id="logBtn"') > 0 && html.indexOf('id="logTxt"') > 0
    && html.indexOf("unhandledrejection") > 0);

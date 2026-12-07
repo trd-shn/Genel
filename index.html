@@ -32,9 +32,36 @@
     background:linear-gradient(160deg,#191926,#0c0c13);display:grid;place-items:center;font-size:22px;
     transition:transform .12s}
   .cell:active .sq{transform:scale(.96)}
+  .cell .sq .no{position:absolute;top:4px;right:4px;min-width:15px;height:15px;border-radius:5px;
+    background:rgba(255,138,61,.92);color:#150a02;font:800 9px/15px ui-monospace,monospace;text-align:center}
+  .cell .x{position:absolute;top:-6px;left:-6px;width:19px;height:19px;border-radius:50%;
+    background:#ff5a5a;color:#fff;font:800 11px/19px ui-sans-serif;text-align:center;display:none}
+  body.edit .cell .x{display:block}
+  body.edit .cell .sq{outline:2px dashed rgba(255,138,61,.5)}
+  #editBar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+    padding:calc(10px + env(safe-area-inset-bottom)) 12px 12px;background:#0e0e15;
+    border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;color:#ececf5}
+  body.edit #editBar{display:block}
+  #editBar h4{margin:0 0 8px;font:800 12px ui-sans-serif;color:#9a9ab2}
+  #editBar .wrap{display:flex;gap:6px;flex-wrap:wrap}
+  #editBar button{flex:1 1 30%;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
+    border-radius:9px;padding:10px 6px;font:700 11px inherit;font-family:inherit;cursor:pointer}
+  #editBar button.acc{border-color:rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:#7ef0ff}
+  #editBar button.del{border-color:rgba(255,90,90,.6);background:rgba(255,90,90,.14);color:#ff9b9b}
+  #editBar {max-height:52vh;overflow:auto}
+  #editList{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;
+    font:600 11px ui-monospace,monospace;color:#8f8fa8;max-height:120px;overflow:auto}
+  #editList div{display:flex;gap:6px}
+  #editList b{color:#ff8a3d;min-width:18px}
+  #editList .hide{color:#4a4a5e;text-decoration:line-through}
+  #editCount{font:700 10.5px ui-monospace,monospace;color:#7ef0ff;margin-top:6px}
   .cell .sq .badge{position:absolute;top:4px;left:4px;font:800 7.5px/1 ui-monospace,monospace;
     background:rgba(8,8,12,.8);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:2px 4px;color:#c9c9dd}
   /* log */
+  #editBtn{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
+    height:44px;padding:0 12px;border-radius:22px;border:1px solid #2a2a3a;background:#12121a;
+    color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
+  body.edit #editBtn{color:#ff8a3d;border-color:rgba(255,138,61,.6)}
   #logBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
     width:44px;height:44px;border-radius:50%;border:1px solid #2a2a3a;background:#12121a;
     color:#8f8fa8;font:800 10px ui-monospace,monospace;cursor:pointer}
@@ -69,11 +96,28 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v24.1</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v25</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
 <button id="logBtn" aria-label="Log">log</button>
+<button id="editBtn">✎ düzenle</button>
+
+<div id="editBar">
+  <h4>Düzenleme · istediğin gibi oynat, sonra "ayarları gönder"</h4>
+  <div id="editList"></div>
+  <div class="wrap">
+    <button id="eMove">↑ Sıra değiştir</button>
+    <button id="eRename">✎ Ad değiştir</button>
+    <button id="eHide">✕ Gizle</button>
+    <button id="eUp">◀ Öne al</button>
+    <button id="eDown">▶ Sona al</button>
+    <button id="eReset">↺ Sıfırla</button>
+    <button id="eSend" class="acc">⤴ Ayarları gönder</button>
+    <button id="eClose">Kapat</button>
+  </div>
+  <div id="editCount"></div>
+</div>
 <div id="logPanel">
   <div class="lh">Uygulama logu
     <button id="logCopy">Kopyala</button>
@@ -99,13 +143,13 @@
 
 <script>
 /* eski service worker / önbellek kalıntısı varsa hemen temizle */
-window.BUILD = "v24.1";
+window.BUILD = "v25";
 try{
   if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
   if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
 }catch(e){}
 </script>
-<script src="catalog.js?b=v24.1"></script>
+<script src="catalog.js?b=v25"></script>
 <script>
 /* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
    Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
@@ -164,24 +208,147 @@ try{
 
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+  /* ---------------- düzenleme durumu (cihazda saklanır) ---------------- */
+  const LSK = "trdasmr:duzen";
+  let dzn = null;
+  function loadDzn() {
+    try {
+      const raw = localStorage.getItem(LSK);
+      if (raw) { dzn = JSON.parse(raw); if (!Array.isArray(dzn.order)) dzn = null; }
+    } catch (e) { dzn = null; }
+    if (!dzn) dzn = { order: GAMES.map(g => g.id), hidden: [], names: {} };
+    // katalog değiştiyse yeni oyunları sona ekle, silinenleri at
+    const ids = GAMES.map(g => g.id);
+    dzn.order = dzn.order.filter(id => ids.includes(id)).concat(ids.filter(id => !dzn.order.includes(id)));
+    dzn.hidden = (dzn.hidden || []).filter(id => ids.includes(id));
+    dzn.names = dzn.names || {};
+    return dzn;
+  }
+  function saveDzn() { try { localStorage.setItem(LSK, JSON.stringify(dzn)); } catch (e) {} }
+  function visibleGames() {
+    return dzn.order.map(id => GAMES.find(g => g.id === id)).filter(Boolean)
+      .filter(g => !dzn.hidden.includes(g.id));
+  }
+  function nameOf(g) { return dzn.names[g.id] || g.name; }
+  function noOf(g) { return dzn.order.indexOf(g.id) + 1; }
+
   function draw() {
     gridEl.innerHTML = "";
-    GAMES.forEach(g => {
+    visibleGames().forEach(g => {
       const b = document.createElement("button");
       b.className = "cell";
       b.innerHTML =
         '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
           esc(g.icon || "▶") +
-        '</div><div class="nm">' + esc(g.name) + "</div>";
-      b.onclick = () => open(g);
+          '<span class="no">' + noOf(g) + "</span>" +
+          '<span class="x">✕</span>' +
+        '</div><div class="nm">' + esc(nameOf(g)) + "</div>";
+      b.onclick = () => { if (document.body.classList.contains("edit")) return selectCell(g.id, b); open(g); };
       gridEl.appendChild(b);
     });
-    $("cnt").textContent = GAMES.length + " oyun";
+    $("cnt").textContent = visibleGames().length + " oyun" + (dzn.hidden.length ? " · " + dzn.hidden.length + " gizli" : "");
   }
+
+
+  /* ---------------- düzenleme modu ---------------- */
+  let sel = null;
+  function selectCell(id, el) {
+    sel = id;
+    document.querySelectorAll(".cell").forEach(c => c.style.outline = "");
+    document.querySelectorAll(".cell .sq").forEach(c => c.style.outline = "");
+    if (el) el.querySelector(".sq").style.outline = "2px solid #7ef0ff";
+    renderEditList();
+  }
+  function renderEditList() {
+    const list = $("editList");
+    list.innerHTML = "";
+    dzn.order.forEach(id => {
+      const g = GAMES.find(x => x.id === id); if (!g) return;
+      const d = document.createElement("div");
+      const hidden = dzn.hidden.includes(id);
+      d.innerHTML = "<b>" + (dzn.order.indexOf(id) + 1) + "</b><span class='" + (hidden ? "hide" : "") + "'>" +
+        esc(nameOf(g)) + (hidden ? " (gizli)" : "") + "</span>";
+      d.onclick = () => selectCell(id, null);
+      list.appendChild(d);
+    });
+    $("editCount").textContent = "seçili: " + (sel ? "#" + (dzn.order.indexOf(sel) + 1) + " " + (GAMES.find(g => g.id === sel) || {}).name : "yok");
+  }
+  function enterEdit(on) {
+    document.body.classList.toggle("edit", on);
+    if (on) { renderEditList(); draw(); }
+  }
+  $("editBtn").onclick = () => enterEdit(!document.body.classList.contains("edit"));
+  $("eClose").onclick = () => { enterEdit(false); sel = null; draw(); };
+  $("eReset").onclick = () => {
+    if (!confirm("Düzen sıfırlansın mı? (adlar, gizlemeler, sıra)")) return;
+    try { localStorage.removeItem(LSK); } catch (e) {}
+    dzn = loadDzn(); saveDzn(); sel = null; draw(); renderEditList();
+  };
+  function needSel() { if (!sel) { $("editCount").textContent = "önce bir klasöre dokun"; return false; } return true; }
+
+  $("eUp").onclick = () => {
+    if (!needSel()) return;
+    const i = dzn.order.indexOf(sel);
+    if (i > 0) { dzn.order.splice(i, 1); dzn.order.splice(i - 1, 0, sel); saveDzn(); draw(); renderEditList(); }
+  };
+  $("eDown").onclick = () => {
+    if (!needSel()) return;
+    const i = dzn.order.indexOf(sel);
+    if (i >= 0 && i < dzn.order.length - 1) { dzn.order.splice(i, 1); dzn.order.splice(i + 1, 0, sel); saveDzn(); draw(); renderEditList(); }
+  };
+  $("eMove").onclick = () => {
+    if (!needSel()) return;
+    const to = prompt("Kaçıncı sıraya gelsin? (1-" + dzn.order.length + ")", String(dzn.order.indexOf(sel) + 1));
+    const n = parseInt(to, 10);
+    if (!n || n < 1 || n > dzn.order.length) return;
+    const i = dzn.order.indexOf(sel);
+    dzn.order.splice(i, 1);
+    dzn.order.splice(n - 1, 0, sel);
+    saveDzn(); draw(); renderEditList();
+  };
+  $("eRename").onclick = () => {
+    if (!needSel()) return;
+    const g = GAMES.find(x => x.id === sel); if (!g) return;
+    const v = prompt("Yeni ad:", nameOf(g));
+    if (v == null) return;
+    const t = v.trim();
+    if (!t) { delete dzn.names[sel]; } else { dzn.names[sel] = t.slice(0, 40); }
+    saveDzn(); draw(); renderEditList();
+  };
+  $("eHide").onclick = () => {
+    if (!needSel()) return;
+    const i = dzn.hidden.indexOf(sel);
+    if (i >= 0) dzn.hidden.splice(i, 1); else dzn.hidden.push(sel);
+    saveDzn(); draw(); renderEditList();
+  };
+  $("eSend").onclick = async () => {
+    const payload = {
+      surum: "duzen-1",
+      tarih: new Date().toISOString(),
+      sira: dzn.order.map(id => ({ no: dzn.order.indexOf(id) + 1, id: id })),
+      gizli: dzn.hidden,
+      adlar: dzn.names,
+      gorunen: visibleGames().map((g, i) => (i + 1) + ". " + nameOf(g))
+    };
+    const txt = JSON.stringify(payload, null, 1);
+    try { await navigator.clipboard.writeText(txt); $("eSend").textContent = "✓ panoya kopyalandı"; }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); $("eSend").textContent = "✓ kopyalandı"; } catch (e2) { $("eSend").textContent = "kopyalanamadı"; }
+      ta.remove();
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" }));
+    a.download = "trdasmr-duzen.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 6000);
+    log("düzen gönderildi: " + payload.gorunen.length + " görünen, " + payload.gizli.length + " gizli");
+    setTimeout(() => { $("eSend").textContent = "⤴ Ayarları gönder"; }, 2200);
+  };
 
   function open(g) {
     cur = g;
-    const no = (GAMES.findIndex(x => x.id === g.id) + 1);
+    const no = noOf(g);
     const t0 = performance.now();
     log("#" + no + " " + g.id + " açılıyor");
     setTimeout(() => { if (cur === g) log("#" + no + " " + g.id + " hâlâ yükleniyor (" + Math.round(performance.now() - t0) + " ms)"); }, 8000);
@@ -193,7 +360,7 @@ try{
     fit();
   }
   function close() {
-    if (cur) log("#" + (GAMES.findIndex(x => x.id === cur.id) + 1) + " " + cur.id + " kapatıldı");
+    if (cur) log("#" + noOf(cur) + " " + cur.id + " kapatıldı");
     frame.src = "about:blank";
     app.classList.remove("on");
     cur = null;
@@ -229,14 +396,14 @@ try{
     $("loading").style.display = "none";
     fit();
     if (cur) {
-      const no = GAMES.findIndex(x => x.id === cur.id) + 1;
+      const no = noOf(cur);
       log("#" + no + " " + cur.id + " açıldı");
     }
   });
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".stagebox"));
 
-  draw();
+  loadDzn(); draw();
   const g0 = GAMES.find(g => g.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
