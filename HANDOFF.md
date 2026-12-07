@@ -43,6 +43,41 @@ sw.js               çevrimdışı önbellek (oyun-v1)
 
 ---
 
+
+## 0b. TÜM OYUNLAR YERLEŞTİ (BUILD v15, 2026-12-07)
+
+15 zip Drive'dan indirildi (`ok*.zip`), **vite + vite-plugin-singlefile** ile tek dosyaya derlendi → `games/<id>/index.html`.
+
+| id | ad | makine/desen | KB |
+|---|---|---|---|
+| crush-lab | Crush Lab | 52 ad · ayar paneli | 280 |
+| physics-lab-suite | Physics Lab Suite | 169 ad (en zengin) | 519 |
+| nexusboxlab | NexusBoxLab | 107 ad | 399 |
+| nexusboxlab-plus | NexusBoxLab Plus | 88 ad · 20 arena | 355 |
+| nexusboxlab-studio | NexusBoxLab Studio | 107 ad | 409 |
+| nexusboxlab-pro | NexusBoxLab Pro | 133 ad · mermer motoru | 483 |
+| nexusboxlab-max | NexusBoxLab Max | 129 ad · mekanik motor | 481 |
+| forge-lab | Forge Lab | 50 ad | 436 |
+| forge-lab-nexus | Forge Lab Nexus | 22 ad + timl | 441 |
+| forge-lab-triple | Forge Lab Triple | 33 ad | 374 |
+| nexus-industrial | Nexus Industrial | 48 ad | 391 |
+| nexus-industrial-2 | Nexus Industrial 2 | 48 ad (eş) | 393 |
+| makine-lab | Makine Lab | 16 ad TR | 420 |
+| simforge | SimForge | 41 ad | 464 |
+| physics-machine-lab | Physics Machine Lab | 5 modül · 7 stil | 338 |
+
+**Kategoriler:** `ezme` (1) · `fizik` (14). Hepsi aynı aile → yeni tür (kule/bulmaca) sıfırdan yazılmalı.
+
+**Tekrar grupları (silme adayları):**
+- nexus-industrial ≡ nexus-industrial-2 (48 ad, aynı konsol)
+- nexusboxlab ≈ nexusboxlab-studio (107 ad, aynı taban)
+- physics-machine-lab ≈ makine-lab (aynı 5 modül, TR/EN)
+- forge-lab / forge-lab-nexus / forge-lab-triple (3 varyant)
+
+### Öğrenilen kısıtlar
+- **Tarayıcı yok:** Playwright indirmesi ve `/tmp/chromium` (libnspr4 eksik, apt kapalı) başarısız → oyunlar **görsel olarak doğrulanamıyor**; doğrulama derleme + HTTP 200 + kaynak envanteri ile yapılıyor.
+- Chrome/Chromium ikilisi için `npm i @sparticuz/chromium` çalışıyor ama sistem kütüphaneleri eksik.
+
 ## 1. Geçmiş (arşiv notu — kod silindi)
 - v1–v10: uygulama merkezi + 10 makineli ezme motoru (kullanıcı "çöp" buldu).
 - v11: Kristal (diamond-roller-mill) sıfırdan motor + çizim — ölçüm: 2 → 516 taş, 3.9 sn'de halka kırılıyor.
