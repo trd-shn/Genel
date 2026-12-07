@@ -11,9 +11,19 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/checkout@v4
+      # artefaktı elle paketle: upload-pages-artifact v5 github-pages adıyla yüklemiyor
+      - name: Paketle
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude='.git' --exclude='.github' ./ "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site" && tar -cf "$RUNNER_TEMP/artifact.tar" .
+      - name: Yükle
+        uses: actions/upload-artifact@v4
         with:
-          path: .
-      - uses: actions/deploy-pages@v5
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          if-no-files-found: error
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
