@@ -42,6 +42,14 @@ ok("uygulama içi düzenleme modu", html.indexOf('id="editBtn"') > 0 && html.ind
 ok("sıra / ad / gizle", html.indexOf('id="eMove"') > 0 && html.indexOf('id="eRename"') > 0 && html.indexOf('id="eHide"') > 0);
 ok("ayarları gönder (JSON)", html.indexOf('id="eSend"') > 0 && html.indexOf("trdasmr-duzen.json") > 0);
 ok("düzen cihazda saklanıyor", html.indexOf("trdasmr:duzen") > 0);
+ok("modül paneli var", html.indexOf('id="modsPanel"') > 0 && html.indexOf("renderMods") > 0);
+ok("modül gizle / sıra", /toggleMod/.test(html) && /moveMod/.test(html));
+ok("modül ayarı cihazda saklanıyor", html.indexOf("trdasmr:modlar") > 0);
+const mods = fs.readFileSync(path.join(root, "mods.js"), "utf8");
+new Function(mods);
+ok("mods.js: modül satırı bulma", mods.indexOf("function scan") > 0);
+ok("mods.js: gizleme + sıralama", mods.indexOf("hidden") > 0 && mods.indexOf("appendChild(map[lbl])") > 0);
+ok("15 oyunda mods.js bağlı", dirs.every(d => fs.readFileSync(path.join(root, "games", d, "index.html"), "utf8").indexOf("mods.js") > 0));
 ok("catalog sürüm parametreli", /catalog\.js\?b=/.test(html));
 ok("uygulama içi log", html.indexOf('id="logBtn"') > 0 && html.indexOf('id="logTxt"') > 0
    && html.indexOf("unhandledrejection") > 0);
@@ -53,7 +61,10 @@ const dirty = dirs.filter(d => {
   const h = fs.readFileSync(path.join(root, "games", d, "index.html"), "utf8");
   return /trdasmr-bridge|trdasmr-capture|arena-fit|bridge\.js/.test(h);
 });
-ok("oyunlara eklenen kod yok", dirty.length === 0, dirty.join(",") || "hepsi temiz");
+const injected = dirs.filter(d => /trdasmr-bridge|trdasmr-capture|arena-fit/.test(
+  fs.readFileSync(path.join(root, "games", d, "index.html"), "utf8")));
+ok("oyunlara eski enjeksiyon kalmadı", injected.length === 0, injected.join(",") || "temiz");
+ok("modül denetimi tek dosyada", fs.existsSync(path.join(root, "mods.js")));
 ok("bridge.js silindi", !fs.existsSync(path.join(root, "bridge.js")));
 
 console.log("\n4) LOG.md");

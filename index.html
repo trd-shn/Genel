@@ -49,6 +49,28 @@
   #editBar button.acc{border-color:rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:#7ef0ff}
   #editBar button.del{border-color:rgba(255,90,90,.6);background:rgba(255,90,90,.14);color:#ff9b9b}
   #editBar {max-height:52vh;overflow:auto}
+  #modsPanel{position:fixed;inset:auto 0 0 0;z-index:65;display:none;flex-direction:column;max-height:72vh;
+    background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;color:#ececf5;
+    box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+  #modsPanel.on{display:flex}
+  #modsPanel .mh{display:flex;align-items:center;gap:6px;padding:10px 12px 8px;
+    font:800 11.5px ui-sans-serif;color:#9a9ab2;border-bottom:1px solid #15151e}
+  #modsPanel .mh button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
+    border-radius:8px;padding:7px 10px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
+  #modsPanel .mb{overflow:auto;padding:8px 12px 16px;min-height:0}
+  #modsPanel h5{margin:10px 0 5px;font:800 10.5px ui-sans-serif;color:#5f5f78;letter-spacing:.06em;text-transform:uppercase}
+  #modsPanel .row{display:flex;gap:4px;flex-wrap:wrap}
+  #modsPanel .chip{display:flex;align-items:center;gap:5px;border:1px solid #26263a;background:#15151f;
+    border-radius:9px;padding:5px 6px;font:700 10.5px inherit;font-family:inherit;color:#d8d8e6}
+  #modsPanel .chip.off{opacity:.45;text-decoration:line-through}
+  #modsPanel .chip b{font-weight:700}
+  #modsPanel .chip .mv,#modsPanel .chip .rm{border:0;background:#22222f;color:#b9b9cc;border-radius:5px;
+    width:20px;height:20px;font:800 10px/20px ui-sans-serif;cursor:pointer}
+  #modsPanel .chip .rm{background:#3a1f26;color:#ff9b9b}
+  #modsPanel .chip .eye{width:20px;height:20px;border:0;background:#22222f;color:#b9b9cc;border-radius:5px;cursor:pointer}
+  #modsBtn{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 62px);z-index:20;
+    height:40px;padding:0 12px;border-radius:20px;border:1px solid #2a2a3a;background:#12121a;
+    color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
   #editList{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;
     font:600 11px ui-monospace,monospace;color:#8f8fa8;max-height:120px;overflow:auto}
   #editList div{display:flex;gap:6px}
@@ -96,12 +118,20 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v25</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v26</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
 <button id="logBtn" aria-label="Log">log</button>
 <button id="editBtn">✎ düzenle</button>
+
+<button id="modsBtn">▤ modüller</button>
+<div id="modsPanel">
+  <div class="mh">Modüller · istediğini gizle, sırasını değiştir
+    <button id="modsClose">Kapat</button>
+  </div>
+  <div class="mb" id="modsBody"></div>
+</div>
 
 <div id="editBar">
   <h4>Düzenleme · istediğin gibi oynat, sonra "ayarları gönder"</h4>
@@ -143,13 +173,13 @@
 
 <script>
 /* eski service worker / önbellek kalıntısı varsa hemen temizle */
-window.BUILD = "v25";
+window.BUILD = "v26";
 try{
   if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
   if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
 }catch(e){}
 </script>
-<script src="catalog.js?b=v25"></script>
+<script src="catalog.js?b=v26"></script>
 <script>
 /* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
    Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
@@ -346,6 +376,93 @@ try{
     setTimeout(() => { $("eSend").textContent = "⤴ Ayarları gönder"; }, 2200);
   };
 
+
+  /* ---------------- modül denetimi ---------------- */
+  const LSM = "trdasmr:modlar";
+  let modCfg = {};
+  try { modCfg = JSON.parse(localStorage.getItem(LSM) || "{}") || {}; } catch (e) { modCfg = {}; }
+  let modRows = [];
+  const saveMods = () => { try { localStorage.setItem(LSM, JSON.stringify(modCfg)); } catch (e) {} };
+  const post = m => { try { frame.contentWindow.postMessage(m, "*"); } catch (e) {} };
+
+  function sendMods() { post({ trdasmr: "modsConfig", cfg: modCfg }); }
+
+  $("modsBtn").onclick = () => { $("modsPanel").classList.toggle("on"); if ($("modsPanel").classList.contains("on")) sendMods(); };
+  $("modsClose").onclick = () => $("modsPanel").classList.remove("on");
+
+  window.addEventListener("message", ev => {
+    const d = ev.data || {};
+    if (!d || d.trdasmr !== "modules") return;
+    modRows = d.rows || [];
+    renderMods();
+  });
+
+  function renderMods() {
+    const host = $("modsBody");
+    host.innerHTML = "";
+    if (!modRows.length) {
+      host.innerHTML = '<p style="font-size:11.5px;color:#6a6a85;margin:10px 0">Bu oyunda modül satırı bulunamadı. ' +
+        'Oyunu bir kez açıp tekrar dene.</p>';
+      return;
+    }
+    modRows.forEach((row, ri) => {
+      const h = document.createElement("h5");
+      h.textContent = "satır " + (ri + 1) + " · " + row.items.length + " modül";
+      host.appendChild(h);
+      const wrap = document.createElement("div");
+      wrap.className = "row";
+      row.items.forEach((it, ii) => {
+        const chip = document.createElement("div");
+        chip.className = "chip" + (it.hidden ? " off" : "");
+        const eye = document.createElement("button");
+        eye.className = "eye";
+        eye.textContent = it.hidden ? "◌" : "●";
+        eye.onclick = () => toggleMod(row.sig, it.label);
+        const lb = document.createElement("b");
+        lb.textContent = it.label;
+        lb.onclick = () => post({ trdasmr: "modsTest", row: ri, item: ii });
+        const up = document.createElement("button");
+        up.className = "mv"; up.textContent = "↑";
+        up.onclick = () => moveMod(row.sig, it.label, -1, row);
+        const dn = document.createElement("button");
+        dn.className = "mv"; dn.textContent = "↓";
+        dn.onclick = () => moveMod(row.sig, it.label, 1, row);
+        const rm = document.createElement("button");
+        rm.className = "rm"; rm.textContent = "✕";
+        rm.onclick = () => toggleMod(row.sig, it.label, true);
+        chip.appendChild(eye); chip.appendChild(lb); chip.appendChild(up); chip.appendChild(dn); chip.appendChild(rm);
+        wrap.appendChild(chip);
+      });
+      host.appendChild(wrap);
+    });
+    const tip = document.createElement("p");
+    tip.style.cssText = "font-size:10.5px;color:#6a6a85;margin:12px 0 0;line-height:1.5";
+    tip.textContent = "● görünür, ◌ gizli. ✕ gizler, ↑↓ sırayı değiştirir. Modül adına dokununca o modül oyunda açılır (gizliyse geçici gösterilir).";
+    host.appendChild(tip);
+  }
+
+  function toggleMod(sig, label, forceHide) {
+    modCfg[sig] = modCfg[sig] || { hidden: [], order: [] };
+    const hid = modCfg[sig].hidden;
+    const i = hid.indexOf(label);
+    if (i >= 0) { if (!forceHide) hid.splice(i, 1); }
+    else hid.push(label);
+    saveMods(); sendMods();
+    setTimeout(sendMods, 500);
+  }
+  function moveMod(sig, label, dir, row) {
+    modCfg[sig] = modCfg[sig] || { hidden: [], order: [] };
+    const c = modCfg[sig];
+    if (!c.order || !c.order.length) c.order = row.items.map(x => x.label);
+    const i = c.order.indexOf(label);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= c.order.length) return;
+    c.order.splice(i, 1);
+    c.order.splice(j, 0, label);
+    saveMods(); sendMods();
+    setTimeout(sendMods, 500);
+  }
+
   function open(g) {
     cur = g;
     const no = noOf(g);
@@ -398,6 +515,8 @@ try{
     if (cur) {
       const no = noOf(cur);
       log("#" + no + " " + cur.id + " açıldı");
+      setTimeout(sendMods, 350);
+      setTimeout(sendMods, 1200);
     }
   });
   window.addEventListener("resize", fit);
