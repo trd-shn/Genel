@@ -1,315 +1,554 @@
-# TrdAsmr — Oyun Haritası (MAP)
+# TrdAsmr — Oyun Haritası
 
-Her oyunun içindeki oynanabilir parçalar (modül, makine, şekil, malzeme, desen…).
-Bir şeyi tarif ederken **oyun no + liste no + öğe no** yeterli:
-`2 / B / 4` = 2 numaralı oyun, B listesi, 4. öğe.
+Her oyunun parçaları **oyunun içinde göründüğü sırayla** ve **grubuyla** yazılı.
+Tarif: `2 / Pres & kırıcı / 3` veya kısaca `2 P3`.
 
-## 1. TrdAsmr Crush  (`crush-lab`)
+## 1. TrdAsmr Crush (`crush-lab`)
 
-**A · 12 öğe:** 1) Halka · 2) Kare · 3) Dikdörtgen · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Elmas · 8) Üçgen · 9) Yıldız · 10) Kalp · 11) Artı · 12) Kapsül
+**A · Şekil (12)**
 
-**B · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+1) Halka · 2) Kare · 3) Dikdörtgen · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Elmas · 8) Üçgen · 9) Yıldız · 10) Kalp · 11) Artı · 12) Kapsül
 
-**C · 7 öğe:** 1) Parlak · 2) Cam · 3) Neon · 4) Mermer · 5) Piksel · 6) Düz · 7) Yüz
+**B · Makine (14)**
 
-**D · 6 öğe:** 1) Konfeti · 2) Kıvılcım · 3) Şok dalgası · 4) Baloncuk · 5) Sıçrama · 6) Yok
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
 
-**E · 7 öğe:** 1) Gökkuşağı · 2) Şeker · 3) Okyanus · 4) Ateş · 5) Neon · 6) Gri · 7) Altın
+**C · Bilye yüzeyi (7)**
 
-**F · 5 öğe:** 1) Pop · 2) Mantar · 3) Balon · 4) Klik · 5) Cam
+1) Parlak · 2) Cam · 3) Neon · 4) Mermer · 5) Piksel · 6) Düz · 7) Yüz
 
-**G · 3 öğe:** 1) Sığmayınca · 2) Top sayısı · 3) Süre
+**D · Efekt (6)**
 
-## 2. TrdAsmr Physics  (`physics-lab-suite`)
+1) Konfeti · 2) Kıvılcım · 3) Şok dalgası · 4) Baloncuk · 5) Sıçrama · 6) Yok
 
-**A · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+**E · Renk paleti (7)**
 
-**B · 18 öğe:** 1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Scissors · 6) Trip Hammer · 7) Giant Metronome · 8) Guillotine · 9) Camera Iris · 10) Double Iris · 11) Boxer Engine · 12) Jet Turbine · 13) Steel Peacocks · 14) Jaw Crusher · 15) Metal Shredder · 16) Wankel Engine · 17) Radial Engine · 18) Scissor Jack
+1) Gökkuşağı · 2) Şeker · 3) Okyanus · 4) Ateş · 5) Neon · 6) Gri · 7) Altın
 
-**C · 19 öğe:** 1) Halka · 2) Kasa · 3) Kare · 4) Sekizgen · 5) Altıgen · 6) Beşgen · 7) Elmas · 8) Üçgen · 9) Kapsül · 10) Stadyum · 11) Yıldız · 12) Kalp · 13) Artı · 14) Kalkan · 15) Yonca · 16) Kemer · 17) Paralel · 18) İçbükey · 19) Dişli
+**F · Ses (5)**
 
-**D · 18 öğe:** 1) Sanayi Çeliği · 2) İş Makinesi Sarısı · 3) Dökme Demir · 4) Fırçalanmış Krom · 5) Şantiye Uyarı · 6) Titanyum Gri · 7) Dövme Bronz · 8) Karbon Fiber · 9) Askeri Haki · 10) Kızıl Pres · 11) Kobalt CNC · 12) Granit Taş · 13) Obsidyen Siyah · 14) Meşe Ahşap · 15) Neon Siyan · 16) Neon Amber · 17) Buz Kristali · 18) Klasik Beyaz
+1) Pop · 2) Mantar · 3) Balon · 4) Klik · 5) Cam
 
-**E · 12 öğe:** 1) Parlak · 2) Çelik Bilye · 3) Krom · 4) Cam · 5) Neon · 6) Mermer · 7) Altın · 8) Plazma · 9) Mat · 10) Piksel · 11) Ahşap · 12) Özel Resim
+## 2. TrdAsmr Physics (`physics-lab-suite`)
 
-**F · 12 öğe:** 1) Canlı Spektrum · 2) Erimiş Metal · 3) Siber Neon · 4) Sanayi Amber · 5) Kobalt Mavi · 6) Zümrüt Asit · 7) Şekerleme · 8) Yakut & Altın · 9) Çelik Alaşım · 10) Gün Batımı · 11) Pastel · 12) Beyaz & Gümüş
+**A · Makine (14)**
 
-**G · 13 öğe:** 1) Kıvılcım · 2) Konfeti · 3) Şok Dalgası · 4) Baloncuk · 5) Buhar / Duman · 6) Lazer · 7) Kristal · 8) Yıldız · 9) Alev · 10) Elektrik · 11) Halkalar · 12) Metal Tozu · 13) Yok
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
 
-**H · 14 öğe:** 1) Klasik Pop · 2) Mantar Tıpa · 3) Su Baloncuğu · 4) Çelik Çınlama · 5) Cam Kırığı · 6) Kabuk Çıtırtı · 7) TrdAsmr Valf · 8) Marimba · 9) Ahşap Blok · 10) Kıvılcım Ark · 11) Lazer · 12) Metalik Zil · 13) Damla · 14) Bas Vuruş
+**B · Vurucu & mekanizma (18)**
 
-**I · 7 öğe:** 1) Sanayi Atölyesi · 2) Dökümhane · 3) Baklava Sac · 4) Test Beton · 5) CNC Planı · 6) Saf Siyah · 7) Özel Arkaplan
+1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Scissors · 6) Trip Hammer · 7) Giant Metronome · 8) Guillotine · 9) Camera Iris · 10) Double Iris · 11) Boxer Engine · 12) Jet Turbine · 13) Steel Peacocks · 14) Jaw Crusher · 15) Metal Shredder · 16) Wankel Engine · 17) Radial Engine · 18) Scissor Jack
 
-**J · 18 öğe:** 1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Scope · 11) Chladni · 12) Balance · 13) Star Anise · 14) Flower of Life · 15) Compass · 16) Drumhead · 17) Swell · 18) Moiré
+**C · Şekil (19)**
 
-**K · 10 öğe:** 1) Ember (Kor) · 2) Tide (Okyanus) · 3) Pearl (İnci) · 4) Aurora · 5) Sunset · 6) Prism · 7) Resonance Altın · 8) Neon Hive · 9) Night Galaxy · 10) Dövme Bakır
+1) Halka · 2) Kasa · 3) Kare · 4) Sekizgen · 5) Altıgen · 6) Beşgen · 7) Elmas · 8) Üçgen · 9) Kapsül · 10) Stadyum · 11) Yıldız · 12) Kalp · 13) Artı · 14) Kalkan · 15) Yonca · 16) Kemer · 17) Paralel · 18) İçbükey · 19) Dişli
 
-**L · 6 öğe:** 1) C Pentatonik · 2) Majör (Huzurlu) · 3) Doğal Minör · 4) Hirajoshi (Zen) · 5) Lidyen (Uzay) · 6) Beşli Akor
+**D · Malzeme (18)**
 
-**M · 6 öğe:** 1) Marimba · 2) Kristal Arp · 3) Kalimba · 4) Yumuşak Piyano · 5) Çelik Davul · 6) Ahşap Bilye
+1) Sanayi Çeliği · 2) İş Makinesi Sarısı · 3) Dökme Demir · 4) Fırçalanmış Krom · 5) Şantiye Uyarı · 6) Titanyum Gri · 7) Dövme Bronz · 8) Karbon Fiber · 9) Askeri Haki · 10) Kızıl Pres · 11) Kobalt CNC · 12) Granit Taş · 13) Obsidyen Siyah · 14) Meşe Ahşap · 15) Neon Siyan · 16) Neon Amber · 17) Buz Kristali · 18) Klasik Beyaz
 
-**N · 8 öğe:** 1) Kedi · 2) Kalp · 3) Roket · 4) Harf / Metin · 5) Çam Ağacı · 6) Hediye · 7) Ay-Yıldız · 8) Gülen Yüz
+**E · Bilye yüzeyi (12)**
 
-**O · 4 öğe:** 1) Tümü (18) · 2) Kit (8) · 3) Viral (5) · 4) Hits (5)
+1) Parlak · 2) Çelik Bilye · 3) Krom · 4) Cam · 5) Neon · 6) Mermer · 7) Altın · 8) Plazma · 9) Mat · 10) Piksel · 11) Ahşap · 12) Özel Resim
 
-**P · 3 öğe:** 1) Basınç (Oto) · 2) Top Sayısı · 3) Süre (sn)
+**F · Renk paleti (12)**
 
-**Q · 3 öğe:** 1) Tümü (18) · 2) Vol.1 Dark · 3) Vol.2 Mirror
+1) Canlı Spektrum · 2) Erimiş Metal · 3) Siber Neon · 4) Sanayi Amber · 5) Kobalt Mavi · 6) Zümrüt Asit · 7) Şekerleme · 8) Yakut & Altın · 9) Çelik Alaşım · 10) Gün Batımı · 11) Pastel · 12) Beyaz & Gümüş
 
-## 3. TrdAsmr Lab  (`nexusboxlab`)
+**G · Efekt (13)**
 
-**A · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+1) Kıvılcım · 2) Konfeti · 3) Şok Dalgası · 4) Baloncuk · 5) Buhar / Duman · 6) Lazer · 7) Kristal · 8) Yıldız · 9) Alev · 10) Elektrik · 11) Halkalar · 12) Metal Tozu · 13) Yok
 
-**B · 19 öğe:** 1) Halka · 2) Kasa · 3) Kare · 4) Sekizgen · 5) Altıgen · 6) Beşgen · 7) Elmas · 8) Üçgen · 9) Kapsül · 10) Stadyum · 11) Yıldız · 12) Kalp · 13) Artı · 14) Kalkan · 15) Yonca · 16) Kemer · 17) Paralel · 18) İçbükey · 19) Dişli
+**H · Ses (14)**
 
-**C · 18 öğe:** 1) Sanayi Çeliği · 2) İş Makinesi Sarısı · 3) Dökme Demir · 4) Fırçalanmış Krom · 5) Şantiye Uyarı · 6) Titanyum Gri · 7) Dövme Bronz · 8) Karbon Fiber · 9) Askeri Haki · 10) Kızıl Pres · 11) Kobalt CNC · 12) Granit Taş · 13) Obsidyen Siyah · 14) Meşe Ahşap · 15) Neon Siyan · 16) Neon Amber · 17) Buz Kristali · 18) Klasik Beyaz
+1) Klasik Pop · 2) Mantar Tıpa · 3) Su Baloncuğu · 4) Çelik Çınlama · 5) Cam Kırığı · 6) Kabuk Çıtırtı · 7) TrdAsmr Valf · 8) Marimba · 9) Ahşap Blok · 10) Kıvılcım Ark · 11) Lazer · 12) Metalik Zil · 13) Damla · 14) Bas Vuruş
 
-**D · 12 öğe:** 1) Parlak · 2) Çelik Bilye · 3) Krom · 4) Cam · 5) Neon · 6) Mermer · 7) Altın · 8) Plazma · 9) Mat · 10) Piksel · 11) Ahşap · 12) Özel Resim
+**I · liste (7)**
 
-**E · 12 öğe:** 1) Canlı Spektrum · 2) Erimiş Metal · 3) Siber Neon · 4) Sanayi Amber · 5) Kobalt Mavi · 6) Zümrüt Asit · 7) Şekerleme · 8) Yakut & Altın · 9) Çelik Alaşım · 10) Gün Batımı · 11) Pastel · 12) Beyaz & Gümüş
+1) Sanayi Atölyesi · 2) Dökümhane · 3) Baklava Sac · 4) Test Beton · 5) CNC Planı · 6) Saf Siyah · 7) Özel Arkaplan
 
-**F · 13 öğe:** 1) Kıvılcım · 2) Konfeti · 3) Şok Dalgası · 4) Baloncuk · 5) Buhar / Duman · 6) Lazer · 7) Kristal · 8) Yıldız · 9) Alev · 10) Elektrik · 11) Halkalar · 12) Metal Tozu · 13) Yok
+**J · liste (18)**
 
-**G · 14 öğe:** 1) Klasik Pop · 2) Mantar Tıpa · 3) Su Baloncuğu · 4) Çelik Çınlama · 5) Cam Kırığı · 6) Kabuk Çıtırtı · 7) TrdAsmr Valf · 8) Marimba · 9) Ahşap Blok · 10) Kıvılcım Ark · 11) Lazer · 12) Metalik Zil · 13) Damla · 14) Bas Vuruş
+1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Scope · 11) Chladni · 12) Balance · 13) Star Anise · 14) Flower of Life · 15) Compass · 16) Drumhead · 17) Swell · 18) Moiré
 
-**H · 7 öğe:** 1) Sanayi Atölyesi · 2) Dökümhane · 3) Baklava Sac · 4) Test Beton · 5) CNC Planı · 6) Saf Siyah · 7) Özel Arkaplan
+**K · liste (10)**
 
-**I · 3 öğe:** 1) Basınç (Oto) · 2) Top Sayısı · 3) Süre (sn)
+1) Ember (Kor) · 2) Tide (Okyanus) · 3) Pearl (İnci) · 4) Aurora · 5) Sunset · 6) Prism · 7) Resonance Altın · 8) Neon Hive · 9) Night Galaxy · 10) Dövme Bakır
 
-## 4. TrdAsmr Lab P  (`nexusboxlab-plus`)
+**L · liste (6)**
 
-**A · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+1) C Pentatonik · 2) Majör (Huzurlu) · 3) Doğal Minör · 4) Hirajoshi (Zen) · 5) Lidyen (Uzay) · 6) Beşli Akor
 
-**B · 14 öğe:** 1) Baloncuk Pop · 2) Mantar Patlaması · 3) Su Damlası · 4) Cam Çınlaması · 5) Kabuk Kırılması · 6) Marimba ASMR · 7) Kalimba Tını · 8) Çelik Çınlama · 9) Plazma Blip · 10) Ahşap Tokmak · 11) Sert Çıt · 12) Kristal Çan · 13) Kauçuk Sekme · 14) Derin Bas Pop
+**M · Ses (6)**
 
-**C · 19 öğe:** 1) Klasik Halka · 2) Kare Hazne · 3) Yuvarlak Kare · 4) Altıgen · 5) Sekizgen · 6) Elmas · 7) Beşgen · 8) Üçgen · 9) 5 Köşeli Yıldız · 10) Kalp · 11) Endüstriyel Haç · 12) Kapsül · 13) Oval · 14) Zırhlı Kalkan · 15) Yonca · 16) Tünel Kemeri · 17) Huni Trapez · 18) Ongen Tambur · 19) Dişli Stator
+1) Marimba · 2) Kristal Arp · 3) Kalimba · 4) Yumuşak Piyano · 5) Çelik Davul · 6) Ahşap Bilye
 
-**D · 12 öğe:** 1) Sanayi Çeliği · 2) Ağır Pres Sarı · 3) Fırçalı Titanyum · 4) Dökme Demir · 5) Ayna Krom · 6) Karbon Fiber · 7) Dövme Bakır · 8) Fabrika Kırmızısı · 9) Neon Plazma · 10) Granit · 11) Kristal · 12) Masif Ahşap
+**N · liste (8)**
 
-**E · 7 öğe:** 1) Parlak 3D · 2) Çelik Bilye · 3) Cam Küre · 4) Mermer · 5) Neon Çekirdek · 6) Mat Seramik · 7) Piksel
+1) Kedi · 2) Kalp · 3) Roket · 4) Harf / Metin · 5) Çam Ağacı · 6) Hediye · 7) Ay-Yıldız · 8) Gülen Yüz
 
-**F · 10 öğe:** 1) Spektrum · 2) Magma · 3) Siber Neon · 4) Asit Yeşil · 5) Safir · 6) Altın & Çelik · 7) Sanayi İkaz · 8) Şeker · 9) Pastel · 10) Monokrom
+**O · liste (3)**
 
-**G · 8 öğe:** 1) Kıvılcım · 2) Çelik Parça · 3) Şok Dalgası · 4) Konfeti · 5) Buhar · 6) Plazma · 7) Baloncuk · 8) Halkalar
+1) TrdAsmr · 2) TrdAsmr · 3) TrdAsmr
 
-**H · 5 öğe:** 1) Atölye Izgara · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) CAD Mavi Plan · 5) Karbon Doku
+## 3. TrdAsmr Lab (`nexusboxlab`)
 
-**I · 4 öğe:** 1) Sığmayınca Patla (Fiziksel) · 2) Top Sayısına Göre · 3) Süreye Göre · 4) Sonsuz Mod
+**A · Makine (14)**
 
-## 5. TrdAsmr Lab S  (`nexusboxlab-studio`)
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
 
-**A · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+**B · Şekil (19)**
 
-**B · 19 öğe:** 1) Halka · 2) Kare · 3) Yum. Kare · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Üçgen · 8) Elmas · 9) 5’li Yıldız · 10) 8’li Yıldız · 11) Kalp · 12) Haç · 13) Kapsül · 14) Dikey Oval · 15) Yatay Oval · 16) Kalkan · 17) Dişli · 18) Yonca · 19) Silo
+1) Halka · 2) Kasa · 3) Kare · 4) Sekizgen · 5) Altıgen · 6) Beşgen · 7) Elmas · 8) Üçgen · 9) Kapsül · 10) Stadyum · 11) Yıldız · 12) Kalp · 13) Artı · 14) Kalkan · 15) Yonca · 16) Kemer · 17) Paralel · 18) İçbükey · 19) Dişli
 
-**C · 18 öğe:** 1) CNC Çelik · 2) CAT Sarı · 3) Dövme Demir · 4) Karbon Fiber · 5) Fırçalı Krom · 6) Titanyum · 7) Bakır · 8) Altın Döküm · 9) Askeri Haki · 10) Granit · 11) Meşe Ahşap · 12) Kristal · 13) Neon · 14) Plazma · 15) Magma · 16) Buzul · 17) Porselen · 18) Hologram
+**C · Malzeme (18)**
 
-**D · 12 öğe:** 1) Parlak · 2) Çelik Bilye · 3) Cam · 4) Mermer · 5) Neon · 6) Karbon · 7) Piksel · 8) Mat · 9) Altın Küre · 10) Kauçuk · 11) Plazma · 12) Kristal
+1) Sanayi Çeliği · 2) İş Makinesi Sarısı · 3) Dökme Demir · 4) Fırçalanmış Krom · 5) Şantiye Uyarı · 6) Titanyum Gri · 7) Dövme Bronz · 8) Karbon Fiber · 9) Askeri Haki · 10) Kızıl Pres · 11) Kobalt CNC · 12) Granit Taş · 13) Obsidyen Siyah · 14) Meşe Ahşap · 15) Neon Siyan · 16) Neon Amber · 17) Buz Kristali · 18) Klasik Beyaz
 
-**E · 10 öğe:** 1) Gökkuşağı · 2) Siber Neon · 3) Sanayi · 4) Lav & Kor · 5) Okyanus · 6) Pastel · 7) Zümrüt · 8) Altın & Siyah · 9) Krom Bilye · 10) Özel Renk
+**D · Bilye yüzeyi (12)**
 
-**F · 13 öğe:** 1) Sanayi Kıvılcım+ · 2) Kaynak Kıvılcımı · 3) Konfeti · 4) Şok Dalgası · 5) Baloncuk · 6) Plazma · 7) Buhar / Duman · 8) Cam Kırığı · 9) Boya Sıçraması · 10) Halka Patlama · 11) Yıldızlar · 12) Pikseller · 13) Lazer Işını
+1) Parlak · 2) Çelik Bilye · 3) Krom · 4) Cam · 5) Neon · 6) Mermer · 7) Altın · 8) Plazma · 9) Mat · 10) Piksel · 11) Ahşap · 12) Özel Resim
 
-**G · 14 öğe:** 1) Klasik Pop · 2) Mantar (Cork) · 3) Yumurta Çatlağı · 4) Cam Kırığı · 5) Metal Çınlama · 6) Çelik Bilye · 7) Marimba (Müzikal) · 8) Kristal Çan · 9) Baloncuk · 10) Çıt (Snap) · 11) Ağır Tokmak · 12) Su Damlası · 13) Lazer · 14) Elektronik Blip
+**E · Renk paleti (12)**
 
-**H · 6 öğe:** 1) Cıvatalı Çelik · 2) Zırhlı Sarı · 3) Beton & Çelik · 4) Basınçlı Cam · 5) Neon Çerçeve · 6) Karbon Halka
+1) Canlı Spektrum · 2) Erimiş Metal · 3) Siber Neon · 4) Sanayi Amber · 5) Kobalt Mavi · 6) Zümrüt Asit · 7) Şekerleme · 8) Yakut & Altın · 9) Çelik Alaşım · 10) Gün Batımı · 11) Pastel · 12) Beyaz & Gümüş
 
-**I · 6 öğe:** 1) Fabrika Atölyesi · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) Teknik blueprint · 5) Dökme Beton · 6) Neon Izgara
+**F · Efekt (13)**
 
-**J · 6 öğe:** 1) 400T TrdAsmr C-Press · 2) Spinning Hooks (45M Viral) · 3) 850T CAT Dev Pres · 4) Revolver Hızlanma · 5) Quad Smash Elmas · 6) Corner Hooks 4x Kaos
+1) Kıvılcım · 2) Konfeti · 3) Şok Dalgası · 4) Baloncuk · 5) Buhar / Duman · 6) Lazer · 7) Kristal · 8) Yıldız · 9) Alev · 10) Elektrik · 11) Halkalar · 12) Metal Tozu · 13) Yok
 
-## 6. TrdAsmr Lab Pro  (`nexusboxlab-pro`)
+**G · Ses (14)**
 
-**A · 32 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Scissors · 20) Trip Hammer · 21) Metronome · 22) Guillotine · 23) Hook Crush · 24) Gear Crusher · 25) Color Takeover · 26) Swing Crush · 27) C-Press · 28) Big Press · 29) Revolver · 30) Beat Arms · 31) Twin Sticks · 32) Spinning Hooks
+1) Klasik Pop · 2) Mantar Tıpa · 3) Su Baloncuğu · 4) Çelik Çınlama · 5) Cam Kırığı · 6) Kabuk Çıtırtı · 7) TrdAsmr Valf · 8) Marimba · 9) Ahşap Blok · 10) Kıvılcım Ark · 11) Lazer · 12) Metalik Zil · 13) Damla · 14) Bas Vuruş
 
-**B · 19 öğe:** 1) Halka · 2) Kare · 3) Yum. Kare · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Üçgen · 8) Elmas · 9) 5’li Yıldız · 10) 8’li Yıldız · 11) Kalp · 12) Haç · 13) Kapsül · 14) Dikey Oval · 15) Yatay Oval · 16) Kalkan · 17) Dişli · 18) Yonca · 19) Silo
+**H · liste (7)**
 
-**C · 18 öğe:** 1) CNC Çelik · 2) CAT Sarı · 3) Dövme Demir · 4) Karbon Fiber · 5) Fırçalı Krom · 6) Titanyum · 7) Bakır · 8) Altın Döküm · 9) Askeri Haki · 10) Granit · 11) Meşe Ahşap · 12) Kristal · 13) Neon · 14) Plazma · 15) Magma · 16) Buzul · 17) Porselen · 18) Hologram
+1) Sanayi Atölyesi · 2) Dökümhane · 3) Baklava Sac · 4) Test Beton · 5) CNC Planı · 6) Saf Siyah · 7) Özel Arkaplan
 
-**D · 12 öğe:** 1) Parlak · 2) Çelik Bilye · 3) Cam · 4) Mermer · 5) Neon · 6) Karbon · 7) Piksel · 8) Mat · 9) Altın Küre · 10) Kauçuk · 11) Plazma · 12) Kristal
+## 4. TrdAsmr Lab P (`nexusboxlab-plus`)
 
-**E · 10 öğe:** 1) Gökkuşağı · 2) Siber Neon · 3) Sanayi · 4) Lav & Kor · 5) Okyanus · 6) Pastel · 7) Zümrüt · 8) Altın & Siyah · 9) Krom Bilye · 10) Özel Renk
+**A · Makine (14)**
 
-**F · 13 öğe:** 1) Sanayi Kıvılcım+ · 2) Kaynak Kıvılcımı · 3) Konfeti · 4) Şok Dalgası · 5) Baloncuk · 6) Plazma · 7) Buhar / Duman · 8) Cam Kırığı · 9) Boya Sıçraması · 10) Halka Patlama · 11) Yıldızlar · 12) Pikseller · 13) Lazer Işını
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
 
-**G · 14 öğe:** 1) Klasik Pop · 2) Mantar (Cork) · 3) Yumurta Çatlağı · 4) Cam Kırığı · 5) Metal Çınlama · 6) Çelik Bilye · 7) Marimba (Müzikal) · 8) Kristal Çan · 9) Baloncuk · 10) Çıt (Snap) · 11) Ağır Tokmak · 12) Su Damlası · 13) Lazer · 14) Elektronik Blip
+**B · Ses (14)**
 
-**H · 6 öğe:** 1) Cıvatalı Çelik · 2) Zırhlı Sarı · 3) Beton & Çelik · 4) Basınçlı Cam · 5) Neon Çerçeve · 6) Karbon Halka
+1) Baloncuk Pop · 2) Mantar Patlaması · 3) Su Damlası · 4) Cam Çınlaması · 5) Kabuk Kırılması · 6) Marimba ASMR · 7) Kalimba Tını · 8) Çelik Çınlama · 9) Plazma Blip · 10) Ahşap Tokmak · 11) Sert Çıt · 12) Kristal Çan · 13) Kauçuk Sekme · 14) Derin Bas Pop
 
-**I · 6 öğe:** 1) Fabrika Atölyesi · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) Teknik blueprint · 5) Dökme Beton · 6) Neon Izgara
+**C · Şekil (19)**
 
-**J · 6 öğe:** 1) 400T TrdAsmr C-Press · 2) Spinning Hooks (45M Viral) · 3) 850T CAT Dev Pres · 4) Revolver Hızlanma · 5) Quad Smash Elmas · 6) Corner Hooks 4x Kaos
+1) Klasik Halka · 2) Kare Hazne · 3) Yuvarlak Kare · 4) Altıgen · 5) Sekizgen · 6) Elmas · 7) Beşgen · 8) Üçgen · 9) 5 Köşeli Yıldız · 10) Kalp · 11) Endüstriyel Haç · 12) Kapsül · 13) Oval · 14) Zırhlı Kalkan · 15) Yonca · 16) Tünel Kemeri · 17) Huni Trapez · 18) Ongen Tambur · 19) Dişli Stator
 
-**K · 10 öğe:** 1) Tide Cone · 2) Kubbe · 3) Galaksi · 4) Kalp · 5) Halka · 6) Küre · 7) Kedi · 8) Roket · 9) AK Harfleri · 10) Gülen Yüz
+**D · Malzeme (12)**
 
-**L · 5 öğe:** 1) TrdAsmr · 2) TrdAsmr · 3) SplitWorks · 4) TrdAsmr · 5) TrdAsmrLab
+1) Sanayi Çeliği · 2) Ağır Pres Sarı · 3) Fırçalı Titanyum · 4) Dökme Demir · 5) Ayna Krom · 6) Karbon Fiber · 7) Dövme Bakır · 8) Fabrika Kırmızısı · 9) Neon Plazma · 10) Granit · 11) Kristal · 12) Masif Ahşap
 
-**M · 4 öğe:** 1) Makara Dengesi · 2) 1001 Sekme · 3) Beton Duvar · 4) Sarkaç
+**E · Bilye yüzeyi (7)**
 
-## 7. TrdAsmr Lab Max  (`nexusboxlab-max`)
+1) Parlak 3D · 2) Çelik Bilye · 3) Cam Küre · 4) Mermer · 5) Neon Çekirdek · 6) Mat Seramik · 7) Piksel
 
-**A · 23 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Scissors · 20) Trip Hammer · 21) Giant Metronome · 22) Guillotine · 23) Swing Crush
+**F · Renk paleti (10)**
 
-**B · 19 öğe:** 1) Halka · 2) Kare · 3) Yum. Kare · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Üçgen · 8) Elmas · 9) 5’li Yıldız · 10) 8’li Yıldız · 11) Kalp · 12) Haç · 13) Kapsül · 14) Dikey Oval · 15) Yatay Oval · 16) Kalkan · 17) Dişli · 18) Yonca · 19) Silo
+1) Spektrum · 2) Magma · 3) Siber Neon · 4) Asit Yeşil · 5) Safir · 6) Altın & Çelik · 7) Sanayi İkaz · 8) Şeker · 9) Pastel · 10) Monokrom
 
-**C · 18 öğe:** 1) CNC Çelik · 2) CAT Sarı · 3) Dövme Demir · 4) Karbon Fiber · 5) Fırçalı Krom · 6) Titanyum · 7) Bakır · 8) Altın Döküm · 9) Askeri Haki · 10) Granit · 11) Meşe Ahşap · 12) Kristal · 13) Neon · 14) Plazma · 15) Magma · 16) Buzul · 17) Porselen · 18) Hologram
+**G · Efekt (8)**
 
-**D · 13 öğe:** 1) Parlak · 2) Çelik Bilye · 3) Cam · 4) Mermer · 5) Neon · 6) Karbon · 7) Piksel · 8) Mat · 9) Altın Küre · 10) Kauçuk · 11) Plazma · 12) Kristal · 13) Emoji (TrdAsmr)
+1) Kıvılcım · 2) Çelik Parça · 3) Şok Dalgası · 4) Konfeti · 5) Buhar · 6) Plazma · 7) Baloncuk · 8) Halkalar
 
-**E · 10 öğe:** 1) Gökkuşağı · 2) Siber Neon · 3) Sanayi · 4) Lav & Kor · 5) Okyanus · 6) Pastel · 7) Zümrüt · 8) Altın & Siyah · 9) Krom Bilye · 10) Özel Renk
+**H · liste (5)**
 
-**F · 13 öğe:** 1) Sanayi Kıvılcım+ · 2) Kaynak Kıvılcımı · 3) Konfeti · 4) Şok Dalgası · 5) Baloncuk · 6) Plazma · 7) Buhar / Duman · 8) Cam Kırığı · 9) Boya Sıçraması · 10) Halka Patlama · 11) Yıldızlar · 12) Pikseller · 13) Lazer Işını
+1) Atölye Izgara · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) CAD Mavi Plan · 5) Karbon Doku
 
-**G · 14 öğe:** 1) Klasik Pop · 2) Mantar (Cork) · 3) Yumurta Çatlağı · 4) Cam Kırığı · 5) Metal Çınlama · 6) Çelik Bilye · 7) Marimba (Müzikal) · 8) Kristal Çan · 9) Baloncuk · 10) Çıt (Snap) · 11) Ağır Tokmak · 12) Su Damlası · 13) Lazer · 14) Elektronik Blip
+## 5. TrdAsmr Lab S (`nexusboxlab-studio`)
 
-**H · 6 öğe:** 1) Cıvatalı Çelik · 2) Zırhlı Sarı · 3) Beton & Çelik · 4) Basınçlı Cam · 5) Neon Çerçeve · 6) Karbon Halka
+**A · Makine (14)**
 
-**I · 6 öğe:** 1) Fabrika Atölyesi · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) Teknik blueprint · 5) Dökme Beton · 6) Neon Izgara
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
 
-**J · 8 öğe:** 1) 400T TrdAsmr C-Press · 2) Spinning Hooks (45M Viral) · 3) 850T CAT Dev Pres · 4) Revolver Hızlanma · 5) Quad Smash Elmas · 6) Corner Hooks 4x Kaos · 7) TrdAsmr: Hydraulic Press (seed 101) · 8) TrdAsmr: Swing Crush (9M+ view)
+**B · Şekil (19)**
 
-**K · 5 öğe:** 1) Disc · 2) Tide Cone · 3) Dome · 4) Galaxy · 5) Ember Bloom
+1) Halka · 2) Kare · 3) Yum. Kare · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Üçgen · 8) Elmas · 9) 5’li Yıldız · 10) 8’li Yıldız · 11) Kalp · 12) Haç · 13) Kapsül · 14) Dikey Oval · 15) Yatay Oval · 16) Kalkan · 17) Dişli · 18) Yonca · 19) Silo
 
-**L · 4 öğe:** 1) ❤️ Kalp · 2) 🚀 Roket · 3) 🔤 Baş Harf (AK) · 4) 🖼️ Kendi Resmim
+**C · Malzeme (18)**
 
-**M · 4 öğe:** 1) Makara Sistemi · 2) 1001 Sekme · 3) 120 km/s Çarpma · 4) Işık Sekmesi
+1) CNC Çelik · 2) CAT Sarı · 3) Dövme Demir · 4) Karbon Fiber · 5) Fırçalı Krom · 6) Titanyum · 7) Bakır · 8) Altın Döküm · 9) Askeri Haki · 10) Granit · 11) Meşe Ahşap · 12) Kristal · 13) Neon · 14) Plazma · 15) Magma · 16) Buzul · 17) Porselen · 18) Hologram
 
-## 8. TrdAsmr Forge  (`forge-lab`)
+**D · Bilye yüzeyi (12)**
 
-**A · 8 öğe:** 1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Pair of Scissors · 6) Giant Trip Hammer · 7) Giant Metronome · 8) Guillotine
+1) Parlak · 2) Çelik Bilye · 3) Cam · 4) Mermer · 5) Neon · 6) Karbon · 7) Piksel · 8) Mat · 9) Altın Küre · 10) Kauçuk · 11) Plazma · 12) Kristal
 
-**B · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+**E · Renk paleti (10)**
 
-**C · 10 öğe:** 1) Ring · 2) Hexagon · 3) Octagon · 4) Square · 5) Diamond · 6) Shield · 7) Cross · 8) Star · 9) Heart · 10) Triangle
+1) Gökkuşağı · 2) Siber Neon · 3) Sanayi · 4) Lav & Kor · 5) Okyanus · 6) Pastel · 7) Zümrüt · 8) Altın & Siyah · 9) Krom Bilye · 10) Özel Renk
 
-**D · 8 öğe:** 1) İkaz Çeliği · 2) Fırçalanmış Çelik · 3) Dökme Demir · 4) Karbon Fiber · 5) Bronz / Bakır · 6) Neon Titanyum · 7) Granit Blok · 8) Kızgın Demir
+**F · Efekt (13)**
 
-**E · 7 öğe:** 1) Parlak · 2) Krom Bilye · 3) Cam Kristal · 4) Mermer · 5) Neon Çekirdek · 6) Sanayi Topu · 7) Piksel Küre
+1) Sanayi Kıvılcım+ · 2) Kaynak Kıvılcımı · 3) Konfeti · 4) Şok Dalgası · 5) Baloncuk · 6) Plazma · 7) Buhar / Duman · 8) Cam Kırığı · 9) Boya Sıçraması · 10) Halka Patlama · 11) Yıldızlar · 12) Pikseller · 13) Lazer Işını
 
-**F · 6 öğe:** 1) Çelik Kıvılcım · 2) Şok Dalgası · 3) Buhar & Kıvılcım · 4) Konfeti · 5) Boya Sıçraması · 6) Plazma Ark
+**G · Ses (14)**
 
-**G · 6 öğe:** 1) Klasik Pop · 2) Metalik Çınlama · 3) Mantar Patlama · 4) Cam Çatlama · 5) TrdAsmr Ezme · 6) Kabuk Kırılma
+1) Klasik Pop · 2) Mantar (Cork) · 3) Yumurta Çatlağı · 4) Cam Kırığı · 5) Metal Çınlama · 6) Çelik Bilye · 7) Marimba (Müzikal) · 8) Kristal Çan · 9) Baloncuk · 10) Çıt (Snap) · 11) Ağır Tokmak · 12) Su Damlası · 13) Lazer · 14) Elektronik Blip
 
-**H · 5 öğe:** 1) Fabrika Test Hücresi · 2) Mat Obsidyen · 3) Beton Bunker · 4) CNC Mavi Plan · 5) Dökümhane Ocağı
+**H · Malzeme (6)**
 
-**I · 18 öğe:** 1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Scope · 11) Chladni · 12) Balance · 13) Star Anise · 14) Flower of Life · 15) Compass · 16) Drumhead · 17) Swell · 18) Moiré
+1) Cıvatalı Çelik · 2) Zırhlı Sarı · 3) Beton & Çelik · 4) Basınçlı Cam · 5) Neon Çerçeve · 6) Karbon Halka
 
-**J · 8 öğe:** 1) Kalp · 2) Kedi · 3) Roket · 4) AK Harfler · 5) Ay-Yıldız · 6) Elmas · 7) Pixel Ağaç · 8) Özel Yazı
+**I · liste (6)**
 
-## 9. TrdAsmr Forge N  (`forge-lab-nexus`)
+1) Fabrika Atölyesi · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) Teknik blueprint · 5) Dökme Beton · 6) Neon Izgara
 
-**A · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+**J · Makine (6)**
 
-**B · 8 öğe:** 1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Scissors · 6) Trip Hammer · 7) Giant Metronome · 8) Guillotine
+1) 400T TrdAsmr C-Press · 2) Spinning Hooks (45M Viral) · 3) 850T CAT Dev Pres · 4) Revolver Hızlanma · 5) Quad Smash Elmas · 6) Corner Hooks 4x Kaos
 
-**C · 19 öğe:** 1) Halka · 2) Altıgen · 3) Sekizgen · 4) Kare · 5) Yuvarlatılmış · 6) Elmas · 7) Beşgen · 8) Üçgen · 9) 5 Yıldız · 10) 6 Yıldız · 11) Kalp · 12) Artı · 13) Kapsül · 14) Kalkan · 15) Dişli Halka · 16) Yonca · 17) Oval · 18) Yamuk · 19) Kemer
+**K · liste (5)**
 
-**D · 12 öğe:** 1) Parlak · 2) Çelik Bilye · 3) Şeker · 4) Cam · 5) Mermer · 6) Neon · 7) Karbon · 8) Pirinç · 9) Plazma · 10) Seramik · 11) Piksel · 12) Özel Foto
+1) Makine · 2) Toplar · 3) Platform · 4) Efekt · 5) Hazır
 
-**E · 12 öğe:** 1) Fırçalı Çelik · 2) Sanayi Sarısı · 3) Dökme Demir · 4) TrdAsmr Krom · 5) Karbon Fiber · 6) Titanyum · 7) Bakır & Bronz · 8) Ağır Kırmızı · 9) Kobalt Mavi · 10) Granit · 11) Meşe Ahşap · 12) Neon Siber
+## 6. TrdAsmr Lab Pro (`nexusboxlab-pro`)
 
-**F · 8 öğe:** 1) Kıvılcım + Şok · 2) Kaynak Kıvılcımı · 3) Şok Dalgası · 4) Metal Parça · 5) Konfeti · 6) Buhar Püskürme · 7) Baloncuk · 8) Elektrik Arkı
+**A · Makine (32)**
 
-**G · 10 öğe:** 1) Klasik Pop · 2) Mantar Patırtısı · 3) Çelik Çınlama · 4) Cam Kırığı · 5) Kabuk Çatlağı · 6) Kauçuk Şakırtı · 7) Ahşap Tık · 8) Su Kabarcığı · 9) TrdAsmr Tıslama · 10) Örs Darbesi
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Scissors · 20) Trip Hammer · 21) Metronome · 22) Guillotine · 23) Hook Crush · 24) Gear Crusher · 25) Color Takeover · 26) Swing Crush · 27) C-Press · 28) Big Press · 29) Revolver · 30) Beat Arms · 31) Twin Sticks · 32) Spinning Hooks
 
-**H · 8 öğe:** 1) 02 Tide Cone · 2) 01 Ember Bloom · 3) 03 Spiral Galaxy · 4) 04 Pulse Dome · 5) 05 Helix Ring · 6) 06 Ripple Disc · 7) 07 Cross Wave · 8) 08 Vortex Crown
+**B · Şekil (19)**
 
-**I · 6 öğe:** 1) Pentatonik · 2) Marimba · 3) Kristal Harp · 4) Lidyen · 5) Minör Atmosfer · 6) Çelik Çan
+1) Halka · 2) Kare · 3) Yum. Kare · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Üçgen · 8) Elmas · 9) 5’li Yıldız · 10) 8’li Yıldız · 11) Kalp · 12) Haç · 13) Kapsül · 14) Dikey Oval · 15) Yatay Oval · 16) Kalkan · 17) Dişli · 18) Yonca · 19) Silo
 
-**J · 8 öğe:** 1) Kalp · 2) Kedi · 3) Roket · 4) Yıldız · 5) Yıldırım · 6) Çam Ağacı · 7) Baş Harf (AK) · 8) Foto Yükle
+**C · Malzeme (18)**
 
-**K · 6 öğe:** 1) Fabrika · 2) Obsidyen · 3) Karbon · 4) Beton · 5) blueprint · 6) Açık Stüdyo
+1) CNC Çelik · 2) CAT Sarı · 3) Dövme Demir · 4) Karbon Fiber · 5) Fırçalı Krom · 6) Titanyum · 7) Bakır · 8) Altın Döküm · 9) Askeri Haki · 10) Granit · 11) Meşe Ahşap · 12) Kristal · 13) Neon · 14) Plazma · 15) Magma · 16) Buzul · 17) Porselen · 18) Hologram
 
-**L · 3 öğe:** 1) Makine (14) · 2) Top & Fizik · 3) Arena & Stil
+**D · Bilye yüzeyi (12)**
 
-**M · 3 öğe:** 1) Fiziksel · 2) Top Sayısı · 3) Süre
+1) Parlak · 2) Çelik Bilye · 3) Cam · 4) Mermer · 5) Neon · 6) Karbon · 7) Piksel · 8) Mat · 9) Altın Küre · 10) Kauçuk · 11) Plazma · 12) Kristal
 
-**N · 3 öğe:** 1) Makine (8) · 2) Take & Seed · 3) Stil & Fizik
+**E · Renk paleti (10)**
 
-**O · 3 öğe:** 1) TrdAsmr · 2) TrdAsmr · 3) TrdAsmr
+1) Gökkuşağı · 2) Siber Neon · 3) Sanayi · 4) Lav & Kor · 5) Okyanus · 6) Pastel · 7) Zümrüt · 8) Altın & Siyah · 9) Krom Bilye · 10) Özel Renk
 
-## 10. TrdAsmr Forge T  (`forge-lab-triple`)
+**F · Efekt (13)**
 
-**A · 14 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+1) Sanayi Kıvılcım+ · 2) Kaynak Kıvılcımı · 3) Konfeti · 4) Şok Dalgası · 5) Baloncuk · 6) Plazma · 7) Buhar / Duman · 8) Cam Kırığı · 9) Boya Sıçraması · 10) Halka Patlama · 11) Yıldızlar · 12) Pikseller · 13) Lazer Işını
 
-**B · 8 öğe:** 1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Pair of Scissors · 6) Giant Trip Hammer · 7) Giant Metronome · 8) Guillotine
+**G · Ses (14)**
 
-**C · 10 öğe:** 1) Klasik Halka · 2) Altıgen · 3) Sekizgen · 4) Kare Kasa · 5) Elmas · 6) Yıldız · 7) Kalp · 8) Artı Kasa · 9) Kapsül · 10) Üçgen
+1) Klasik Pop · 2) Mantar (Cork) · 3) Yumurta Çatlağı · 4) Cam Kırığı · 5) Metal Çınlama · 6) Çelik Bilye · 7) Marimba (Müzikal) · 8) Kristal Çan · 9) Baloncuk · 10) Çıt (Snap) · 11) Ağır Tokmak · 12) Su Damlası · 13) Lazer · 14) Elektronik Blip
 
-**D · 6 öğe:** 1) Fırçalı Çelik · 2) Şantiye Sarı · 3) Koyu Karbon · 4) Titanyum · 5) Döküm Pirinç · 6) Siber Çelik
+**H · Malzeme (6)**
 
-**E · 6 öğe:** 1) Parlak · 2) Krom · 3) Cam · 4) Neon · 5) Mermer · 6) Görsel
+1) Cıvatalı Çelik · 2) Zırhlı Sarı · 3) Beton & Çelik · 4) Basınçlı Cam · 5) Neon Çerçeve · 6) Karbon Halka
 
-**F · 5 öğe:** 1) Kıvılcım · 2) Şok Dalga · 3) Konfeti · 4) Köz · 5) Plazma
+**I · liste (6)**
 
-**G · 5 öğe:** 1) TrdAsmr Pop · 2) Mantar Pop · 3) Metalik · 4) Cam · 5) Baloncuk
+1) Fabrika Atölyesi · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) Teknik blueprint · 5) Dökme Beton · 6) Neon Izgara
 
-**H · 8 öğe:** 1) 1 Top vs TrdAsmr Pres · 2) Çift Dişli Öğütücü · 3) V-Twin Motor Bloğu · 4) C-Press · Kare Kasa · 5) Quad Smash · Altıgen · 6) Revolver Rotor · Yıldız · 7) Tide Cone · 1.600 Bilye · 8) Pixel Me · 1.024 Kalp
+**J · Makine (6)**
 
-**I · 6 öğe:** 1) 01 · Tide Cone · 2) 02 · Ember Bloom · 3) 03 · Galaxy Spiral · 4) 04 · Ripple Dome · 5) 05 · Twin Vortex · 6) 06 · Wave Disc
+1) 400T TrdAsmr C-Press · 2) Spinning Hooks (45M Viral) · 3) 850T CAT Dev Pres · 4) Revolver Hızlanma · 5) Quad Smash Elmas · 6) Corner Hooks 4x Kaos
 
-**J · 6 öğe:** 1) ♥ Kalp · 2) 🐱 Kedi · 3) 🚀 Roket · 4) ★ Yıldız · 5) 🇹🇷 Ay Yıldız · 6) AB Baş Harf
+**K · liste (5)**
 
-## 11. TrdAsmr Press  (`nexus-industrial`)
+1) Makine · 2) Toplar · 3) Platform · 4) Efekt · 5) Hazır
 
-**A · 31 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Pair of Scissors · 20) Giant Trip Hammer · 21) Giant Metronome · 22) Guillotine · 23) Swing Crush · 24) Hook Crush · 25) Color Takeover · 26) Ring Doubler · 27) Gear Crusher · 28) Growing Ball · 29) Piston Squeeze · 30) Wall Press · 31) Spinning Blades
+**L · liste (6)**
 
-**B · 4 öğe:** 1) Crimson · 2) Cobalt · 3) Amber · 4) Emerald
+1) İlk ezme 0.15–1 sn · 2) 5 sn’de ≥ 4 top · 3) Sessizlik ≤ 2.4 sn · 4) Halka 20–24 sn’de patlar · 5) Son sayı hedeften 15–90 eksik · 6) Şanslı top kaçar (8 sn)
 
-**C · 15 öğe:** 1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Chladni Plate · 11) Lissajous Scope · 12) Flower of Life · 13) Drumhead · 14) Compass · 15) Moiré
+**M · liste (10)**
 
-## 12. TrdAsmr Press 2  (`nexus-industrial-2`)
+1) Tide Cone · 2) Kubbe · 3) Galaksi · 4) Kalp · 5) Halka · 6) Küre · 7) Kedi · 8) Roket · 9) AK Harfleri · 10) Gülen Yüz
 
-**A · 31 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Pair of Scissors · 20) Giant Trip Hammer · 21) Giant Metronome · 22) Guillotine · 23) Swing Crush · 24) Hook Crush · 25) Color Takeover · 26) Ring Doubler · 27) Gear Crusher · 28) Growing Ball · 29) Piston Squeeze · 30) Wall Press · 31) Spinning Blades
+**N · liste (5)**
 
-**B · 4 öğe:** 1) Crimson · 2) Cobalt · 3) Amber · 4) Emerald
+1) TrdAsmr · 2) TrdAsmr · 3) SplitWorks · 4) TrdAsmr · 5) TrdAsmrLab
 
-**C · 15 öğe:** 1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Chladni Plate · 11) Lissajous Scope · 12) Flower of Life · 13) Drumhead · 14) Compass · 15) Moiré
+**O · liste (4)**
 
-## 13. TrdAsmr Mashine  (`makine-lab`)
+1) Makara Dengesi · 2) 1001 Sekme · 3) Beton Duvar · 4) Sarkaç
 
-**A · 3 öğe:** 1) Dolunca Patlat · 2) Top Sayısında · 3) Sürede
+## 7. TrdAsmr Lab Max (`nexusboxlab-max`)
 
-**B · 7 öğe:** 1) Klasik 400T TrdAsmr Pres · 2) Neon 6’lı Revolver · 3) Altın Giyotin · 4) Kristal Dişli Kırıcı · 5) Lav 4-Yönlü Pres · 6) İkaz Şeritli Dev Makas · 7) Karbon Tokmak Değirmeni
+**A · liste (5)**
 
-**C · 4 öğe:** 1) Instagram · 2) TikTok · 3) Facebook · 4) YouTube Shorts
+1) TrdAsmr · 2) TrdAsmr Kit · 3) TrdAsmr Studio · 4) Mermer Lab · 5) TrdAsmr Lab
 
-**D · 2 öğe:** 1) Engine Lite · 2) Pixel Me
+**B · Makine (23)**
 
-**E · 4 öğe:** 1) 🐱 Kedi · 2) ❤️ Kalp · 3) 🚀 Roket · 4) AK · Harfler
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Scissors · 20) Trip Hammer · 21) Giant Metronome · 22) Guillotine · 23) Swing Crush
 
-**F · 4 öğe:** 1) Palanga: 1 kg vs 10 kg · 2) 1001 Sekme · 3) 120 km/s Çarpışma · 4) Ayna Odası Lazer
+**C · Şekil (19)**
 
-## 14. TrdAsmr Forge X  (`simforge`)
+1) Halka · 2) Kare · 3) Yum. Kare · 4) Altıgen · 5) Sekizgen · 6) Beşgen · 7) Üçgen · 8) Elmas · 9) 5’li Yıldız · 10) 8’li Yıldız · 11) Kalp · 12) Haç · 13) Kapsül · 14) Dikey Oval · 15) Yatay Oval · 16) Kalkan · 17) Dişli · 18) Yonca · 19) Silo
 
-**A · 38 öğe:** 1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Engine Lite · 16) Pixel Me · 1.024 · 17) Hydraulic Press · 18) Gear Crusher · 19) V-Twin Engine · 20) Stamp Mill · 21) Giant Pair of Scissors · 22) Giant Trip Hammer · 23) Giant Metronome · 24) Guillotine · 25) Swing Crush · 26) Hook Crush · 27) Color Takeover · 28) Ring Doubler · 29) Gear Crusher · 30) Growing Ball · 31) Piston Squeeze · 32) Wall Press · 33) Spinning Blades · 34) 1 kg vs 10 kg Palanga · 35) Tork & Ağırlık Dengesi · 36) 1.000 Sekme Kaos Odası · 37) 120 km/h Beton Çarpışma · 38) Galilei Top Zinciri
+**D · Malzeme (18)**
 
-**B · 8 öğe:** 1) Candy Viral · 2) Sanayi Çelik · 3) Ember Kor · 4) Neon Siber · 5) Tide Okyanus · 6) Pirinç & Krom · 7) Zümrüt Asit · 8) Kızıl Alaşım
+1) CNC Çelik · 2) CAT Sarı · 3) Dövme Demir · 4) Karbon Fiber · 5) Fırçalı Krom · 6) Titanyum · 7) Bakır · 8) Altın Döküm · 9) Askeri Haki · 10) Granit · 11) Meşe Ahşap · 12) Kristal · 13) Neon · 14) Plazma · 15) Magma · 16) Buzul · 17) Porselen · 18) Hologram
 
-**C · 10 öğe:** 1) Halka · 2) Kare · 3) Altıgen · 4) Sekizgen · 5) Stadyum · 6) Elmas · 7) Yıldız · 8) Kalp · 9) Artı / Haç · 10) Üçgen
+**E · Bilye yüzeyi (13)**
 
-**D · 9 öğe:** 1) Fırçalı Çelik · 2) Şantiye Sarı · 3) Dökme Demir · 4) Karbon Fiber · 5) Pirinç / Bakır · 6) Granit · 7) Kristal Buz · 8) Neon Çerçeve · 9) Meşe Ahşap
+1) Parlak · 2) Çelik Bilye · 3) Cam · 4) Mermer · 5) Neon · 6) Karbon · 7) Piksel · 8) Mat · 9) Altın Küre · 10) Kauçuk · 11) Plazma · 12) Kristal · 13) Emoji (TrdAsmr)
 
-**E · 9 öğe:** 1) Parlak · 2) Rulman Çelik · 3) Cam Bilye · 4) Mermer · 5) Neon · 6) Piksel · 7) Mat · 8) Emoji · 9) Özel Görsel
+**F · Renk paleti (10)**
 
-**F · 6 öğe:** 1) Kıvılcım + Şok · 2) Metal Kıvılcım · 3) Şok Dalgası · 4) Konfeti · 5) Baloncuk · 6) Buhar / Yağ Sisi
+1) Gökkuşağı · 2) Siber Neon · 3) Sanayi · 4) Lav & Kor · 5) Okyanus · 6) Pastel · 7) Zümrüt · 8) Altın & Siyah · 9) Krom Bilye · 10) Özel Renk
 
-**G · 8 öğe:** 1) Klasik Pop · 2) Çelik Rulman · 3) Mantar Patlama · 4) Cam Tınlaması · 5) Kabuk Çatlağı · 6) Su Baloncuğu · 7) TrdAsmr Vuruş · 8) Marimba Nota
+**G · Efekt (13)**
 
-**H · 6 öğe:** 1) Test Odası · 2) Saf Siyah · 3) Çelik Plaka · 4) Teknik Çizim · 5) Karbon Izgara · 6) Fırın Işığı
+1) Sanayi Kıvılcım+ · 2) Kaynak Kıvılcımı · 3) Konfeti · 4) Şok Dalgası · 5) Baloncuk · 6) Plazma · 7) Buhar / Duman · 8) Cam Kırığı · 9) Boya Sıçraması · 10) Halka Patlama · 11) Yıldızlar · 12) Pikseller · 13) Lazer Işını
 
-**I · 6 öğe:** 1) Ember Bloom · 2) Tide Cone · 3) Dome Wave · 4) Galaxy Spiral · 5) Ripple Matrix · 6) Crown Vortex
+**H · Ses (14)**
 
-**J · 4 öğe:** 1) Pentatonik · 2) Majör · 3) Minör · 4) Lydian
+1) Klasik Pop · 2) Mantar (Cork) · 3) Yumurta Çatlağı · 4) Cam Kırığı · 5) Metal Çınlama · 6) Çelik Bilye · 7) Marimba (Müzikal) · 8) Kristal Çan · 9) Baloncuk · 10) Çıt (Snap) · 11) Ağır Tokmak · 12) Su Damlası · 13) Lazer · 14) Elektronik Blip
 
-**K · 4 öğe:** 1) Kedi · 2) Kalp · 3) Roket · 4) Harf / Logo
+**I · Malzeme (6)**
 
-## 15. TrdAsmr Mashine X  (`physics-machine-lab`)
+1) Cıvatalı Çelik · 2) Zırhlı Sarı · 3) Beton & Çelik · 4) Basınçlı Cam · 5) Neon Çerçeve · 6) Karbon Halka
 
-**A · 3 öğe:** 1) When full · 2) At ball count · 3) At time
+**J · liste (6)**
 
-**B · 2 öğe:** 1) Engine Lite · 2) Pixel Me
+1) Fabrika Atölyesi · 2) Koyu Stüdyo · 3) Saf Siyah (Viral) · 4) Teknik blueprint · 5) Dökme Beton · 6) Neon Izgara
 
-**C · 4 öğe:** 1) 🐱 Cat · 2) ❤️ Heart · 3) 🚀 Rocket · 4) Aa Initials
+**K · Makine (8)**
 
-**D · 2 öğe:** 1) ⚙️ Pulley: 1 kg vs 10 kg · 2) 🏀 1001 bounces
+1) 400T TrdAsmr C-Press · 2) Spinning Hooks (45M Viral) · 3) 850T CAT Dev Pres · 4) Revolver Hızlanma · 5) Quad Smash Elmas · 6) Corner Hooks 4x Kaos · 7) TrdAsmr: Hydraulic Press (seed 101) · 8) TrdAsmr: Swing Crush (9M+ view)
+
+**L · liste (5)**
+
+1) Makine · 2) Toplar · 3) Platform · 4) Efekt · 5) Hazır
+
+**M · liste (5)**
+
+1) Disc · 2) Tide Cone · 3) Dome · 4) Galaxy · 5) Ember Bloom
+
+**N · liste (4)**
+
+1) ❤️ Kalp · 2) 🚀 Roket · 3) 🔤 Baş Harf (AK) · 4) 🖼️ Kendi Resmim
+
+**O · liste (4)**
+
+1) Makara Sistemi · 2) 1001 Sekme · 3) 120 km/s Çarpma · 4) Işık Sekmesi
+
+## 8. TrdAsmr Forge (`forge-lab`)
+
+**A · Vurucu & mekanizma (8)**
+
+1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Pair of Scissors · 6) Giant Trip Hammer · 7) Giant Metronome · 8) Guillotine
+
+**B · Makine (14)**
+
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+
+**C · liste (10)**
+
+1) Ring · 2) Hexagon · 3) Octagon · 4) Square · 5) Diamond · 6) Shield · 7) Cross · 8) Star · 9) Heart · 10) Triangle
+
+**D · Malzeme (8)**
+
+1) İkaz Çeliği · 2) Fırçalanmış Çelik · 3) Dökme Demir · 4) Karbon Fiber · 5) Bronz / Bakır · 6) Neon Titanyum · 7) Granit Blok · 8) Kızgın Demir
+
+**E · Bilye yüzeyi (7)**
+
+1) Parlak · 2) Krom Bilye · 3) Cam Kristal · 4) Mermer · 5) Neon Çekirdek · 6) Sanayi Topu · 7) Piksel Küre
+
+**F · Efekt (6)**
+
+1) Çelik Kıvılcım · 2) Şok Dalgası · 3) Buhar & Kıvılcım · 4) Konfeti · 5) Boya Sıçraması · 6) Plazma Ark
+
+**G · Malzeme (6)**
+
+1) Klasik Pop · 2) Metalik Çınlama · 3) Mantar Patlama · 4) Cam Çatlama · 5) TrdAsmr Ezme · 6) Kabuk Kırılma
+
+**H · liste (5)**
+
+1) Fabrika Test Hücresi · 2) Mat Obsidyen · 3) Beton Bunker · 4) CNC Mavi Plan · 5) Dökümhane Ocağı
+
+**I · liste (18)**
+
+1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Scope · 11) Chladni · 12) Balance · 13) Star Anise · 14) Flower of Life · 15) Compass · 16) Drumhead · 17) Swell · 18) Moiré
+
+**J · liste (8)**
+
+1) Kalp · 2) Kedi · 3) Roket · 4) AK Harfler · 5) Ay-Yıldız · 6) Elmas · 7) Pixel Ağaç · 8) Özel Yazı
+
+**K · liste (3)**
+
+1) TrdAsmr · 2) TrdAsmr · 3) TrdAsmr
+
+## 9. TrdAsmr Forge N (`forge-lab-nexus`)
+
+**A · Makine (14)**
+
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+
+**B · Vurucu & mekanizma (8)**
+
+1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Scissors · 6) Trip Hammer · 7) Giant Metronome · 8) Guillotine
+
+**C · Şekil (19)**
+
+1) Halka · 2) Altıgen · 3) Sekizgen · 4) Kare · 5) Yuvarlatılmış · 6) Elmas · 7) Beşgen · 8) Üçgen · 9) 5 Yıldız · 10) 6 Yıldız · 11) Kalp · 12) Artı · 13) Kapsül · 14) Kalkan · 15) Dişli Halka · 16) Yonca · 17) Oval · 18) Yamuk · 19) Kemer
+
+**D · Bilye yüzeyi (12)**
+
+1) Parlak · 2) Çelik Bilye · 3) Şeker · 4) Cam · 5) Mermer · 6) Neon · 7) Karbon · 8) Pirinç · 9) Plazma · 10) Seramik · 11) Piksel · 12) Özel Foto
+
+**E · Malzeme (12)**
+
+1) Fırçalı Çelik · 2) Sanayi Sarısı · 3) Dökme Demir · 4) TrdAsmr Krom · 5) Karbon Fiber · 6) Titanyum · 7) Bakır & Bronz · 8) Ağır Kırmızı · 9) Kobalt Mavi · 10) Granit · 11) Meşe Ahşap · 12) Neon Siber
+
+**F · Efekt (8)**
+
+1) Kıvılcım + Şok · 2) Kaynak Kıvılcımı · 3) Şok Dalgası · 4) Metal Parça · 5) Konfeti · 6) Buhar Püskürme · 7) Baloncuk · 8) Elektrik Arkı
+
+**G · liste (10)**
+
+1) Klasik Pop · 2) Mantar Patırtısı · 3) Çelik Çınlama · 4) Cam Kırığı · 5) Kabuk Çatlağı · 6) Kauçuk Şakırtı · 7) Ahşap Tık · 8) Su Kabarcığı · 9) TrdAsmr Tıslama · 10) Örs Darbesi
+
+**H · liste (8)**
+
+1) 02 Tide Cone · 2) 01 Ember Bloom · 3) 03 Spiral Galaxy · 4) 04 Pulse Dome · 5) 05 Helix Ring · 6) 06 Ripple Disc · 7) 07 Cross Wave · 8) 08 Vortex Crown
+
+**I · liste (6)**
+
+1) Pentatonik · 2) Marimba · 3) Kristal Harp · 4) Lidyen · 5) Minör Atmosfer · 6) Çelik Çan
+
+**J · liste (8)**
+
+1) Kalp · 2) Kedi · 3) Roket · 4) Yıldız · 5) Yıldırım · 6) Çam Ağacı · 7) Baş Harf (AK) · 8) Foto Yükle
+
+**K · liste (6)**
+
+1) Fabrika · 2) Obsidyen · 3) Karbon · 4) Beton · 5) blueprint · 6) Açık Stüdyo
+
+## 10. TrdAsmr Forge T (`forge-lab-triple`)
+
+**A · Makine (14)**
+
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms
+
+**B · Vurucu & mekanizma (8)**
+
+1) Hydraulic Press · 2) Gear Crusher · 3) V-Twin Engine · 4) Stamp Mill · 5) Giant Pair of Scissors · 6) Giant Trip Hammer · 7) Giant Metronome · 8) Guillotine
+
+**C · Şekil (10)**
+
+1) Klasik Halka · 2) Altıgen · 3) Sekizgen · 4) Kare Kasa · 5) Elmas · 6) Yıldız · 7) Kalp · 8) Artı Kasa · 9) Kapsül · 10) Üçgen
+
+**D · Şekil (8)**
+
+1) 1 Top vs TrdAsmr Pres · 2) Çift Dişli Öğütücü · 3) V-Twin Motor Bloğu · 4) C-Press · Kare Kasa · 5) Quad Smash · Altıgen · 6) Revolver Rotor · Yıldız · 7) Tide Cone · 1.600 Bilye · 8) Pixel Me · 1.024 Kalp
+
+**E · liste (6)**
+
+1) 01 · Tide Cone · 2) 02 · Ember Bloom · 3) 03 · Galaxy Spiral · 4) 04 · Ripple Dome · 5) 05 · Twin Vortex · 6) 06 · Wave Disc
+
+**F · liste (6)**
+
+1) ♥ Kalp · 2) 🐱 Kedi · 3) 🚀 Roket · 4) ★ Yıldız · 5) 🇹🇷 Ay Yıldız · 6) AB Baş Harf
+
+**G · liste (3)**
+
+1) TrdAsmr · 2) TrdAsmr · 3) TrdAsmr
+
+## 11. TrdAsmr Press (`nexus-industrial`)
+
+**A · Makine (31)**
+
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Pair of Scissors · 20) Giant Trip Hammer · 21) Giant Metronome · 22) Guillotine · 23) Swing Crush · 24) Hook Crush · 25) Color Takeover · 26) Ring Doubler · 27) Gear Crusher · 28) Growing Ball · 29) Piston Squeeze · 30) Wall Press · 31) Spinning Blades
+
+**B · liste (4)**
+
+1) Crimson · 2) Cobalt · 3) Amber · 4) Emerald
+
+**C · liste (15)**
+
+1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Chladni Plate · 11) Lissajous Scope · 12) Flower of Life · 13) Drumhead · 14) Compass · 15) Moiré
+
+## 12. TrdAsmr Press 2 (`nexus-industrial-2`)
+
+**A · Makine (31)**
+
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Hydraulic Press · 16) Gear Crusher · 17) V-Twin Engine · 18) Stamp Mill · 19) Giant Pair of Scissors · 20) Giant Trip Hammer · 21) Giant Metronome · 22) Guillotine · 23) Swing Crush · 24) Hook Crush · 25) Color Takeover · 26) Ring Doubler · 27) Gear Crusher · 28) Growing Ball · 29) Piston Squeeze · 30) Wall Press · 31) Spinning Blades
+
+**B · liste (4)**
+
+1) Crimson · 2) Cobalt · 3) Amber · 4) Emerald
+
+**C · liste (15)**
+
+1) Ember Bloom · 2) Tide Cone · 3) Pearl Dome · 4) Aurora Crown · 5) Sunset Twist · 6) Prism Spiral · 7) Supernova · 8) Night Galaxy · 9) Neon Hive · 10) Chladni Plate · 11) Lissajous Scope · 12) Flower of Life · 13) Drumhead · 14) Compass · 15) Moiré
+
+## 13. TrdAsmr Mashine (`makine-lab`)
+
+**A · liste (6)**
+
+1) İlk ezme 0.15 – 1.5 sn · 2) 5. saniyede ≥ 4 top · 3) Sessizlik aralığı ≤ 3.0 sn · 4) İlk 8 sn’de kıl payı kaçış · 5) Patlama 14 – 36 sn arası · 6) Hedefin 15 – 90 gerisinde
+
+**B · liste (4)**
+
+1) Instagram · 2) TikTok · 3) Facebook · 4) YouTube Shorts
+
+**C · liste (5)**
+
+1) TrdAsmr · 2) TrdAsmr · 3) TrdAsmr · 4) TrdAsmr Studio · 5) TrdAsmr Lab
+
+## 14. TrdAsmr Forge X (`simforge`)
+
+**A · Makine (38)**
+
+1) C-Press · 2) Quad Smash · 3) Pipe & Fork · 4) Revolver · 5) Chevrons · 6) The Hawk · 7) Hook Crush · 8) Corner Hooks · 9) Big Press · 10) Twin Sticks · 11) Spinning Hooks · 12) Beat Hooks · 13) Beat Arms · 14) Wall Arms · 15) Engine Lite · 16) Pixel Me · 1.024 · 17) Hydraulic Press · 18) Gear Crusher · 19) V-Twin Engine · 20) Stamp Mill · 21) Giant Pair of Scissors · 22) Giant Trip Hammer · 23) Giant Metronome · 24) Guillotine · 25) Swing Crush · 26) Hook Crush · 27) Color Takeover · 28) Ring Doubler · 29) Gear Crusher · 30) Growing Ball · 31) Piston Squeeze · 32) Wall Press · 33) Spinning Blades · 34) 1 kg vs 10 kg Palanga · 35) Tork & Ağırlık Dengesi · 36) 1.000 Sekme Kaos Odası · 37) 120 km/h Beton Çarpışma · 38) Galilei Top Zinciri
+
+**B · Malzeme (8)**
+
+1) Candy Viral · 2) Sanayi Çelik · 3) Ember Kor · 4) Neon Siber · 5) Tide Okyanus · 6) Pirinç & Krom · 7) Zümrüt Asit · 8) Kızıl Alaşım
+
+**C · Şekil (10)**
+
+1) Halka · 2) Kare · 3) Altıgen · 4) Sekizgen · 5) Stadyum · 6) Elmas · 7) Yıldız · 8) Kalp · 9) Artı / Haç · 10) Üçgen
+
+**D · Malzeme (9)**
+
+1) Fırçalı Çelik · 2) Şantiye Sarı · 3) Dökme Demir · 4) Karbon Fiber · 5) Pirinç / Bakır · 6) Granit · 7) Kristal Buz · 8) Neon Çerçeve · 9) Meşe Ahşap
+
+**E · Bilye yüzeyi (9)**
+
+1) Parlak · 2) Rulman Çelik · 3) Cam Bilye · 4) Mermer · 5) Neon · 6) Piksel · 7) Mat · 8) Emoji · 9) Özel Görsel
+
+**F · Efekt (6)**
+
+1) Kıvılcım + Şok · 2) Metal Kıvılcım · 3) Şok Dalgası · 4) Konfeti · 5) Baloncuk · 6) Buhar / Yağ Sisi
+
+**G · Ses (8)**
+
+1) Klasik Pop · 2) Çelik Rulman · 3) Mantar Patlama · 4) Cam Tınlaması · 5) Kabuk Çatlağı · 6) Su Baloncuğu · 7) TrdAsmr Vuruş · 8) Marimba Nota
+
+**H · liste (6)**
+
+1) Test Odası · 2) Saf Siyah · 3) Çelik Plaka · 4) Teknik Çizim · 5) Karbon Izgara · 6) Fırın Işığı
+
+**I · liste (5)**
+
+1) İlk ezilme 0.15–1.5 sn · 2) 5. saniyede ≥ 4 top · 3) Maks sessizlik ≤ 2.8 sn · 4) Şanslı top kaçışı (≥ 1) · 5) Halka patlaması 12–25 sn
+
+**J · liste (3)**
+
+1) IG · 2) TT · 3) YT
+
+**K · liste (6)**
+
+1) Ember Bloom · 2) Tide Cone · 3) Dome Wave · 4) Galaxy Spiral · 5) Ripple Matrix · 6) Crown Vortex
+
+**L · liste (4)**
+
+1) Pentatonik · 2) Majör · 3) Minör · 4) Lydian
+
+**M · liste (4)**
+
+1) Kedi · 2) Kalp · 3) Roket · 4) Harf / Logo
+
+## 15. TrdAsmr Mashine X (`physics-machine-lab`)
+
+**A · liste (5)**
+
+1) TrdAsmr · 2) TrdAsmr · 3) TrdAsmr · 4) TrdAsmr Studio · 5) TrdAsmr

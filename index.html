@@ -153,7 +153,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v28</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v29</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -219,13 +219,13 @@
 
 <script>
 /* eski service worker / önbellek kalıntısı varsa hemen temizle */
-window.BUILD = "v28";
+window.BUILD = "v29";
 try{
   if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
   if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
 }catch(e){}
 </script>
-<script src="catalog.js?b=v28"></script>
+<script src="catalog.js?b=v29"></script>
 <script>
 /* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
    Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
@@ -447,29 +447,46 @@ try{
     }
     modRows = d.rows || [];
     renderMods();
+    if ($("mapPanel").classList.contains("on")) renderMap();
   });
 
 
-  /* ---------------- HARİTA: oyunun tüm parçaları ---------------- */
+  /* ---------------- HARİTA: oyunun tüm parçaları, gruplu ---------------- */
   let MAP = null, mapFilter = "";
-  const LSM2 = "trdasmr:harita-gizli";
-  let mapHidden = {};
-  try { mapHidden = JSON.parse(localStorage.getItem(LSM2) || "{}") || {}; } catch (e) { mapHidden = {}; }
-  const saveMapHidden = () => { try { localStorage.setItem(LSM2, JSON.stringify(mapHidden)); } catch (e) {} };
+  const LSN = "trdasmr:grup-adlari";     // { "oyunId|grupIdx": "Pres & kırıcı" }
+  let groupNames = {};
+  try { groupNames = JSON.parse(localStorage.getItem(LSN) || "{}") || {}; } catch (e) { groupNames = {}; }
+  const saveGroupNames = () => { try { localStorage.setItem(LSN, JSON.stringify(groupNames)); } catch (e) {} };
 
   async function loadMap() {
     if (MAP) return MAP;
     try { MAP = await (await fetch("map.json?b=" + (window.BUILD || "v28"))).json(); } catch (e) { MAP = []; }
     return MAP;
   }
+  const gName = (gameId, gi, fallback) => groupNames[gameId + "|" + gi] || (fallback && fallback !== "liste" ? fallback : "grup " + (gi + 1));
+
+  function liveRowsOf() {
+    // oyun içindeki gerçek satırların etiketleri (mods.js'ten)
+    return modRows.map(r => r.items.map(x => x.label));
+  }
+
   $("mapBtn").onclick = async () => {
     $("mapPanel").classList.toggle("on");
     if (!$("mapPanel").classList.contains("on")) return;
     await loadMap();
+    sendRowLabels();
     renderMap();
   };
   $("mapClose").onclick = () => $("mapPanel").classList.remove("on");
   $("mapFind").oninput = e => { mapFilter = e.target.value.trim().toLowerCase(); renderMap(); };
+
+  function sendRowLabels() {
+    if (!cur || !MAP) return;
+    const o = MAP.find(x => x.id === cur.id); if (!o) return;
+    const labels = {};
+    o.gruplar.forEach((gr, i) => { labels[String(i)] = gName(cur.id, i, gr.label); });
+    post({ trdasmr: "rowLabels", labels });
+  }
 
   function renderMap() {
     const host = $("mapBody");
@@ -478,38 +495,47 @@ try{
     if (!MAP || !MAP.length) { host.innerHTML = '<div class="empty">Harita yüklenemedi.</div>'; return; }
     const o = MAP.find(x => x.id === cur.id);
     if (!o) { host.innerHTML = '<div class="empty">Bu oyunun haritası yok.</div>'; return; }
-    const key = cur.id;
-    mapHidden[key] = mapHidden[key] || {};
-    (o.listeler || []).forEach((l, li) => {
-      const L = String.fromCharCode(65 + li);
-      const items = l.items.filter(x => !mapFilter || x.name.toLowerCase().includes(mapFilter));
-      if (!items.length) return;
+    const live = liveRowsOf();
+    o.gruplar.forEach((gr, gi) => {
+      const name = gName(cur.id, gi, gr.label);
+      const items = gr.items.filter(x => !mapFilter || x.name.toLowerCase().includes(mapFilter));
+      if (mapFilter && !items.length) return;
       const h = document.createElement("h5");
-      h.textContent = L + " · " + l.n + " öğe";
+      h.innerHTML = '<span style="color:#7ef0ff">' + esc(name) + "</span> · " + gr.n + " öğe " +
+        '<button data-ren="' + gi + '" style="margin-left:6px;border:1px solid #2a2a3a;background:#15151f;' +
+        'color:#9fb6c9;border-radius:6px;padding:3px 7px;font:700 9px inherit;font-family:inherit;cursor:pointer">ad ver</button>';
       host.appendChild(h);
-      items.forEach(it => {
-        const d = document.createElement("div");
-        d.className = "it";
-        const no = l.items.indexOf(it) + 1;
-        const hid = mapHidden[key][L + ":" + it.name];
-        d.innerHTML = "<b>" + L + no + "</b><span>" + esc(it.name) + "</span>";
-        const go = document.createElement("button");
-        go.textContent = "aç";
-        go.onclick = () => { post({ trdasmr: "clickLabel", label: it.name }); log("harita → " + it.name); };
-        const hd = document.createElement("button");
-        hd.textContent = hid ? "gizli" : "gizle";
-        if (hid) hd.className = "off";
-        hd.onclick = () => {
-          mapHidden[key][L + ":" + it.name] = !hid;
-          saveMapHidden(); renderMap();
-        };
-        d.appendChild(go); d.appendChild(hd);
-        host.appendChild(d);
-      });
+      const ren = h.querySelector("[data-ren]");
+      if (ren) ren.onclick = () => {
+        const v = prompt("Bu grubun adı ne olsun?\n(oyunun içinde de bu ad görünecek)", name);
+        if (v == null) return;
+        groupNames[cur.id + "|" + gi] = v.trim() || name;
+        saveGroupNames(); sendRowLabels(); renderMap();
+      };
+      // canlı satır eşleşmesi: ilk öğe ismi tutuyorsa "canlı" işareti
+      const liveIdx = live.findIndex(r => r[0] && gr.items[0] && r[0].toLowerCase() === gr.items[0].name.toLowerCase());
+      if (liveIdx >= 0) {
+        const b = document.createElement("div");
+        b.style.cssText = "font:700 9px ui-monospace,monospace;color:#5ce08a;margin:-4px 0 2px 2px";
+        b.textContent = "● oyunda " + (liveIdx + 1) + ". satır";
+        host.appendChild(b);
+      }
+      if (items.length) {
+        items.forEach(it => {
+          const d = document.createElement("div");
+          d.className = "it";
+          const no = gr.items.indexOf(it) + 1;
+          d.innerHTML = "<b>" + no + "</b><span>" + esc(it.name) + "</span>";
+          const go = document.createElement("button");
+          go.textContent = "aç";
+          go.onclick = () => { post({ trdasmr: "clickLabel", label: it.name }); log("harita → " + it.name); };
+          d.appendChild(go);
+          host.appendChild(d);
+        });
+      }
     });
     if (!host.children.length) host.innerHTML = '<div class="empty">Eşleşen öğe yok.</div>';
   }
-
   /* ---- basit modül barı (numara + dokun) ---- */
   let modRowSel = 0;
   function renderBar() {

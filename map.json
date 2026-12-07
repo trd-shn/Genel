@@ -3,9 +3,10 @@
   "no": 1,
   "id": "crush-lab",
   "ad": "TrdAsmr Crush",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 12,
+    "label": "Şekil",
+    "sig": "Halka|Kare|Dikdörtgen|Altıgen|Sekizgen|Beşgen|Elmas|Üçgen|Yıldız|Kalp|Artı|Kapsül",
     "items": [
      {
       "id": "circle",
@@ -55,10 +56,12 @@
       "id": "stadium",
       "name": "Kapsül"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -116,10 +119,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 7,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Cam|Neon|Mermer|Piksel|Düz|Yüz",
     "items": [
      {
       "id": "glossy",
@@ -149,10 +154,12 @@
       "id": "face",
       "name": "Yüz"
      }
-    ]
+    ],
+    "n": 7
    },
    {
-    "n": 6,
+    "label": "Efekt",
+    "sig": "Konfeti|Kıvılcım|Şok dalgası|Baloncuk|Sıçrama|Yok",
     "items": [
      {
       "id": "confetti",
@@ -178,10 +185,12 @@
       "id": "none",
       "name": "Yok"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 7,
+    "label": "Renk paleti",
+    "sig": "Gökkuşağı|Şeker|Okyanus|Ateş|Neon|Gri|Altın",
     "items": [
      {
       "id": "rainbow",
@@ -211,10 +220,12 @@
       "id": "gold",
       "name": "Altın"
      }
-    ]
+    ],
+    "n": 7
    },
    {
-    "n": 5,
+    "label": "Ses",
+    "sig": "Pop|Mantar|Balon|Klik|Cam",
     "items": [
      {
       "id": "pop",
@@ -236,24 +247,8 @@
       "id": "glass",
       "name": "Cam"
      }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "auto",
-      "name": "Sığmayınca"
-     },
-     {
-      "id": "count",
-      "name": "Top sayısı"
-     },
-     {
-      "id": "time",
-      "name": "Süre"
-     }
-    ]
+    ],
+    "n": 5
    }
   ]
  },
@@ -261,9 +256,10 @@
   "no": 2,
   "id": "physics-lab-suite",
   "ad": "TrdAsmr Physics",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -321,10 +317,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 18,
+    "label": "Vurucu & mekanizma",
+    "sig": "Hydraulic Press|Gear Crusher|V-Twin Engine|Stamp Mill|Giant Scissors|Trip Hammer|Giant Metronome|Guillotine|Camera Iris|Double Iris|Boxer Engine|Jet Turbine|Steel Peacocks|Jaw Crus",
     "items": [
      {
       "id": "sw-hydraulic-press",
@@ -398,10 +396,12 @@
       "id": "sw-scissor-jack",
       "name": "Scissor Jack"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Halka|Kasa|Kare|Sekizgen|Altıgen|Beşgen|Elmas|Üçgen|Kapsül|Stadyum|Yıldız|Kalp|Artı|Kalkan|Yonca|Kemer|Paralel|İçbükey|Dişli",
     "items": [
      {
       "id": "ring",
@@ -479,10 +479,12 @@
       "id": "gear-ring",
       "name": "Dişli"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 18,
+    "label": "Malzeme",
+    "sig": "Sanayi Çeliği|İş Makinesi Sarısı|Dökme Demir|Fırçalanmış Krom|Şantiye Uyarı|Titanyum Gri|Dövme Bronz|Karbon Fiber|Askeri Haki|Kızıl Pres|Kobalt CNC|Granit Taş|Obsidyen Siyah|Meşe A",
     "items": [
      {
       "id": "heavy-steel",
@@ -556,10 +558,12 @@
       "id": "classic-white",
       "name": "Klasik Beyaz"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 12,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Çelik Bilye|Krom|Cam|Neon|Mermer|Altın|Plazma|Mat|Piksel|Ahşap|Özel Resim",
     "items": [
      {
       "id": "glossy",
@@ -609,10 +613,12 @@
       "id": "custom-image",
       "name": "Özel Resim"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 12,
+    "label": "Renk paleti",
+    "sig": "Canlı Spektrum|Erimiş Metal|Siber Neon|Sanayi Amber|Kobalt Mavi|Zümrüt Asit|Şekerleme|Yakut & Altın|Çelik Alaşım|Gün Batımı|Pastel|Beyaz & Gümüş",
     "items": [
      {
       "id": "rainbow-vivid",
@@ -662,10 +668,12 @@
       "id": "monochrome-bright",
       "name": "Beyaz & Gümüş"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 13,
+    "label": "Efekt",
+    "sig": "Kıvılcım|Konfeti|Şok Dalgası|Baloncuk|Buhar / Duman|Lazer|Kristal|Yıldız|Alev|Elektrik|Halkalar|Metal Tozu|Yok",
     "items": [
      {
       "id": "sparks",
@@ -719,10 +727,12 @@
       "id": "none",
       "name": "Yok"
      }
-    ]
+    ],
+    "n": 13
    },
    {
-    "n": 14,
+    "label": "Ses",
+    "sig": "Klasik Pop|Mantar Tıpa|Su Baloncuğu|Çelik Çınlama|Cam Kırığı|Kabuk Çıtırtı|TrdAsmr Valf|Marimba|Ahşap Blok|Kıvılcım Ark|Lazer|Metalik Zil|Damla|Bas Vuruş",
     "items": [
      {
       "id": "classic-pop",
@@ -780,10 +790,12 @@
       "id": "punch-thud",
       "name": "Bas Vuruş"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 7,
+    "label": null,
+    "sig": "Sanayi Atölyesi|Dökümhane|Baklava Sac|Test Beton|CNC Planı|Saf Siyah|Özel Arkaplan",
     "items": [
      {
       "id": "workshop-steel",
@@ -813,10 +825,12 @@
       "id": "custom-image",
       "name": "Özel Arkaplan"
      }
-    ]
+    ],
+    "n": 7
    },
    {
-    "n": 18,
+    "label": null,
+    "sig": "Ember Bloom|Tide Cone|Pearl Dome|Aurora Crown|Sunset Twist|Prism Spiral|Supernova|Night Galaxy|Neon Hive|Scope|Chladni|Balance|Star Anise|Flower of Life|Compass|Drumhead|Swell|Moir",
     "items": [
      {
       "id": "ember-bloom",
@@ -890,10 +904,12 @@
       "id": "moire",
       "name": "Moiré"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 10,
+    "label": null,
+    "sig": "Ember (Kor)|Tide (Okyanus)|Pearl (İnci)|Aurora|Sunset|Prism|Resonance Altın|Neon Hive|Night Galaxy|Dövme Bakır",
     "items": [
      {
       "id": "ember",
@@ -935,10 +951,12 @@
       "id": "industrial-copper",
       "name": "Dövme Bakır"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "C Pentatonik|Majör (Huzurlu)|Doğal Minör|Hirajoshi (Zen)|Lidyen (Uzay)|Beşli Akor",
     "items": [
      {
       "id": "pentatonic",
@@ -964,10 +982,12 @@
       "id": "ambient-fifth",
       "name": "Beşli Akor"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": "Ses",
+    "sig": "Marimba|Kristal Arp|Kalimba|Yumuşak Piyano|Çelik Davul|Ahşap Bilye",
     "items": [
      {
       "id": "marimba",
@@ -993,10 +1013,12 @@
       "id": "wood-marble",
       "name": "Ahşap Bilye"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 8,
+    "label": null,
+    "sig": "Kedi|Kalp|Roket|Harf / Metin|Çam Ağacı|Hediye|Ay-Yıldız|Gülen Yüz",
     "items": [
      {
       "id": "cat",
@@ -1030,62 +1052,27 @@
       "id": "smiley",
       "name": "Gülen Yüz"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr|TrdAsmr",
     "items": [
      {
-      "id": "all",
-      "name": "Tümü (18)"
+      "id": "trdasmrboxlab",
+      "name": "TrdAsmr"
      },
      {
-      "id": "core",
-      "name": "Kit (8)"
+      "id": "TrdAsmr",
+      "name": "TrdAsmr"
      },
      {
-      "id": "viral",
-      "name": "Viral (5)"
-     },
-     {
-      "id": "hits",
-      "name": "Hits (5)"
+      "id": "trdasmr",
+      "name": "TrdAsmr"
      }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "pressure",
-      "name": "Basınç (Oto)"
-     },
-     {
-      "id": "count",
-      "name": "Top Sayısı"
-     },
-     {
-      "id": "time",
-      "name": "Süre (sn)"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "all",
-      "name": "Tümü (18)"
-     },
-     {
-      "id": 1,
-      "name": "Vol.1 Dark"
-     },
-     {
-      "id": 2,
-      "name": "Vol.2 Mirror"
-     }
-    ]
+    ],
+    "n": 3
    }
   ]
  },
@@ -1093,9 +1080,10 @@
   "no": 3,
   "id": "nexusboxlab",
   "ad": "TrdAsmr Lab",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -1153,10 +1141,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Halka|Kasa|Kare|Sekizgen|Altıgen|Beşgen|Elmas|Üçgen|Kapsül|Stadyum|Yıldız|Kalp|Artı|Kalkan|Yonca|Kemer|Paralel|İçbükey|Dişli",
     "items": [
      {
       "id": "ring",
@@ -1234,10 +1224,12 @@
       "id": "gear-ring",
       "name": "Dişli"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 18,
+    "label": "Malzeme",
+    "sig": "Sanayi Çeliği|İş Makinesi Sarısı|Dökme Demir|Fırçalanmış Krom|Şantiye Uyarı|Titanyum Gri|Dövme Bronz|Karbon Fiber|Askeri Haki|Kızıl Pres|Kobalt CNC|Granit Taş|Obsidyen Siyah|Meşe A",
     "items": [
      {
       "id": "heavy-steel",
@@ -1311,10 +1303,12 @@
       "id": "classic-white",
       "name": "Klasik Beyaz"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 12,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Çelik Bilye|Krom|Cam|Neon|Mermer|Altın|Plazma|Mat|Piksel|Ahşap|Özel Resim",
     "items": [
      {
       "id": "glossy",
@@ -1364,10 +1358,12 @@
       "id": "custom-image",
       "name": "Özel Resim"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 12,
+    "label": "Renk paleti",
+    "sig": "Canlı Spektrum|Erimiş Metal|Siber Neon|Sanayi Amber|Kobalt Mavi|Zümrüt Asit|Şekerleme|Yakut & Altın|Çelik Alaşım|Gün Batımı|Pastel|Beyaz & Gümüş",
     "items": [
      {
       "id": "rainbow-vivid",
@@ -1417,10 +1413,12 @@
       "id": "monochrome-bright",
       "name": "Beyaz & Gümüş"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 13,
+    "label": "Efekt",
+    "sig": "Kıvılcım|Konfeti|Şok Dalgası|Baloncuk|Buhar / Duman|Lazer|Kristal|Yıldız|Alev|Elektrik|Halkalar|Metal Tozu|Yok",
     "items": [
      {
       "id": "sparks",
@@ -1474,10 +1472,12 @@
       "id": "none",
       "name": "Yok"
      }
-    ]
+    ],
+    "n": 13
    },
    {
-    "n": 14,
+    "label": "Ses",
+    "sig": "Klasik Pop|Mantar Tıpa|Su Baloncuğu|Çelik Çınlama|Cam Kırığı|Kabuk Çıtırtı|TrdAsmr Valf|Marimba|Ahşap Blok|Kıvılcım Ark|Lazer|Metalik Zil|Damla|Bas Vuruş",
     "items": [
      {
       "id": "classic-pop",
@@ -1535,10 +1535,12 @@
       "id": "punch-thud",
       "name": "Bas Vuruş"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 7,
+    "label": null,
+    "sig": "Sanayi Atölyesi|Dökümhane|Baklava Sac|Test Beton|CNC Planı|Saf Siyah|Özel Arkaplan",
     "items": [
      {
       "id": "workshop-steel",
@@ -1568,24 +1570,8 @@
       "id": "custom-image",
       "name": "Özel Arkaplan"
      }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "pressure",
-      "name": "Basınç (Oto)"
-     },
-     {
-      "id": "count",
-      "name": "Top Sayısı"
-     },
-     {
-      "id": "time",
-      "name": "Süre (sn)"
-     }
-    ]
+    ],
+    "n": 7
    }
   ]
  },
@@ -1593,9 +1579,10 @@
   "no": 4,
   "id": "nexusboxlab-plus",
   "ad": "TrdAsmr Lab P",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -1653,10 +1640,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 14,
+    "label": "Ses",
+    "sig": "Baloncuk Pop|Mantar Patlaması|Su Damlası|Cam Çınlaması|Kabuk Kırılması|Marimba ASMR|Kalimba Tını|Çelik Çınlama|Plazma Blip|Ahşap Tokmak|Sert Çıt|Kristal Çan|Kauçuk Sekme|Derin Bas ",
     "items": [
      {
       "id": "bubble-pop",
@@ -1714,10 +1703,12 @@
       "id": "soft-thump",
       "name": "Derin Bas Pop"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Klasik Halka|Kare Hazne|Yuvarlak Kare|Altıgen|Sekizgen|Elmas|Beşgen|Üçgen|5 Köşeli Yıldız|Kalp|Endüstriyel Haç|Kapsül|Oval|Zırhlı Kalkan|Yonca|Tünel Kemeri|Huni Trapez|Ongen Tambur",
     "items": [
      {
       "id": "ring",
@@ -1795,10 +1786,12 @@
       "id": "gear-ring",
       "name": "Dişli Stator"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 12,
+    "label": "Malzeme",
+    "sig": "Sanayi Çeliği|Ağır Pres Sarı|Fırçalı Titanyum|Dökme Demir|Ayna Krom|Karbon Fiber|Dövme Bakır|Fabrika Kırmızısı|Neon Plazma|Granit|Kristal|Masif Ahşap",
     "items": [
      {
       "id": "signature-steel",
@@ -1848,10 +1841,12 @@
       "id": "wood",
       "name": "Masif Ahşap"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 7,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak 3D|Çelik Bilye|Cam Küre|Mermer|Neon Çekirdek|Mat Seramik|Piksel",
     "items": [
      {
       "id": "glossy",
@@ -1881,10 +1876,12 @@
       "id": "pixel",
       "name": "Piksel"
      }
-    ]
+    ],
+    "n": 7
    },
    {
-    "n": 10,
+    "label": "Renk paleti",
+    "sig": "Spektrum|Magma|Siber Neon|Asit Yeşil|Safir|Altın & Çelik|Sanayi İkaz|Şeker|Pastel|Monokrom",
     "items": [
      {
       "id": "spectrum",
@@ -1926,10 +1923,12 @@
       "id": "monochrome",
       "name": "Monokrom"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 8,
+    "label": "Efekt",
+    "sig": "Kıvılcım|Çelik Parça|Şok Dalgası|Konfeti|Buhar|Plazma|Baloncuk|Halkalar",
     "items": [
      {
       "id": "sparks",
@@ -1963,10 +1962,12 @@
       "id": "rings",
       "name": "Halkalar"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 5,
+    "label": null,
+    "sig": "Atölye Izgara|Koyu Stüdyo|Saf Siyah (Viral)|CAD Mavi Plan|Karbon Doku",
     "items": [
      {
       "id": "workshop-grid",
@@ -1988,28 +1989,8 @@
       "id": "carbon-weave",
       "name": "Karbon Doku"
      }
-    ]
-   },
-   {
-    "n": 4,
-    "items": [
-     {
-      "id": "auto-overflow",
-      "name": "Sığmayınca Patla (Fiziksel)"
-     },
-     {
-      "id": "ball-count",
-      "name": "Top Sayısına Göre"
-     },
-     {
-      "id": "timer",
-      "name": "Süreye Göre"
-     },
-     {
-      "id": "endless",
-      "name": "Sonsuz Mod"
-     }
-    ]
+    ],
+    "n": 5
    }
   ]
  },
@@ -2017,9 +1998,10 @@
   "no": 5,
   "id": "nexusboxlab-studio",
   "ad": "TrdAsmr Lab S",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -2077,10 +2059,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Halka|Kare|Yum. Kare|Altıgen|Sekizgen|Beşgen|Üçgen|Elmas|5’li Yıldız|8’li Yıldız|Kalp|Haç|Kapsül|Dikey Oval|Yatay Oval|Kalkan|Dişli|Yonca|Silo",
     "items": [
      {
       "id": "ring",
@@ -2158,10 +2142,12 @@
       "id": "silo",
       "name": "Silo"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 18,
+    "label": "Malzeme",
+    "sig": "CNC Çelik|CAT Sarı|Dövme Demir|Karbon Fiber|Fırçalı Krom|Titanyum|Bakır|Altın Döküm|Askeri Haki|Granit|Meşe Ahşap|Kristal|Neon|Plazma|Magma|Buzul|Porselen|Hologram",
     "items": [
      {
       "id": "signature-steel",
@@ -2235,10 +2221,12 @@
       "id": "holo",
       "name": "Hologram"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 12,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Çelik Bilye|Cam|Mermer|Neon|Karbon|Piksel|Mat|Altın Küre|Kauçuk|Plazma|Kristal",
     "items": [
      {
       "id": "glossy",
@@ -2288,10 +2276,12 @@
       "id": "crystal",
       "name": "Kristal"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 10,
+    "label": "Renk paleti",
+    "sig": "Gökkuşağı|Siber Neon|Sanayi|Lav & Kor|Okyanus|Pastel|Zümrüt|Altın & Siyah|Krom Bilye|Özel Renk",
     "items": [
      {
       "id": "rainbow",
@@ -2333,10 +2323,12 @@
       "id": "custom",
       "name": "Özel Renk"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 13,
+    "label": "Efekt",
+    "sig": "Sanayi Kıvılcım+|Kaynak Kıvılcımı|Konfeti|Şok Dalgası|Baloncuk|Plazma|Buhar / Duman|Cam Kırığı|Boya Sıçraması|Halka Patlama|Yıldızlar|Pikseller|Lazer Işını",
     "items": [
      {
       "id": "industrial-mix",
@@ -2390,10 +2382,12 @@
       "id": "laser",
       "name": "Lazer Işını"
      }
-    ]
+    ],
+    "n": 13
    },
    {
-    "n": 14,
+    "label": "Ses",
+    "sig": "Klasik Pop|Mantar (Cork)|Yumurta Çatlağı|Cam Kırığı|Metal Çınlama|Çelik Bilye|Marimba (Müzikal)|Kristal Çan|Baloncuk|Çıt (Snap)|Ağır Tokmak|Su Damlası|Lazer|Elektronik Blip",
     "items": [
      {
       "id": "pop",
@@ -2451,10 +2445,12 @@
       "id": "blip",
       "name": "Elektronik Blip"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 6,
+    "label": "Malzeme",
+    "sig": "Cıvatalı Çelik|Zırhlı Sarı|Beton & Çelik|Basınçlı Cam|Neon Çerçeve|Karbon Halka",
     "items": [
      {
       "id": "bolted-steel",
@@ -2480,10 +2476,12 @@
       "id": "carbon-ring",
       "name": "Karbon Halka"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "Fabrika Atölyesi|Koyu Stüdyo|Saf Siyah (Viral)|Teknik blueprint|Dökme Beton|Neon Izgara",
     "items": [
      {
       "id": "factory-workshop",
@@ -2509,10 +2507,12 @@
       "id": "neon-grid",
       "name": "Neon Izgara"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": "Makine",
+    "sig": "400T TrdAsmr C-Press|Spinning Hooks (45M Viral)|850T CAT Dev Pres|Revolver Hızlanma|Quad Smash Elmas|Corner Hooks 4x Kaos",
     "items": [
      {
       "id": "hydraulic-classic",
@@ -2538,7 +2538,35 @@
       "id": "corner-hooks-chaos",
       "name": "Corner Hooks 4x Kaos"
      }
-    ]
+    ],
+    "n": 6
+   },
+   {
+    "label": null,
+    "sig": "Makine|Toplar|Platform|Efekt|Hazır",
+    "items": [
+     {
+      "id": "machine",
+      "name": "Makine"
+     },
+     {
+      "id": "balls",
+      "name": "Toplar"
+     },
+     {
+      "id": "arena",
+      "name": "Platform"
+     },
+     {
+      "id": "fx",
+      "name": "Efekt"
+     },
+     {
+      "id": "video",
+      "name": "Hazır"
+     }
+    ],
+    "n": 5
    }
   ]
  },
@@ -2546,9 +2574,10 @@
   "no": 6,
   "id": "nexusboxlab-pro",
   "ad": "TrdAsmr Lab Pro",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 32,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms|Hydraulic Press|Gear Crusher|V",
     "items": [
      {
       "id": "c-press",
@@ -2678,10 +2707,12 @@
       "id": "bb-spinning-hooks",
       "name": "Spinning Hooks"
      }
-    ]
+    ],
+    "n": 32
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Halka|Kare|Yum. Kare|Altıgen|Sekizgen|Beşgen|Üçgen|Elmas|5’li Yıldız|8’li Yıldız|Kalp|Haç|Kapsül|Dikey Oval|Yatay Oval|Kalkan|Dişli|Yonca|Silo",
     "items": [
      {
       "id": "ring",
@@ -2759,10 +2790,12 @@
       "id": "silo",
       "name": "Silo"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 18,
+    "label": "Malzeme",
+    "sig": "CNC Çelik|CAT Sarı|Dövme Demir|Karbon Fiber|Fırçalı Krom|Titanyum|Bakır|Altın Döküm|Askeri Haki|Granit|Meşe Ahşap|Kristal|Neon|Plazma|Magma|Buzul|Porselen|Hologram",
     "items": [
      {
       "id": "signature-steel",
@@ -2836,10 +2869,12 @@
       "id": "holo",
       "name": "Hologram"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 12,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Çelik Bilye|Cam|Mermer|Neon|Karbon|Piksel|Mat|Altın Küre|Kauçuk|Plazma|Kristal",
     "items": [
      {
       "id": "glossy",
@@ -2889,10 +2924,12 @@
       "id": "crystal",
       "name": "Kristal"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 10,
+    "label": "Renk paleti",
+    "sig": "Gökkuşağı|Siber Neon|Sanayi|Lav & Kor|Okyanus|Pastel|Zümrüt|Altın & Siyah|Krom Bilye|Özel Renk",
     "items": [
      {
       "id": "rainbow",
@@ -2934,10 +2971,12 @@
       "id": "custom",
       "name": "Özel Renk"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 13,
+    "label": "Efekt",
+    "sig": "Sanayi Kıvılcım+|Kaynak Kıvılcımı|Konfeti|Şok Dalgası|Baloncuk|Plazma|Buhar / Duman|Cam Kırığı|Boya Sıçraması|Halka Patlama|Yıldızlar|Pikseller|Lazer Işını",
     "items": [
      {
       "id": "industrial-mix",
@@ -2991,10 +3030,12 @@
       "id": "laser",
       "name": "Lazer Işını"
      }
-    ]
+    ],
+    "n": 13
    },
    {
-    "n": 14,
+    "label": "Ses",
+    "sig": "Klasik Pop|Mantar (Cork)|Yumurta Çatlağı|Cam Kırığı|Metal Çınlama|Çelik Bilye|Marimba (Müzikal)|Kristal Çan|Baloncuk|Çıt (Snap)|Ağır Tokmak|Su Damlası|Lazer|Elektronik Blip",
     "items": [
      {
       "id": "pop",
@@ -3052,10 +3093,12 @@
       "id": "blip",
       "name": "Elektronik Blip"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 6,
+    "label": "Malzeme",
+    "sig": "Cıvatalı Çelik|Zırhlı Sarı|Beton & Çelik|Basınçlı Cam|Neon Çerçeve|Karbon Halka",
     "items": [
      {
       "id": "bolted-steel",
@@ -3081,10 +3124,12 @@
       "id": "carbon-ring",
       "name": "Karbon Halka"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "Fabrika Atölyesi|Koyu Stüdyo|Saf Siyah (Viral)|Teknik blueprint|Dökme Beton|Neon Izgara",
     "items": [
      {
       "id": "factory-workshop",
@@ -3110,10 +3155,12 @@
       "id": "neon-grid",
       "name": "Neon Izgara"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": "Makine",
+    "sig": "400T TrdAsmr C-Press|Spinning Hooks (45M Viral)|850T CAT Dev Pres|Revolver Hızlanma|Quad Smash Elmas|Corner Hooks 4x Kaos",
     "items": [
      {
       "id": "hydraulic-classic",
@@ -3139,10 +3186,70 @@
       "id": "corner-hooks-chaos",
       "name": "Corner Hooks 4x Kaos"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 10,
+    "label": null,
+    "sig": "Makine|Toplar|Platform|Efekt|Hazır",
+    "items": [
+     {
+      "id": "machine",
+      "name": "Makine"
+     },
+     {
+      "id": "balls",
+      "name": "Toplar"
+     },
+     {
+      "id": "arena",
+      "name": "Platform"
+     },
+     {
+      "id": "fx",
+      "name": "Efekt"
+     },
+     {
+      "id": "video",
+      "name": "Hazır"
+     }
+    ],
+    "n": 5
+   },
+   {
+    "label": null,
+    "sig": "İlk ezme 0.15–1 sn|5 sn’de ≥ 4 top|Sessizlik ≤ 2.4 sn|Halka 20–24 sn’de patlar|Son sayı hedeften 15–90 eksik|Şanslı top kaçar (8 sn)",
+    "items": [
+     {
+      "id": null,
+      "name": "İlk ezme 0.15–1 sn"
+     },
+     {
+      "id": null,
+      "name": "5 sn’de ≥ 4 top"
+     },
+     {
+      "id": null,
+      "name": "Sessizlik ≤ 2.4 sn"
+     },
+     {
+      "id": null,
+      "name": "Halka 20–24 sn’de patlar"
+     },
+     {
+      "id": null,
+      "name": "Son sayı hedeften 15–90 eksik"
+     },
+     {
+      "id": null,
+      "name": "Şanslı top kaçar (8 sn)"
+     }
+    ],
+    "n": 6
+   },
+   {
+    "label": null,
+    "sig": "Tide Cone|Kubbe|Galaksi|Kalp|Halka|Küre|Kedi|Roket|AK Harfleri|Gülen Yüz",
     "items": [
      {
       "id": "cone",
@@ -3184,10 +3291,12 @@
       "id": "smiley",
       "name": "Gülen Yüz"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 5,
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr|SplitWorks|TrdAsmr|TrdAsmrLab",
     "items": [
      {
       "id": "trdasmr",
@@ -3209,10 +3318,12 @@
       "id": "TrdAsmr",
       "name": "TrdAsmrLab"
      }
-    ]
+    ],
+    "n": 5
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "Makara Dengesi|1001 Sekme|Beton Duvar|Sarkaç",
     "items": [
      {
       "id": "pulley",
@@ -3230,7 +3341,8 @@
       "id": "pendulum",
       "name": "Sarkaç"
      }
-    ]
+    ],
+    "n": 4
    }
   ]
  },
@@ -3238,9 +3350,37 @@
   "no": 7,
   "id": "nexusboxlab-max",
   "ad": "TrdAsmr Lab Max",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 23,
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr Kit|TrdAsmr Studio|Mermer Lab|TrdAsmr Lab",
+    "items": [
+     {
+      "id": "trdasmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr Kit"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr Studio"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer Lab"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr Lab"
+     }
+    ],
+    "n": 5
+   },
+   {
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms|Hydraulic Press|Gear Crusher|V",
     "items": [
      {
       "id": "c-press",
@@ -3334,10 +3474,12 @@
       "id": "swing-crush",
       "name": "Swing Crush"
      }
-    ]
+    ],
+    "n": 23
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Halka|Kare|Yum. Kare|Altıgen|Sekizgen|Beşgen|Üçgen|Elmas|5’li Yıldız|8’li Yıldız|Kalp|Haç|Kapsül|Dikey Oval|Yatay Oval|Kalkan|Dişli|Yonca|Silo",
     "items": [
      {
       "id": "ring",
@@ -3415,10 +3557,12 @@
       "id": "silo",
       "name": "Silo"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 18,
+    "label": "Malzeme",
+    "sig": "CNC Çelik|CAT Sarı|Dövme Demir|Karbon Fiber|Fırçalı Krom|Titanyum|Bakır|Altın Döküm|Askeri Haki|Granit|Meşe Ahşap|Kristal|Neon|Plazma|Magma|Buzul|Porselen|Hologram",
     "items": [
      {
       "id": "signature-steel",
@@ -3492,10 +3636,12 @@
       "id": "holo",
       "name": "Hologram"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 13,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Çelik Bilye|Cam|Mermer|Neon|Karbon|Piksel|Mat|Altın Küre|Kauçuk|Plazma|Kristal|Emoji (TrdAsmr)",
     "items": [
      {
       "id": "glossy",
@@ -3549,10 +3695,12 @@
       "id": "emoji",
       "name": "Emoji (TrdAsmr)"
      }
-    ]
+    ],
+    "n": 13
    },
    {
-    "n": 10,
+    "label": "Renk paleti",
+    "sig": "Gökkuşağı|Siber Neon|Sanayi|Lav & Kor|Okyanus|Pastel|Zümrüt|Altın & Siyah|Krom Bilye|Özel Renk",
     "items": [
      {
       "id": "rainbow",
@@ -3594,10 +3742,12 @@
       "id": "custom",
       "name": "Özel Renk"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 13,
+    "label": "Efekt",
+    "sig": "Sanayi Kıvılcım+|Kaynak Kıvılcımı|Konfeti|Şok Dalgası|Baloncuk|Plazma|Buhar / Duman|Cam Kırığı|Boya Sıçraması|Halka Patlama|Yıldızlar|Pikseller|Lazer Işını",
     "items": [
      {
       "id": "industrial-mix",
@@ -3651,10 +3801,12 @@
       "id": "laser",
       "name": "Lazer Işını"
      }
-    ]
+    ],
+    "n": 13
    },
    {
-    "n": 14,
+    "label": "Ses",
+    "sig": "Klasik Pop|Mantar (Cork)|Yumurta Çatlağı|Cam Kırığı|Metal Çınlama|Çelik Bilye|Marimba (Müzikal)|Kristal Çan|Baloncuk|Çıt (Snap)|Ağır Tokmak|Su Damlası|Lazer|Elektronik Blip",
     "items": [
      {
       "id": "pop",
@@ -3712,10 +3864,12 @@
       "id": "blip",
       "name": "Elektronik Blip"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 6,
+    "label": "Malzeme",
+    "sig": "Cıvatalı Çelik|Zırhlı Sarı|Beton & Çelik|Basınçlı Cam|Neon Çerçeve|Karbon Halka",
     "items": [
      {
       "id": "bolted-steel",
@@ -3741,10 +3895,12 @@
       "id": "carbon-ring",
       "name": "Karbon Halka"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "Fabrika Atölyesi|Koyu Stüdyo|Saf Siyah (Viral)|Teknik blueprint|Dökme Beton|Neon Izgara",
     "items": [
      {
       "id": "factory-workshop",
@@ -3770,10 +3926,12 @@
       "id": "neon-grid",
       "name": "Neon Izgara"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 8,
+    "label": "Makine",
+    "sig": "400T TrdAsmr C-Press|Spinning Hooks (45M Viral)|850T CAT Dev Pres|Revolver Hızlanma|Quad Smash Elmas|Corner Hooks 4x Kaos|TrdAsmr: Hydraulic Press (seed 101)|TrdAsmr: Swing Crush (",
     "items": [
      {
       "id": "hydraulic-classic",
@@ -3807,10 +3965,39 @@
       "id": "TrdAsmr-swing",
       "name": "TrdAsmr: Swing Crush (9M+ view)"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 5,
+    "label": null,
+    "sig": "Makine|Toplar|Platform|Efekt|Hazır",
+    "items": [
+     {
+      "id": "machine",
+      "name": "Makine"
+     },
+     {
+      "id": "balls",
+      "name": "Toplar"
+     },
+     {
+      "id": "arena",
+      "name": "Platform"
+     },
+     {
+      "id": "fx",
+      "name": "Efekt"
+     },
+     {
+      "id": "video",
+      "name": "Hazır"
+     }
+    ],
+    "n": 5
+   },
+   {
+    "label": null,
+    "sig": "Disc|Tide Cone|Dome|Galaxy|Ember Bloom",
     "items": [
      {
       "id": "disc",
@@ -3832,10 +4019,12 @@
       "id": "bloom",
       "name": "Ember Bloom"
      }
-    ]
+    ],
+    "n": 5
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "❤️ Kalp|🚀 Roket|🔤 Baş Harf (AK)|🖼️ Kendi Resmim",
     "items": [
      {
       "id": "heart",
@@ -3853,10 +4042,12 @@
       "id": "image",
       "name": "🖼️ Kendi Resmim"
      }
-    ]
+    ],
+    "n": 4
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "Makara Sistemi|1001 Sekme|120 km/s Çarpma|Işık Sekmesi",
     "items": [
      {
       "id": "pulley",
@@ -3874,7 +4065,8 @@
       "id": "light",
       "name": "Işık Sekmesi"
      }
-    ]
+    ],
+    "n": 4
    }
   ]
  },
@@ -3882,9 +4074,10 @@
   "no": 8,
   "id": "forge-lab",
   "ad": "TrdAsmr Forge",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 8,
+    "label": "Vurucu & mekanizma",
+    "sig": "Hydraulic Press|Gear Crusher|V-Twin Engine|Stamp Mill|Giant Pair of Scissors|Giant Trip Hammer|Giant Metronome|Guillotine",
     "items": [
      {
       "id": "hydraulic_press",
@@ -3918,10 +4111,12 @@
       "id": "guillotine",
       "name": "Guillotine"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c_press",
@@ -3979,10 +4174,12 @@
       "id": "wall_arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 10,
+    "label": null,
+    "sig": "Ring|Hexagon|Octagon|Square|Diamond|Shield|Cross|Star|Heart|Triangle",
     "items": [
      {
       "id": "ring",
@@ -4024,10 +4221,12 @@
       "id": "triangle",
       "name": "Triangle"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 8,
+    "label": "Malzeme",
+    "sig": "İkaz Çeliği|Fırçalanmış Çelik|Dökme Demir|Karbon Fiber|Bronz / Bakır|Neon Titanyum|Granit Blok|Kızgın Demir",
     "items": [
      {
       "id": "hazard_steel",
@@ -4061,10 +4260,12 @@
       "id": "molten_iron",
       "name": "Kızgın Demir"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 7,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Krom Bilye|Cam Kristal|Mermer|Neon Çekirdek|Sanayi Topu|Piksel Küre",
     "items": [
      {
       "id": "glossy_candy",
@@ -4094,10 +4295,12 @@
       "id": "pixel_block",
       "name": "Piksel Küre"
      }
-    ]
+    ],
+    "n": 7
    },
    {
-    "n": 6,
+    "label": "Efekt",
+    "sig": "Çelik Kıvılcım|Şok Dalgası|Buhar & Kıvılcım|Konfeti|Boya Sıçraması|Plazma Ark",
     "items": [
      {
       "id": "sparks",
@@ -4123,10 +4326,12 @@
       "id": "plasma",
       "name": "Plazma Ark"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": "Malzeme",
+    "sig": "Klasik Pop|Metalik Çınlama|Mantar Patlama|Cam Çatlama|TrdAsmr Ezme|Kabuk Kırılma",
     "items": [
      {
       "id": "pop",
@@ -4152,10 +4357,12 @@
       "id": "shell",
       "name": "Kabuk Kırılma"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 5,
+    "label": null,
+    "sig": "Fabrika Test Hücresi|Mat Obsidyen|Beton Bunker|CNC Mavi Plan|Dökümhane Ocağı",
     "items": [
      {
       "id": "factory_bay",
@@ -4177,10 +4384,12 @@
       "id": "ember_forge",
       "name": "Dökümhane Ocağı"
      }
-    ]
+    ],
+    "n": 5
    },
    {
-    "n": 18,
+    "label": null,
+    "sig": "Ember Bloom|Tide Cone|Pearl Dome|Aurora Crown|Sunset Twist|Prism Spiral|Supernova|Night Galaxy|Neon Hive|Scope|Chladni|Balance|Star Anise|Flower of Life|Compass|Drumhead|Swell|Moir",
     "items": [
      {
       "id": "ember_bloom",
@@ -4254,10 +4463,12 @@
       "id": "moire",
       "name": "Moiré"
      }
-    ]
+    ],
+    "n": 18
    },
    {
-    "n": 8,
+    "label": null,
+    "sig": "Kalp|Kedi|Roket|AK Harfler|Ay-Yıldız|Elmas|Pixel Ağaç|Özel Yazı",
     "items": [
      {
       "id": "heart",
@@ -4291,7 +4502,27 @@
       "id": "custom_text",
       "name": "Özel Yazı"
      }
-    ]
+    ],
+    "n": 8
+   },
+   {
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr|TrdAsmr",
+    "items": [
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "trdasmrboxlab",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "trdasmr",
+      "name": "TrdAsmr"
+     }
+    ],
+    "n": 3
    }
   ]
  },
@@ -4299,9 +4530,10 @@
   "no": 9,
   "id": "forge-lab-nexus",
   "ad": "TrdAsmr Forge N",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -4359,10 +4591,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 8,
+    "label": "Vurucu & mekanizma",
+    "sig": "Hydraulic Press|Gear Crusher|V-Twin Engine|Stamp Mill|Giant Scissors|Trip Hammer|Giant Metronome|Guillotine",
     "items": [
      {
       "id": "hydraulic-press",
@@ -4396,10 +4630,12 @@
       "id": "guillotine",
       "name": "Guillotine"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 19,
+    "label": "Şekil",
+    "sig": "Halka|Altıgen|Sekizgen|Kare|Yuvarlatılmış|Elmas|Beşgen|Üçgen|5 Yıldız|6 Yıldız|Kalp|Artı|Kapsül|Kalkan|Dişli Halka|Yonca|Oval|Yamuk|Kemer",
     "items": [
      {
       "id": "ring",
@@ -4477,10 +4713,12 @@
       "id": "arch",
       "name": "Kemer"
      }
-    ]
+    ],
+    "n": 19
    },
    {
-    "n": 12,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Çelik Bilye|Şeker|Cam|Mermer|Neon|Karbon|Pirinç|Plazma|Seramik|Piksel|Özel Foto",
     "items": [
      {
       "id": "glossy",
@@ -4530,10 +4768,12 @@
       "id": "custom",
       "name": "Özel Foto"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 12,
+    "label": "Malzeme",
+    "sig": "Fırçalı Çelik|Sanayi Sarısı|Dökme Demir|TrdAsmr Krom|Karbon Fiber|Titanyum|Bakır & Bronz|Ağır Kırmızı|Kobalt Mavi|Granit|Meşe Ahşap|Neon Siber",
     "items": [
      {
       "id": "industrial-steel",
@@ -4583,10 +4823,12 @@
       "id": "neon-cyber",
       "name": "Neon Siber"
      }
-    ]
+    ],
+    "n": 12
    },
    {
-    "n": 8,
+    "label": "Efekt",
+    "sig": "Kıvılcım + Şok|Kaynak Kıvılcımı|Şok Dalgası|Metal Parça|Konfeti|Buhar Püskürme|Baloncuk|Elektrik Arkı",
     "items": [
      {
       "id": "mixed",
@@ -4620,10 +4862,12 @@
       "id": "electric",
       "name": "Elektrik Arkı"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 10,
+    "label": null,
+    "sig": "Klasik Pop|Mantar Patırtısı|Çelik Çınlama|Cam Kırığı|Kabuk Çatlağı|Kauçuk Şakırtı|Ahşap Tık|Su Kabarcığı|TrdAsmr Tıslama|Örs Darbesi",
     "items": [
      {
       "id": "pop",
@@ -4665,10 +4909,12 @@
       "id": "anvil",
       "name": "Örs Darbesi"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 8,
+    "label": null,
+    "sig": "02 Tide Cone|01 Ember Bloom|03 Spiral Galaxy|04 Pulse Dome|05 Helix Ring|06 Ripple Disc|07 Cross Wave|08 Vortex Crown",
     "items": [
      {
       "id": "tide-cone",
@@ -4702,10 +4948,12 @@
       "id": "vortex-crown",
       "name": "08 Vortex Crown"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "Pentatonik|Marimba|Kristal Harp|Lidyen|Minör Atmosfer|Çelik Çan",
     "items": [
      {
       "id": "pentatonic",
@@ -4731,10 +4979,12 @@
       "id": "bell",
       "name": "Çelik Çan"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 8,
+    "label": null,
+    "sig": "Kalp|Kedi|Roket|Yıldız|Yıldırım|Çam Ağacı|Baş Harf (AK)|Foto Yükle",
     "items": [
      {
       "id": "heart",
@@ -4768,10 +5018,12 @@
       "id": "upload",
       "name": "Foto Yükle"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "Fabrika|Obsidyen|Karbon|Beton|blueprint|Açık Stüdyo",
     "items": [
      {
       "id": "factory-dark",
@@ -4797,75 +5049,8 @@
       "id": "studio-light",
       "name": "Açık Stüdyo"
      }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "machine",
-      "name": "Makine (14)"
-     },
-     {
-      "id": "physics",
-      "name": "Top & Fizik"
-     },
-     {
-      "id": "arena",
-      "name": "Arena & Stil"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "physics",
-      "name": "Fiziksel"
-     },
-     {
-      "id": "count",
-      "name": "Top Sayısı"
-     },
-     {
-      "id": "time",
-      "name": "Süre"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "machine",
-      "name": "Makine (8)"
-     },
-     {
-      "id": "seed",
-      "name": "Take & Seed"
-     },
-     {
-      "id": "style",
-      "name": "Stil & Fizik"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "items": [
-     {
-      "id": "trdasmr",
-      "name": "TrdAsmr"
-     },
-     {
-      "id": "TrdAsmr",
-      "name": "TrdAsmr"
-     },
-     {
-      "id": "trdasmr",
-      "name": "TrdAsmr"
-     }
-    ]
+    ],
+    "n": 6
    }
   ]
  },
@@ -4873,9 +5058,10 @@
   "no": 10,
   "id": "forge-lab-triple",
   "ad": "TrdAsmr Forge T",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 14,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms",
     "items": [
      {
       "id": "c-press",
@@ -4933,10 +5119,12 @@
       "id": "wall-arms",
       "name": "Wall Arms"
      }
-    ]
+    ],
+    "n": 14
    },
    {
-    "n": 8,
+    "label": "Vurucu & mekanizma",
+    "sig": "Hydraulic Press|Gear Crusher|V-Twin Engine|Stamp Mill|Giant Pair of Scissors|Giant Trip Hammer|Giant Metronome|Guillotine",
     "items": [
      {
       "id": "hydraulic-press",
@@ -4970,10 +5158,12 @@
       "id": "guillotine",
       "name": "Guillotine"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 10,
+    "label": "Şekil",
+    "sig": "Klasik Halka|Altıgen|Sekizgen|Kare Kasa|Elmas|Yıldız|Kalp|Artı Kasa|Kapsül|Üçgen",
     "items": [
      {
       "id": "ring",
@@ -5015,118 +5205,12 @@
       "id": "triangle",
       "name": "Üçgen"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 6,
-    "items": [
-     {
-      "id": "industrial-steel",
-      "name": "Fırçalı Çelik"
-     },
-     {
-      "id": "hazard-forge",
-      "name": "Şantiye Sarı"
-     },
-     {
-      "id": "dark-carbon",
-      "name": "Koyu Karbon"
-     },
-     {
-      "id": "titanium",
-      "name": "Titanyum"
-     },
-     {
-      "id": "brass-foundry",
-      "name": "Döküm Pirinç"
-     },
-     {
-      "id": "neon-forge",
-      "name": "Siber Çelik"
-     }
-    ]
-   },
-   {
-    "n": 6,
-    "items": [
-     {
-      "id": "glossy",
-      "name": "Parlak"
-     },
-     {
-      "id": "chrome",
-      "name": "Krom"
-     },
-     {
-      "id": "glass",
-      "name": "Cam"
-     },
-     {
-      "id": "neon",
-      "name": "Neon"
-     },
-     {
-      "id": "marble",
-      "name": "Mermer"
-     },
-     {
-      "id": "custom-image",
-      "name": "Görsel"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "items": [
-     {
-      "id": "sparks",
-      "name": "Kıvılcım"
-     },
-     {
-      "id": "shockwave",
-      "name": "Şok Dalga"
-     },
-     {
-      "id": "confetti",
-      "name": "Konfeti"
-     },
-     {
-      "id": "embers",
-      "name": "Köz"
-     },
-     {
-      "id": "plasma",
-      "name": "Plazma"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "items": [
-     {
-      "id": "hydraulic-pop",
-      "name": "TrdAsmr Pop"
-     },
-     {
-      "id": "cork",
-      "name": "Mantar Pop"
-     },
-     {
-      "id": "metallic",
-      "name": "Metalik"
-     },
-     {
-      "id": "glass",
-      "name": "Cam"
-     },
-     {
-      "id": "bubble",
-      "name": "Baloncuk"
-     }
-    ]
-   },
-   {
-    "n": 8,
+    "label": "Şekil",
+    "sig": "1 Top vs TrdAsmr Pres|Çift Dişli Öğütücü|V-Twin Motor Bloğu|C-Press · Kare Kasa|Quad Smash · Altıgen|Revolver Rotor · Yıldız|Tide Cone · 1.600 Bilye|Pixel Me · 1.024 Kalp",
     "items": [
      {
       "id": "sw-hydraulic",
@@ -5160,10 +5244,12 @@
       "id": "trdasmr-pixel",
       "name": "Pixel Me · 1.024 Kalp"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "01 · Tide Cone|02 · Ember Bloom|03 · Galaxy Spiral|04 · Ripple Dome|05 · Twin Vortex|06 · Wave Disc",
     "items": [
      {
       "id": "tide-cone",
@@ -5189,10 +5275,12 @@
       "id": "wave-disc",
       "name": "06 · Wave Disc"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "♥ Kalp|🐱 Kedi|🚀 Roket|★ Yıldız|🇹🇷 Ay Yıldız|AB Baş Harf",
     "items": [
      {
       "id": "heart",
@@ -5218,7 +5306,27 @@
       "id": "ak",
       "name": "AB Baş Harf"
      }
-    ]
+    ],
+    "n": 6
+   },
+   {
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr|TrdAsmr",
+    "items": [
+     {
+      "id": "trdasmrboxlab",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "thisismylabs",
+      "name": "TrdAsmr"
+     }
+    ],
+    "n": 3
    }
   ]
  },
@@ -5226,9 +5334,10 @@
   "no": 11,
   "id": "nexus-industrial",
   "ad": "TrdAsmr Press",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 31,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms|Hydraulic Press|Gear Crusher|V",
     "items": [
      {
       "id": "c_press",
@@ -5354,10 +5463,12 @@
       "id": "bb_spinning_blades",
       "name": "Spinning Blades"
      }
-    ]
+    ],
+    "n": 31
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "Crimson|Cobalt|Amber|Emerald",
     "items": [
      {
       "id": null,
@@ -5375,10 +5486,12 @@
       "id": null,
       "name": "Emerald"
      }
-    ]
+    ],
+    "n": 4
    },
    {
-    "n": 15,
+    "label": null,
+    "sig": "Ember Bloom|Tide Cone|Pearl Dome|Aurora Crown|Sunset Twist|Prism Spiral|Supernova|Night Galaxy|Neon Hive|Chladni Plate|Lissajous Scope|Flower of Life|Drumhead|Compass|Moiré",
     "items": [
      {
       "id": "ember_bloom",
@@ -5440,7 +5553,8 @@
       "id": "moire",
       "name": "Moiré"
      }
-    ]
+    ],
+    "n": 15
    }
   ]
  },
@@ -5448,9 +5562,10 @@
   "no": 12,
   "id": "nexus-industrial-2",
   "ad": "TrdAsmr Press 2",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 31,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms|Hydraulic Press|Gear Crusher|V",
     "items": [
      {
       "id": "c_press",
@@ -5576,10 +5691,12 @@
       "id": "bb_spinning_blades",
       "name": "Spinning Blades"
      }
-    ]
+    ],
+    "n": 31
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "Crimson|Cobalt|Amber|Emerald",
     "items": [
      {
       "id": null,
@@ -5597,10 +5714,12 @@
       "id": null,
       "name": "Emerald"
      }
-    ]
+    ],
+    "n": 4
    },
    {
-    "n": 15,
+    "label": null,
+    "sig": "Ember Bloom|Tide Cone|Pearl Dome|Aurora Crown|Sunset Twist|Prism Spiral|Supernova|Night Galaxy|Neon Hive|Chladni Plate|Lissajous Scope|Flower of Life|Drumhead|Compass|Moiré",
     "items": [
      {
       "id": "ember_bloom",
@@ -5662,7 +5781,8 @@
       "id": "moire",
       "name": "Moiré"
      }
-    ]
+    ],
+    "n": 15
    }
   ]
  },
@@ -5670,59 +5790,41 @@
   "no": 13,
   "id": "makine-lab",
   "ad": "TrdAsmr Mashine",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 3,
+    "label": null,
+    "sig": "İlk ezme 0.15 – 1.5 sn|5. saniyede ≥ 4 top|Sessizlik aralığı ≤ 3.0 sn|İlk 8 sn’de kıl payı kaçış|Patlama 14 – 36 sn arası|Hedefin 15 – 90 gerisinde",
     "items": [
      {
       "id": null,
-      "name": "Dolunca Patlat"
+      "name": "İlk ezme 0.15 – 1.5 sn"
      },
      {
       "id": null,
-      "name": "Top Sayısında"
+      "name": "5. saniyede ≥ 4 top"
      },
      {
       "id": null,
-      "name": "Sürede"
+      "name": "Sessizlik aralığı ≤ 3.0 sn"
+     },
+     {
+      "id": null,
+      "name": "İlk 8 sn’de kıl payı kaçış"
+     },
+     {
+      "id": null,
+      "name": "Patlama 14 – 36 sn arası"
+     },
+     {
+      "id": null,
+      "name": "Hedefin 15 – 90 gerisinde"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 7,
-    "items": [
-     {
-      "id": null,
-      "name": "Klasik 400T TrdAsmr Pres"
-     },
-     {
-      "id": null,
-      "name": "Neon 6’lı Revolver"
-     },
-     {
-      "id": null,
-      "name": "Altın Giyotin"
-     },
-     {
-      "id": null,
-      "name": "Kristal Dişli Kırıcı"
-     },
-     {
-      "id": null,
-      "name": "Lav 4-Yönlü Pres"
-     },
-     {
-      "id": null,
-      "name": "İkaz Şeritli Dev Makas"
-     },
-     {
-      "id": null,
-      "name": "Karbon Tokmak Değirmeni"
-     }
-    ]
-   },
-   {
-    "n": 4,
+    "label": null,
+    "sig": "Instagram|TikTok|Facebook|YouTube Shorts",
     "items": [
      {
       "id": null,
@@ -5740,62 +5842,35 @@
       "id": null,
       "name": "YouTube Shorts"
      }
-    ]
+    ],
+    "n": 4
    },
    {
-    "n": 2,
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr|TrdAsmr|TrdAsmr Studio|TrdAsmr Lab",
     "items": [
      {
-      "id": null,
-      "name": "Engine Lite"
+      "id": "trdasmr",
+      "name": "TrdAsmr"
      },
      {
-      "id": null,
-      "name": "Pixel Me"
+      "id": "myai",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "split",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "bim",
+      "name": "TrdAsmr Studio"
+     },
+     {
+      "id": "sim",
+      "name": "TrdAsmr Lab"
      }
-    ]
-   },
-   {
-    "n": 4,
-    "items": [
-     {
-      "id": null,
-      "name": "🐱 Kedi"
-     },
-     {
-      "id": null,
-      "name": "❤️ Kalp"
-     },
-     {
-      "id": null,
-      "name": "🚀 Roket"
-     },
-     {
-      "id": null,
-      "name": "AK · Harfler"
-     }
-    ]
-   },
-   {
-    "n": 4,
-    "items": [
-     {
-      "id": null,
-      "name": "Palanga: 1 kg vs 10 kg"
-     },
-     {
-      "id": null,
-      "name": "1001 Sekme"
-     },
-     {
-      "id": null,
-      "name": "120 km/s Çarpışma"
-     },
-     {
-      "id": null,
-      "name": "Ayna Odası Lazer"
-     }
-    ]
+    ],
+    "n": 5
    }
   ]
  },
@@ -5803,9 +5878,10 @@
   "no": 14,
   "id": "simforge",
   "ad": "TrdAsmr Forge X",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 38,
+    "label": "Makine",
+    "sig": "C-Press|Quad Smash|Pipe & Fork|Revolver|Chevrons|The Hawk|Hook Crush|Corner Hooks|Big Press|Twin Sticks|Spinning Hooks|Beat Hooks|Beat Arms|Wall Arms|Engine Lite|Pixel Me · 1.024|H",
     "items": [
      {
       "id": "nx-c-press",
@@ -5959,10 +6035,12 @@
       "id": "sl-galileo",
       "name": "Galilei Top Zinciri"
      }
-    ]
+    ],
+    "n": 38
    },
    {
-    "n": 8,
+    "label": "Malzeme",
+    "sig": "Candy Viral|Sanayi Çelik|Ember Kor|Neon Siber|Tide Okyanus|Pirinç & Krom|Zümrüt Asit|Kızıl Alaşım",
     "items": [
      {
       "id": "candy",
@@ -5996,10 +6074,12 @@
       "id": "crimson",
       "name": "Kızıl Alaşım"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 10,
+    "label": "Şekil",
+    "sig": "Halka|Kare|Altıgen|Sekizgen|Stadyum|Elmas|Yıldız|Kalp|Artı / Haç|Üçgen",
     "items": [
      {
       "id": "ring",
@@ -6041,10 +6121,12 @@
       "id": "triangle",
       "name": "Üçgen"
      }
-    ]
+    ],
+    "n": 10
    },
    {
-    "n": 9,
+    "label": "Malzeme",
+    "sig": "Fırçalı Çelik|Şantiye Sarı|Dökme Demir|Karbon Fiber|Pirinç / Bakır|Granit|Kristal Buz|Neon Çerçeve|Meşe Ahşap",
     "items": [
      {
       "id": "steel",
@@ -6082,10 +6164,12 @@
       "id": "wood",
       "name": "Meşe Ahşap"
      }
-    ]
+    ],
+    "n": 9
    },
    {
-    "n": 9,
+    "label": "Bilye yüzeyi",
+    "sig": "Parlak|Rulman Çelik|Cam Bilye|Mermer|Neon|Piksel|Mat|Emoji|Özel Görsel",
     "items": [
      {
       "id": "glossy",
@@ -6123,10 +6207,12 @@
       "id": "image",
       "name": "Özel Görsel"
      }
-    ]
+    ],
+    "n": 9
    },
    {
-    "n": 6,
+    "label": "Efekt",
+    "sig": "Kıvılcım + Şok|Metal Kıvılcım|Şok Dalgası|Konfeti|Baloncuk|Buhar / Yağ Sisi",
     "items": [
      {
       "id": "mixed",
@@ -6152,10 +6238,12 @@
       "id": "smoke",
       "name": "Buhar / Yağ Sisi"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 8,
+    "label": "Ses",
+    "sig": "Klasik Pop|Çelik Rulman|Mantar Patlama|Cam Tınlaması|Kabuk Çatlağı|Su Baloncuğu|TrdAsmr Vuruş|Marimba Nota",
     "items": [
      {
       "id": "pop",
@@ -6189,10 +6277,12 @@
       "id": "marimba",
       "name": "Marimba Nota"
      }
-    ]
+    ],
+    "n": 8
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "Test Odası|Saf Siyah|Çelik Plaka|Teknik Çizim|Karbon Izgara|Fırın Işığı",
     "items": [
      {
       "id": "workshop",
@@ -6218,10 +6308,58 @@
       "id": "amberdark",
       "name": "Fırın Işığı"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 6,
+    "label": null,
+    "sig": "İlk ezilme 0.15–1.5 sn|5. saniyede ≥ 4 top|Maks sessizlik ≤ 2.8 sn|Şanslı top kaçışı (≥ 1)|Halka patlaması 12–25 sn",
+    "items": [
+     {
+      "id": null,
+      "name": "İlk ezilme 0.15–1.5 sn"
+     },
+     {
+      "id": null,
+      "name": "5. saniyede ≥ 4 top"
+     },
+     {
+      "id": null,
+      "name": "Maks sessizlik ≤ 2.8 sn"
+     },
+     {
+      "id": null,
+      "name": "Şanslı top kaçışı (≥ 1)"
+     },
+     {
+      "id": null,
+      "name": "Halka patlaması 12–25 sn"
+     }
+    ],
+    "n": 5
+   },
+   {
+    "label": null,
+    "sig": "IG|TT|YT",
+    "items": [
+     {
+      "id": null,
+      "name": "IG"
+     },
+     {
+      "id": null,
+      "name": "TT"
+     },
+     {
+      "id": null,
+      "name": "YT"
+     }
+    ],
+    "n": 3
+   },
+   {
+    "label": null,
+    "sig": "Ember Bloom|Tide Cone|Dome Wave|Galaxy Spiral|Ripple Matrix|Crown Vortex",
     "items": [
      {
       "id": "bloom",
@@ -6247,10 +6385,12 @@
       "id": "vortex",
       "name": "Crown Vortex"
      }
-    ]
+    ],
+    "n": 6
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "Pentatonik|Majör|Minör|Lydian",
     "items": [
      {
       "id": "pentatonic",
@@ -6268,10 +6408,12 @@
       "id": "lydian",
       "name": "Lydian"
      }
-    ]
+    ],
+    "n": 4
    },
    {
-    "n": 4,
+    "label": null,
+    "sig": "Kedi|Kalp|Roket|Harf / Logo",
     "items": [
      {
       "id": "cat",
@@ -6289,7 +6431,8 @@
       "id": "initials",
       "name": "Harf / Logo"
      }
-    ]
+    ],
+    "n": 4
    }
   ]
  },
@@ -6297,70 +6440,33 @@
   "no": 15,
   "id": "physics-machine-lab",
   "ad": "TrdAsmr Mashine X",
-  "listeler": [
+  "gruplar": [
    {
-    "n": 3,
+    "label": null,
+    "sig": "TrdAsmr|TrdAsmr|TrdAsmr|TrdAsmr Studio|TrdAsmr",
     "items": [
      {
-      "id": null,
-      "name": "When full"
+      "id": "trdasmr",
+      "name": "TrdAsmr"
      },
      {
-      "id": null,
-      "name": "At ball count"
+      "id": "myai",
+      "name": "TrdAsmr"
      },
      {
-      "id": null,
-      "name": "At time"
+      "id": "split",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "bim",
+      "name": "TrdAsmr Studio"
+     },
+     {
+      "id": "sim",
+      "name": "TrdAsmr"
      }
-    ]
-   },
-   {
-    "n": 2,
-    "items": [
-     {
-      "id": null,
-      "name": "Engine Lite"
-     },
-     {
-      "id": null,
-      "name": "Pixel Me"
-     }
-    ]
-   },
-   {
-    "n": 4,
-    "items": [
-     {
-      "id": null,
-      "name": "🐱 Cat"
-     },
-     {
-      "id": null,
-      "name": "❤️ Heart"
-     },
-     {
-      "id": null,
-      "name": "🚀 Rocket"
-     },
-     {
-      "id": null,
-      "name": "Aa Initials"
-     }
-    ]
-   },
-   {
-    "n": 2,
-    "items": [
-     {
-      "id": null,
-      "name": "⚙️ Pulley: 1 kg vs 10 kg"
-     },
-     {
-      "id": null,
-      "name": "🏀 1001 bounces"
-     }
-    ]
+    ],
+    "n": 5
    }
   ]
  }

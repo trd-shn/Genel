@@ -82,9 +82,26 @@
     return rows;
   }
 
+  /* satırın üstüne küçük grup başlığı koy (Kalıcı: kabuktan gelen adlar) */
+  var ROWLABELS = {};
+  function paintRowLabel(r, idx) {
+    if (!r.el) return;
+    var lab = ROWLABELS[String(idx)];
+    var old = r.el.querySelector(':scope > [data-trdasmr-rowlab]');
+    if (!lab) { if (old) old.remove(); return; }
+    if (old) { if (old.textContent === lab) return; old.remove(); }
+    var d = document.createElement("div");
+    d.setAttribute("data-trdasmr-rowlab", "1");
+    d.textContent = lab;
+    d.style.cssText = "width:100%;flex-basis:100%;font:800 9px ui-sans-serif;letter-spacing:.06em;" +
+      "text-transform:uppercase;color:#7ef0ff;opacity:.85;margin:2px 0 -2px 2px;pointer-events:none";
+    try { r.el.style.flexWrap = "wrap"; r.el.insertBefore(d, r.el.firstChild); } catch (e) {}
+  }
+
   /* her öğenin sol üstüne numara bas */
   function numberize(list) {
-    list.forEach(function (r) {
+    list.forEach(function (r, ri) {
+      paintRowLabel(r, ri);
       r.items.forEach(function (it, idx) {
         var host = it.el;
         if (!host) return;
@@ -156,6 +173,11 @@
   window.addEventListener("message", function (ev) {
     var d = ev.data || {};
     if (!d || !d.trdasmr) return;
+    if (d.trdasmr === "rowLabels") {
+      ROWLABELS = d.labels || {};
+      rows.forEach(function (r, i) { paintRowLabel(r, i); });
+      return;
+    }
     if (d.trdasmr === "modsConfig") {
       cfg = d.cfg || {};
       refresh();
