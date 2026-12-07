@@ -1,7 +1,7 @@
 {
-  "name": "Oyun Merkezi",
-  "short_name": "Oyunlar",
-  "description": "Tek uygulamada onlarca oyun.",
+  "name": "TrdAsmr",
+  "short_name": "TrdAsmr",
+  "description": "TrdAsmr — sahne simülasyonları. Kayıt başlat, bitir, indir.",
   "lang": "tr",
   "dir": "ltr",
   "start_url": "./",
