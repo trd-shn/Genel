@@ -15,13 +15,41 @@
   function sigOf(labels) { return labels.join("|").slice(0, 160); }
 
   /* ---- modül satırlarını bul ---- */
+  function scanTextOnly() {
+    var best = null, bestN = 0;
+    var cands = document.querySelectorAll("div,nav,ul");
+    for (var i = 0; i < cands.length; i++) {
+      var el = cands[i];
+      if (el.closest && el.closest("#trdasmr-sayac")) continue;
+      var kids = el.children;
+      if (!kids || kids.length < 2 || kids.length > 26) continue;
+      var items = [], ok = true;
+      for (var j = 0; j < kids.length; j++) {
+        var k = kids[j];
+        var t = txt(k);
+        if (!t || t.length > 24) { ok = false; break; }
+        if (k.children.length > 4) { ok = false; break; }
+        var b = box(k);
+        if (b.width < 14 || b.height < 10) { ok = false; break; }
+        items.push({ label: t, el: k });
+      }
+      if (!ok || items.length < 3) continue;
+      var uniq = new Set(items.map(function (x) { return x.label; }));
+      if (uniq.size < 3) continue;
+      if (items.length > bestN) { bestN = items.length; best = { el: el, items: items }; }
+    }
+    return best;
+  }
+
   function scan() {
     rows = [];
     var seen = new Set();
+
+    // 1) buton satırları (sekme/makine şeritleri)
     var cands = document.querySelectorAll("div,nav,ul,[role='tablist']");
     for (var i = 0; i < cands.length; i++) {
       var el = cands[i];
-      if (el.closest && el.closest("#trdasmr-mods")) continue;
+      if (el.closest && el.closest("#trdasmr-sayac")) continue;
       var kids = el.children;
       if (!kids || kids.length < 2 || kids.length > 24) continue;
       var items = [], ok = true;
@@ -36,7 +64,6 @@
         items.push({ label: t, el: k });
       }
       if (!ok || items.length < 2) continue;
-      // en az 2 farklı etiket olmalı (anlamsız satırları at)
       var uniq = new Set(items.map(function (x) { return x.label; }));
       if (uniq.size < 2) continue;
       var sig = sigOf(items.map(function (x) { return x.label; }));
@@ -44,7 +71,43 @@
       seen.add(sig);
       rows.push({ sig: sig, el: el, items: items });
     }
+
+    // 2) metin satırı (ürün listesi: SPLIT / HAMMER / PRESS ...)
+    var t2 = scanTextOnly();
+    if (t2) {
+      var sig2 = sigOf(t2.items.map(function (x) { return x.label; }));
+      if (!seen.has(sig2)) rows.unshift({ sig: sig2, el: t2.el, items: t2.items });
+    }
+    numberize(rows);
     return rows;
+  }
+
+  /* her öğenin sol üstüne numara bas */
+  function numberize(list) {
+    list.forEach(function (r) {
+      r.items.forEach(function (it, idx) {
+        var host = it.el;
+        if (!host) return;
+        var old = host.querySelector(':scope > [data-trdasmr-no]');
+        if (old && old.parentElement === host) return;
+        var n = document.createElement("span");
+        n.setAttribute("data-trdasmr-no", "1");
+        n.textContent = String(idx + 1);
+        n.style.cssText = "position:absolute;top:-4px;left:-4px;z-index:9;min-width:13px;height:13px;" +
+          "border-radius:4px;background:#ff8a3d;color:#150a02;font:800 8.5px/13px ui-monospace,monospace;" +
+          "text-align:center;pointer-events:none";
+        try {
+          var pos = getComputedStyle(host).position;
+          if (pos === "static") host.style.position = "relative";
+        } catch (e) {}
+        host.appendChild(n);
+      });
+    });
+  }
+
+  function clearNumbers() {
+    var all = document.querySelectorAll("[data-trdasmr-no]");
+    for (var i = 0; i < all.length; i++) if (all[i].parentElement) all[i].parentElement.removeChild(all[i]);
   }
 
   /* ---- ayarı uygula: gizle + sırala ---- */
@@ -65,6 +128,8 @@
         r.items.forEach(function (it) { if (order.indexOf(it.label) < 0) r.el.appendChild(it.el); });
       }
     });
+    clearNumbers();
+    numberize(rows);
     onResize();
   }
   function onResize() { try { window.dispatchEvent(new Event("resize")); } catch (e) {} }
@@ -77,12 +142,8 @@
         return {
           i: i,
           sig: r.sig,
-          items: r.items.map(function (it) {
-            return {
-              label: it.label,
-              hidden: ((c.hidden) || []).indexOf(it.label) >= 0,
-              rawHidden: it.el.style.display === "none" && ((c.hidden) || []).indexOf(it.label) < 0
-            };
+          items: r.items.map(function (it, idx) {
+            return { no: idx + 1, label: it.label, hidden: ((c.hidden) || []).indexOf(it.label) >= 0 };
           })
         };
       })
@@ -100,6 +161,14 @@
       refresh();
     } else if (d.trdasmr === "modsRefresh") {
       refresh();
+    } else if (d.trdasmr === "modsToggle") {
+      var rr = rows[d.row]; if (!rr) return;
+      var ii = rr.items[d.item]; if (!ii) return;
+      var cur = cfg[rr.sig] || (cfg[rr.sig] = { hidden: [], order: [] });
+      cur.hidden = cur.hidden || [];
+      var hh = cur.hidden.indexOf(ii.label);
+      if (hh >= 0) cur.hidden.splice(hh, 1); else cur.hidden.push(ii.label);
+      apply(); publish(); POST({ trdasmr: "modsCfg", cfg: cfg });
     } else if (d.trdasmr === "modsTest") {
       // tek bir modülü aç: gizliyse göster, tıkla, tekrar gizle
       var r = rows[d.row]; if (!r) return;

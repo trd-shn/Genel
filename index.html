@@ -49,6 +49,17 @@
   #editBar button.acc{border-color:rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:#7ef0ff}
   #editBar button.del{border-color:rgba(255,90,90,.6);background:rgba(255,90,90,.14);color:#ff9b9b}
   #editBar {max-height:52vh;overflow:auto}
+  #modsBar{position:fixed;left:0;right:0;bottom:0;z-index:22;display:none;
+    background:rgba(10,11,16,.96);border-top:1px solid #1d1d29;
+    padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);max-height:26vh;overflow:auto}
+  #modsBar.on{display:block}
+  #modsBar .ttl{font:700 9.5px ui-monospace,monospace;color:#5f5f78;margin:0 2px 5px}
+  #modsBar .chips{display:flex;gap:5px;flex-wrap:wrap}
+  #modsBar .c{display:flex;align-items:center;gap:4px;border:1px solid #26263a;background:#15151f;
+    border-radius:8px;padding:5px 7px;font:700 10px inherit;font-family:inherit;color:#d8d8e6;cursor:pointer}
+  #modsBar .c b{color:#ff8a3d;font:800 10px ui-monospace,monospace}
+  #modsBar .c.off{opacity:.4;text-decoration:line-through}
+  #modsBar .hint{font:600 9.5px ui-monospace,monospace;color:#4d4d63;margin-top:5px}
   #modsPanel{position:fixed;inset:auto 0 0 0;z-index:65;display:none;flex-direction:column;max-height:72vh;
     background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;color:#ececf5;
     box-shadow:0 -14px 40px rgba(0,0,0,.6)}
@@ -118,13 +129,15 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v26</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v27</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
 <button id="logBtn" aria-label="Log">log</button>
 <button id="editBtn">✎ düzenle</button>
 
+<div id="modsBar"><div class="ttl" id="modsTtl"></div><div class="chips" id="modsChips"></div>
+  <div class="hint">dokun → gizle/göster · numara ile söyle</div></div>
 <button id="modsBtn">▤ modüller</button>
 <div id="modsPanel">
   <div class="mh">Modüller · istediğini gizle, sırasını değiştir
@@ -173,13 +186,13 @@
 
 <script>
 /* eski service worker / önbellek kalıntısı varsa hemen temizle */
-window.BUILD = "v26";
+window.BUILD = "v27";
 try{
   if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
   if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
 }catch(e){}
 </script>
-<script src="catalog.js?b=v26"></script>
+<script src="catalog.js?b=v27"></script>
 <script>
 /* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
    Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
@@ -387,15 +400,53 @@ try{
 
   function sendMods() { post({ trdasmr: "modsConfig", cfg: modCfg }); }
 
-  $("modsBtn").onclick = () => { $("modsPanel").classList.toggle("on"); if ($("modsPanel").classList.contains("on")) sendMods(); };
+  $("modsBtn").onclick = () => {
+    $("modsBar").classList.toggle("on");
+    if ($("modsBar").classList.contains("on")) sendMods();
+  };
   $("modsClose").onclick = () => $("modsPanel").classList.remove("on");
 
   window.addEventListener("message", ev => {
     const d = ev.data || {};
-    if (!d || d.trdasmr !== "modules") return;
+    if (!d || d.trdasmr !== "modules") {
+      if (d && d.trdasmr === "modsCfg") { modCfg = d.cfg || {}; saveMods(); renderBar(); }
+      return;
+    }
     modRows = d.rows || [];
     renderMods();
   });
+
+  /* ---- basit modül barı (numara + dokun) ---- */
+  let modRowSel = 0;
+  function renderBar() {
+    const bar = $("modsBar"), chips = $("modsChips"), ttl = $("modsTtl");
+    if (!cur) { bar.classList.remove("on"); return; }
+    if (!modRows.length) { bar.classList.remove("on"); return; }
+    if (modRowSel >= modRows.length) modRowSel = 0;
+    const row = modRows[modRowSel];
+    bar.classList.add("on");
+    ttl.textContent = "modül " + (modRowSel + 1) + "/" + modRows.length +
+      " · " + row.items.length + " öğe  ·  " + (cur ? cur.name : "");
+    chips.innerHTML = "";
+    row.items.forEach((it, idx) => {
+      const c = document.createElement("button");
+      c.className = "c" + (it.hidden ? " off" : "");
+      c.innerHTML = "<b>" + (it.no || idx + 1) + "</b>" + esc(it.label);
+      c.onclick = () => {
+        post({ trdasmr: "modsToggle", row: modRows.indexOf(row), item: idx });
+        it.hidden = !it.hidden;
+        c.classList.toggle("off", it.hidden);
+      };
+      chips.appendChild(c);
+    });
+    if (modRows.length > 1) {
+      const sw = document.createElement("button");
+      sw.className = "c";
+      sw.innerHTML = "↔ " + (modRowSel + 1) + "/" + modRows.length;
+      sw.onclick = () => { modRowSel = (modRowSel + 1) % modRows.length; renderBar(); };
+      chips.appendChild(sw);
+    }
+  }
 
   function renderMods() {
     const host = $("modsBody");
@@ -439,6 +490,7 @@ try{
     tip.style.cssText = "font-size:10.5px;color:#6a6a85;margin:12px 0 0;line-height:1.5";
     tip.textContent = "● görünür, ◌ gizli. ✕ gizler, ↑↓ sırayı değiştirir. Modül adına dokununca o modül oyunda açılır (gizliyse geçici gösterilir).";
     host.appendChild(tip);
+    renderBar();
   }
 
   function toggleMod(sig, label, forceHide) {
@@ -473,10 +525,12 @@ try{
     $("loading").style.display = "grid";
     app.classList.add("on");
     history.pushState({ game: g.id }, "", "#" + g.id);
+    modRows = []; modRowSel = 0; $("modsChips").innerHTML = ""; $("modsBar").classList.remove("on");
     frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
     fit();
   }
   function close() {
+    $("modsBar").classList.remove("on");
     if (cur) log("#" + noOf(cur) + " " + cur.id + " kapatıldı");
     frame.src = "about:blank";
     app.classList.remove("on");
