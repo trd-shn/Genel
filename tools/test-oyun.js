@@ -55,7 +55,9 @@ function el(tag) {
   return e;
 }
 const nodes = {};
-["cats", "stage", "frame", "ttl", "err", "q", "ver", "sub", "updateBtn", "back", "reload"]
+["tabs","grid","cnt","app","frame","ttl","err","loading","nativeMenu","sceneHint",
+   "segScale","bright","brightV","segTheme","segLen","segFps","segSnd","recGo","recCancel",
+   "dlNow","recPct","recBar","recInfo","restart","fullsc","back"]
   .forEach(id => { nodes[id] = el("div"); nodes[id].id = id; });
 nodes.frame.src = "";
 
@@ -75,7 +77,8 @@ const sb = {
   history: { pushState() {}, replaceState() {}, state: null, back() {} },
   addEventListener() {}, navigator: {},
   localStorage: { _d: {}, getItem(k) { return this._d[k] ?? null; }, setItem(k, v) { this._d[k] = String(v); } },
-  MediaRecorder: function () {}, screen: {}, caches: undefined
+  MediaRecorder: function () {}, screen: {}, caches: undefined,
+  ResizeObserver: undefined, Image: function () {}, URL: { createObjectURL() { return "blob:"; }, revokeObjectURL() {} }
 };
 sb.window = sb;
 vm.createContext(sb);
@@ -86,6 +89,14 @@ ok("sade tek tip arayüz", html.indexOf("brandbar") > 0 && html.indexOf('id="she
 ok("iframe sahne var", html.indexOf('<iframe id="frame"') > 0);
 ok("ortak panel sekmeleri", html.indexOf('data-p="rec"') > 0 && html.indexOf('data-p="disp"') > 0 && html.indexOf('data-p="scene"') > 0);
 ok("marka TrdAsmr", html.indexOf("TrdAsmr") > 0 && html.indexOf("NexusBoxLab") < 0);
+ok("ekran kaydı modeli kaldırıldı", html.indexOf("getDisplayMedia") < 0);
+ok("sahne içinden kare yakalama", html.indexOf('trdasmr: "frame"') > 0 && html.indexOf('"frameData"') > 0
+   && html.indexOf("drawImage") > 0);
+ok("kayıt süresi seçilebilir", html.indexOf('id="segLen"') > 0 && /data-v="30"/.test(html));
+ok("kayıt yarıda bitse de indirilebilir", html.indexOf('id="dlNow"') > 0 && html.indexOf("__recBlob") > 0);
+ok("oyun içi menü ana panele taşınıyor", html.indexOf("harvestMenu") > 0 && html.indexOf("nativeMenu") > 0);
+ok("pahalı filtre kaldırıldı", !/frame\.style\.filter/.test(html));
+ok("tek seferlik fit döngüsü", html.indexOf("fitRaf") > 0);
 
 vm.runInContext(fs.readFileSync(path.join(root, "catalog.js"), "utf8"), sb);
 // kabuk scriptini çıkar ve çalıştır
@@ -99,6 +110,11 @@ ok("kart sayısı = oyun - (aile-1)", cells.length > 0 && cells.length <= GAMES.
    cells.length + " kart / " + GAMES.length + " oyun");
 
 /* ---------- 2b) gruplar ---------- */
+ok("15 oyunda yakalama köprüsü", fs.readdirSync(path.join(root,"games")).every(d => {
+  const f = path.join(root,"games",d,"index.html");
+  return !fs.existsSync(f) || fs.readFileSync(f,"utf8").indexOf('id="trdasmr-capture"') > 0;
+}));
+
 console.log("\n2b) Oyun aileleri");
 const GRP = sb.window.GROUPS || {};
 const grouped = GAMES.filter(g => g.group);
