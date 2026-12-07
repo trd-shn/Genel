@@ -43,11 +43,14 @@ ok("sıra / ad / gizle", html.indexOf('id="eMove"') > 0 && html.indexOf('id="eRe
 ok("ayarları gönder (JSON)", html.indexOf('id="eSend"') > 0 && html.indexOf("trdasmr-duzen.json") > 0);
 ok("düzen cihazda saklanıyor", html.indexOf("trdasmr:duzen") > 0);
 ok("modül paneli var", html.indexOf('id="modsPanel"') > 0 && html.indexOf("renderMods") > 0);
+ok("numaralı modül barı", html.indexOf('id="modsBar"') > 0 && html.indexOf("renderBar") > 0);
+ok("dokun-gizle", html.indexOf('trdasmr: "modsToggle"') > 0);
 ok("modül gizle / sıra", /toggleMod/.test(html) && /moveMod/.test(html));
 ok("modül ayarı cihazda saklanıyor", html.indexOf("trdasmr:modlar") > 0);
 const mods = fs.readFileSync(path.join(root, "mods.js"), "utf8");
 new Function(mods);
 ok("mods.js: modül satırı bulma", mods.indexOf("function scan") > 0);
+ok("mods.js: ürün satırı da bulunuyor", mods.indexOf("scanTextOnly") > 0 && mods.indexOf("numberize") > 0);
 ok("mods.js: gizleme + sıralama", mods.indexOf("hidden") > 0 && mods.indexOf("appendChild(map[lbl])") > 0);
 ok("15 oyunda mods.js bağlı", dirs.every(d => fs.readFileSync(path.join(root, "games", d, "index.html"), "utf8").indexOf("mods.js") > 0));
 ok("catalog sürüm parametreli", /catalog\.js\?b=/.test(html));
