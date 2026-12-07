@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TRIPLE PHYSICS LAB — TrdAsmr · TrdAsmr · TrdAsmr</title>
+    <title>TRIPLE PHYSICS LAB — TrdAsmr</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -65,6 +65,46 @@ html,body{height:100%!important;min-height:0!important;max-width:100%!important;
       document.querySelectorAll("audio,video").forEach(function(m){ m.muted = !!d.muted; });
     }
   });
+})();
+</script>
+<script id="trdasmr-capture">
+/* TrdAsmr — sahnenin KENDİ canvas'ından kare yakalama (canlı ekran kaydı DEĞİL).
+   Ana panel "kare kare kaydet" dediğinde, oyun duruyor olsa bile kareler alınır.
+   Not: preserveDrawingBuffer yoksa canvas.toDataURL boş döner; bu yüzden
+   çizimi bir sonraki requestAnimationFrame'de yakalıyoruz. */
+(function(){
+  if (window.__trdCap) return;
+  window.__trdCap = true;
+  var cvs = [];
+  function collect(){
+    cvs = Array.prototype.slice.call(document.querySelectorAll("canvas"));
+    return cvs;
+  }
+  function biggest(){
+    if (!cvs.length) collect();
+    var best = null, area = 0;
+    for (var i=0;i<cvs.length;i++){
+      var c = cvs[i], a = (c.width||0)*(c.height||0);
+      if (a > area && c.offsetParent !== null) { area = a; best = c; }
+    }
+    if (!best && cvs.length) best = cvs[0];
+    return best;
+  }
+  // kare isteği: kabuk postMessage ile çağırır
+  window.addEventListener("message", function(ev){
+    var d = ev.data || {};
+    if (d.trdasmr !== "frame") return;
+    collect();
+    var c = biggest();
+    var out = null;
+    if (c && c.width && c.height) { try { out = c.toDataURL("image/jpeg", 0.82); } catch(e) { out = null; } }
+    try {
+      parent.postMessage({ trdasmr: "frameData", id: d.id, w: c ? c.width : 0,
+                           h: c ? c.height : 0, data: out }, "*");
+    } catch(e) {}
+  });
+  // hazır olduğunu bildir
+  try { parent.postMessage({ trdasmr: "ready" }, "*"); } catch(e) {}
 })();
 </script>
 </body>
