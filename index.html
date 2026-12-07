@@ -32,6 +32,20 @@
   .cell:active .sq{transform:scale(.96)}
   .cell .sq .badge{position:absolute;top:4px;left:4px;font:800 7.5px/1 ui-monospace,monospace;
     background:rgba(8,8,12,.8);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:2px 4px;color:#c9c9dd}
+  /* log */
+  #logBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
+    width:44px;height:44px;border-radius:50%;border:1px solid #2a2a3a;background:#12121a;
+    color:#8f8fa8;font:800 10px ui-monospace,monospace;cursor:pointer}
+  #logPanel{position:fixed;inset:auto 0 0 0;z-index:60;display:none;flex-direction:column;
+    max-height:70vh;background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;
+    box-shadow:0 -14px 40px rgba(0,0,0,.6)}
+  #logPanel.on{display:flex}
+  #logPanel .lh{display:flex;align-items:center;gap:6px;padding:10px 12px 8px;
+    font:800 11.5px ui-sans-serif;color:#9a9ab2;border-bottom:1px solid #15151e}
+  #logPanel .lh button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
+    border-radius:8px;padding:7px 11px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
+  #logPanel pre{margin:0;padding:10px 12px 18px;overflow:auto;font:600 10.5px/1.6 ui-monospace,monospace;
+    color:#b9b9cc;white-space:pre-wrap;word-break:break-word}
   .cell .nm{font-size:10px;font-weight:700;line-height:1.22;min-height:24px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
@@ -55,6 +69,16 @@
 <div id="home">
   <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
+</div>
+
+<button id="logBtn" aria-label="Log">log</button>
+<div id="logPanel">
+  <div class="lh">Uygulama logu
+    <button id="logCopy">Kopyala</button>
+    <button id="logDl">İndir</button>
+    <button id="logClose">Kapat</button>
+  </div>
+  <pre id="logTxt"></pre>
 </div>
 
 <div id="app">
@@ -81,6 +105,39 @@
   const gridEl = $("grid"), app = $("app"), frame = $("frame");
   let cur = null;
 
+  /* ---------------- log ---------------- */
+  const LOG = [];
+  const ts = () => new Date().toLocaleTimeString("tr-TR", { hour12: false });
+  function log(line) {
+    LOG.push(ts() + "  " + line);
+    if (LOG.length > 300) LOG.shift();
+    const t = $("logTxt");
+    if (t) t.textContent = LOG.join("\n");
+  }
+  window.addEventListener("error", e => log("HATA  " + (e.message || "?") + "  @" + ((e.filename || "").split("/").pop() || "") + ":" + (e.lineno || 0)));
+  window.addEventListener("unhandledrejection", e => log("HATA  promise  " + (e.reason && e.reason.message ? e.reason.message : e.reason)));
+
+  $("logBtn").onclick = () => { $("logPanel").classList.toggle("on"); $("logTxt").textContent = LOG.join("\n"); };
+  $("logClose").onclick = () => $("logPanel").classList.remove("on");
+  $("logCopy").onclick = async () => {
+    const txt = LOG.join("\n") || "(boş)";
+    try { await navigator.clipboard.writeText(txt); $("logCopy").textContent = "kopyalandı"; }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); $("logCopy").textContent = "kopyalandı"; } catch (e2) {}
+      ta.remove();
+    }
+    setTimeout(() => { $("logCopy").textContent = "Kopyala"; }, 1600);
+  };
+  $("logDl").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([LOG.join("\n")], { type: "text/plain" }));
+    a.download = "trdasmr-log.txt"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  log("TrdAsmr v24 açıldı · " + (GAMES.length || 0) + " oyun · " + (navigator.userAgent || "").slice(0, 60));
+
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   function draw() {
@@ -100,6 +157,10 @@
 
   function open(g) {
     cur = g;
+    const no = (GAMES.findIndex(x => x.id === g.id) + 1);
+    const t0 = performance.now();
+    log("#" + no + " " + g.id + " açılıyor");
+    setTimeout(() => { if (cur === g) log("#" + no + " " + g.id + " hâlâ yükleniyor (" + Math.round(performance.now() - t0) + " ms)"); }, 8000);
     $("ttl").textContent = g.name;
     $("loading").style.display = "grid";
     app.classList.add("on");
@@ -108,6 +169,7 @@
     fit();
   }
   function close() {
+    if (cur) log("#" + (GAMES.findIndex(x => x.id === cur.id) + 1) + " " + cur.id + " kapatıldı");
     frame.src = "about:blank";
     app.classList.remove("on");
     cur = null;
@@ -142,6 +204,10 @@
   frame.addEventListener("load", () => {
     $("loading").style.display = "none";
     fit();
+    if (cur) {
+      const no = GAMES.findIndex(x => x.id === cur.id) + 1;
+      log("#" + no + " " + cur.id + " açıldı");
+    }
   });
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".stagebox"));
