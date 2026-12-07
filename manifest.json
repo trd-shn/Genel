@@ -1,7 +1,7 @@
 {
-  "name": "Uygulamalar",
-  "short_name": "Uygulamalar",
-  "description": "Tek uygulamada 4 araç.",
+  "name": "Oyun Merkezi",
+  "short_name": "Oyunlar",
+  "description": "Tek uygulamada onlarca oyun.",
   "lang": "tr",
   "dir": "ltr",
   "start_url": "./",

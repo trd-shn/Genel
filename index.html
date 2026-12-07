@@ -3,250 +3,319 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Uygulamalar</title>
+<title>Oyun Merkezi</title>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#0a0a10" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Merkez" />
-<meta name="description" content="Tek uygulamada birçok araç: uygulama merkezi." />
+<meta name="apple-mobile-web-app-title" content="Oyun Merkezi" />
+<meta name="description" content="Tek uygulamada onlarca oyun: oyun merkezi." />
 <style>
   :root{--bg:#0a0a10;--card:#141422;--line:#23233a;--txt:#ececf5;--dim:#8d8da8;--acc:#7ef0ff}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{margin:0;background:var(--bg);color:var(--txt);
     font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;overflow:hidden}
+    -webkit-font-smoothing:antialiased}
 
-  /* ---- ana ekran ---- */
-  #home{position:fixed;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 34px) 22px 40px}
+  /* ---------- ANA EKRAN ---------- */
+  #home{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:calc(env(safe-area-inset-top) + 30px) 18px calc(env(safe-area-inset-bottom) + 34px)}
   .ver{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:60;
-    font:600 10px/1 ui-monospace,Menlo,monospace;color:#5f5f7a;background:rgba(12,12,20,.7);
+    font:600 10px/1 ui-monospace,Menlo,monospace;color:#5f5f7a;background:rgba(12,12,20,.72);
     border:1px solid #202034;border-radius:6px;padding:4px 7px;letter-spacing:.04em}
-  .head h1{font-size:34px;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
-  .head p{margin:0;color:var(--dim);font-size:14px}
-  .head{margin-bottom:26px}
-  .upd.floating{position:fixed;right:16px;top:calc(env(safe-area-inset-top) + 14px);z-index:60;
+  .head{padding:0 4px;margin-bottom:16px}
+  .head h1{font-size:32px;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
+  .head p{margin:0;color:var(--dim);font-size:13.5px}
+  .upd.floating{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:60;
     width:40px;height:40px;border-radius:50%;font-size:17px;display:grid;place-items:center;
-    background:rgba(12,12,20,.8);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.5)}
-  .upd{margin-top:14px;border:1px solid rgba(126,240,255,.3);background:rgba(126,240,255,.08);
-    color:var(--acc);border-radius:9px;padding:7px 12px;font:700 12px/1 inherit;font-family:inherit;
-    cursor:pointer;letter-spacing:.02em}
-  .upd:hover{background:rgba(126,240,255,.16)}
+    border:1px solid #202034;background:rgba(12,12,20,.85);backdrop-filter:blur(10px);
+    color:var(--txt);box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer}
 
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);
-    gap:18px;max-width:560px;margin:0 auto}
-  @media (min-width:700px){ .grid{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;max-width:900px} }
+  /* arama */
+  .search{position:sticky;top:0;z-index:20;padding:8px 0 12px;background:linear-gradient(var(--bg) 72%,transparent)}
+  .search input{width:100%;max-width:560px;display:block;margin:0 auto;border:1px solid var(--line);
+    background:#111119;color:var(--txt);border-radius:12px;padding:11px 14px;font:500 14px/1.2 inherit;
+    font-family:inherit;outline:none}
+  .search input:focus{border-color:#3a3a5c}
+  .search input::placeholder{color:#5f5f7a}
 
-  .app{position:relative;border:0;background:none;padding:0;cursor:pointer;text-align:center;
-    display:flex;flex-direction:column;align-items:center;gap:9px;font-family:inherit;color:inherit}
-  .app .tile{width:100%;aspect-ratio:1;border-radius:24px;border:1px solid var(--line);
-    background:linear-gradient(160deg,#1b1b2e,#101019);display:grid;place-items:center;overflow:hidden;
-    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
-    box-shadow:0 8px 24px rgba(0,0,0,.35)}
-  .app:hover .tile,.app:focus-visible .tile{transform:translateY(-3px) scale(1.02);border-color:#3a3a5c;
-    box-shadow:0 14px 34px rgba(0,0,0,.5)}
-  .app:active .tile{transform:scale(.97)}
-  .app .name{font-size:13px;font-weight:650;letter-spacing:-.01em}
-  .app .tag{font-size:11px;color:var(--dim);margin-top:-4px}
-  .app.soon{opacity:.42;cursor:not-allowed}
-  .app .soonlbl{position:absolute;top:9px;right:9px;font-size:9.5px;font-weight:800;letter-spacing:.08em;
-    background:rgba(255,255,255,.1);border-radius:5px;padding:2px 5px;color:#b9b9d2}
-  .badge{position:absolute;top:9px;left:9px;font-size:9.5px;font-weight:800;letter-spacing:.08em;
-    background:rgba(126,240,255,.14);color:var(--acc);border-radius:5px;padding:2px 5px}
+  /* kategori */
+  .cat{max-width:900px;margin:0 auto 22px}
+  .cat h2{display:flex;align-items:baseline;gap:9px;margin:0 4px 3px;font-size:15.5px;font-weight:800;
+    letter-spacing:-.01em}
+  .cat h2 .n{font:700 11px ui-monospace,monospace;color:#5f5f7a;background:#15151f;
+    border:1px solid var(--line);border-radius:99px;padding:2px 7px}
+  .cat .cdesc{margin:0 4px 11px;font-size:11.5px;color:#6c6c85}
 
-  /* sarkaç ikonu */
-  .ico{width:46%;height:46%;position:relative}
-  .ico .bar{position:absolute;left:50%;top:0;width:2px;height:100%;background:linear-gradient(#7ef0ff,#b28cff);
-    transform-origin:top center;transform:translateX(-50%)}
-  .ico .b1{transform:translateX(-50%) rotate(28deg)}
-  .ico .b2{transform:translateX(-50%) rotate(-22deg)}
-  .ico .piv{position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#e8e8f5}
-  .ico .ball{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  .row{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+  @media (min-width:560px){ .row{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:820px){ .row{grid-template-columns:repeat(4,1fr)} }
 
-  /* ---- sahne (tam ekran uygulama) ---- */
-  #app{position:fixed;inset:0;background:#000;display:none;z-index:50}
-  #app.on{display:block}
-  #app canvas{width:100%;height:100%;display:block;touch-action:none}
-  .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
-    padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;
-    background:linear-gradient(rgba(0,0,0,.6),transparent)}
-  .reload{margin-left:auto;width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.16);
-    background:rgba(12,12,20,.7);backdrop-filter:blur(10px);color:#fff;font-size:15px;cursor:pointer}
-  .reload:hover{border-color:var(--acc);color:var(--acc)}
-  .back{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.16);
-    background:rgba(12,12,20,.7);backdrop-filter:blur(10px);color:#fff;font-size:17px;cursor:pointer}
-  .ttl{font-size:14px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 8px #000}
-  .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 16px);
-    font-size:11.5px;color:#9a9ab4;background:rgba(8,8,14,.6);border:1px solid rgba(255,255,255,.1);
-    padding:6px 12px;border-radius:99px;z-index:5;white-space:nowrap}
-  .drop{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:5;
-    border:1px solid rgba(255,255,255,.16);background:rgba(8,8,14,.7);color:#cfcfe2;border-radius:11px;
-    padding:8px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
-  .drop:hover{border-color:var(--acc);color:var(--acc)}
-  /* tek ekran: 4 karo taşmadan sığsın */
-  #home{display:flex;flex-direction:column}
-  .head{margin-bottom:22px}
-  .wrapgrid{margin:auto 0}
-  @media (max-height:700px){ .head h1{font-size:27px} .head p{display:none} .app .tag{display:none} }
+  .card{position:relative;border:1px solid var(--line);border-radius:17px;overflow:hidden;
+    background:linear-gradient(165deg,#191926,#0f0f17);cursor:pointer;text-align:left;
+    padding:0;font-family:inherit;color:inherit;display:flex;flex-direction:column;
+    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+    box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .card:hover,.card:focus-visible{transform:translateY(-2px);border-color:#3a3a5c;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+  .card:active{transform:scale(.985)}
+  .card .thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:34px;position:relative;
+    background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.07),transparent 60%)}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .meta{padding:9px 11px 11px}
+  .card .nm{font-size:12.8px;font-weight:700;letter-spacing:-.01em;line-height:1.25;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .card .tg{font-size:10.5px;color:#6c6c85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card.new::after{content:"YENİ";position:absolute;top:8px;right:8px;font:800 8.5px/1 ui-monospace,monospace;
+    letter-spacing:.09em;background:rgba(126,240,255,.16);color:var(--acc);border-radius:5px;padding:3px 5px}
+  .empty{max-width:640px;margin:34px auto;text-align:center;color:#6c6c85;font-size:13.5px;line-height:1.7}
+  .empty code{background:#15151f;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+    font:600 12px ui-monospace,monospace;color:#a9a9c4}
+
+  /* ---------- OYUN EKRANI ---------- */
+  #stage{position:fixed;inset:0;background:#000;display:none;z-index:50}
+  #stage.on{display:block}
+  #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+  #stage .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;pointer-events:none;
+    background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.28) 60%,transparent)}
+  #stage .topbar > *{pointer-events:auto}
+  .iconbtn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(12,12,20,.7);backdrop-filter:blur(10px);color:#fff;font-size:16px;cursor:pointer;
+    display:grid;place-items:center}
+  .iconbtn:hover{border-color:var(--acc);color:var(--acc)}
+  .ttl{font-size:14px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 8px #000;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .grow{flex:1}
+  #stage .err{position:absolute;inset:0;display:none;place-items:center;padding:30px;text-align:center;
+    color:#ff9b9b;font-size:13.5px;line-height:1.7;background:#0a0a10}
+  #stage .err.on{display:grid}
 </style>
 </head>
 <body>
 
-<!-- ANA EKRAN -->
 <div class="ver" id="ver">sürüm ?</div>
 <button id="updateBtn" class="upd floating" title="Önbelleği temizle ve yenile">⟳</button>
 
 <div id="home">
   <div class="head">
-    <h1>Uygulamalar</h1>
-    <p>4 araç · sırayla açılacak</p>
+    <h1>Oyunlar</h1>
+    <p id="sub">yükleniyor…</p>
   </div>
-  <div class="wrapgrid"><div class="grid" id="grid"></div></div>
+  <div class="search"><input id="q" type="search" placeholder="Oyun ara…" autocomplete="off" spellcheck="false" /></div>
+  <div id="cats"></div>
 </div>
 
-<!-- UYGULAMA EKRANI -->
-<div id="app">
+<!-- OYUN EKRANI (tek ekran, menünün içinde) -->
+<div id="stage">
   <div class="topbar">
-    <button class="back" id="back" aria-label="Geri">←</button>
-    <div class="ttl" id="ttl">Uygulama</div>
-    <button class="reload" id="reload" aria-label="Yenile" title="Yenile">⟳</button>
+    <button class="iconbtn" id="back" aria-label="Menüye dön">←</button>
+    <div class="ttl" id="ttl">Oyun</div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="reload" aria-label="Yeniden başlat" title="Yeniden başlat">⟳</button>
   </div>
-  <canvas id="cv"></canvas>
-  <div class="hint" id="hint"></div>
+  <iframe id="frame" title="Oyun" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+  <div class="err" id="err"></div>
 </div>
 
 <script>
-/* ============ UYGULAMA KAYIT DEFTERİ ============ */
-window.APPS = window.APPS || [];
-window.BUILD = "v12";
+window.BUILD = "v13";
 </script>
-<script src="apps/kristal-engine.js"></script>
-<script src="apps/kristal.js"></script>
+<script src="catalog.js"></script>
 <script>
-/* ============ ARAÇLAR ============ */
-const APPS = window.APPS;
-/* apps/*.js kendini APPS'e ekler. Eksik yuvalar "yakında" olarak tamamlanır. */
-for (let i = APPS.length + 1; i <= 4; i++) {
-  APPS.push({ id: "slot" + i, name: "Boş yuva", tag: "yakında", ready: false,
-    icon: '<div style="font-size:34px;opacity:.35">＋</div>' });
-}
-</script>
-
-<script>
-/* ============ KABUK (home ⇄ app) ============ */
+/* ============ OYUN MERKEZİ KABUĞU ============ */
 (function () {
-  const grid = document.getElementById("grid");
-  const appEl = document.getElementById("app");
-  const ttl = document.getElementById("ttl");
-  const hint = document.getElementById("hint");
-  let cur = null;         // {api, app}
-  let rafId = 0;
+  const CATS = window.CATS || [];
+  const GAMES = window.GAMES || [];
+  const catsEl = document.getElementById("cats");
+  const stage = document.getElementById("stage");
+  const frame = document.getElementById("frame");
+  const ttlEl = document.getElementById("ttl");
+  const errEl = document.getElementById("err");
+  const qEl = document.getElementById("q");
+  let cur = null;
 
-  function buildHome() {
-    grid.innerHTML = "";
-    window.APPS.forEach(function (app) {
-      const b = document.createElement("button");
-      b.className = "app" + (app.ready ? "" : " soon");
-      b.innerHTML =
-        '<div class="tile">' + app.icon + (app.ready ? '<span class="badge">VAR</span>' : '<span class="soonlbl">YAKINDA</span>') + '</div>' +
-        '<div class="name">' + app.name + '</div><div class="tag">' + app.tag + '</div>';
-      if (app.ready) {
-        b.addEventListener("click", function () { openApp(app); });
-      } else {
-        b.addEventListener("click", function () {
-          b.animate([{ transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(0)" }],
-            { duration: 220 });
-        });
-      }
-      grid.appendChild(b);
+  const byId = {};
+  GAMES.forEach(function (g) { byId[g.id] = g; });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
     });
   }
 
-  function openApp(app) {
-    if (!app.ready) return;
-    var ub = document.getElementById("updateBtn"); if (ub) ub.style.display = "none";
-    if (cur) closeApp();
-    appEl.classList.add("on");
-    ttl.textContent = app.name;
-    hint.textContent = "";
-    history.pushState({ app: app.id }, "", "#" + app.id);
-    try {
-      cur = { app: app, api: app.init(appEl) };
-    } catch (e) {
-      ttl.textContent = app.name + " · hata: " + e.message;
+  function gameUrl(g) {
+    return "games/" + encodeURIComponent(g.id) + "/index.html" + (g.path ? "?" + g.path : "");
+  }
+
+  /* ---------- kart ---------- */
+  function card(g) {
+    const b = document.createElement("button");
+    b.className = "card";
+    b.dataset.id = g.id;
+    b.style.borderColor = "var(--line)";
+    const thumbBg = "background:linear-gradient(160deg," + (g.color || "#20203a") +
+      ",#0d0d15);" ;
+    b.innerHTML =
+      '<div class="thumb" style="' + thumbBg + '">' +
+        (g.cover ? '<img loading="lazy" alt="" src="' + esc(g.cover) + '">' : esc(g.icon || "🎮")) +
+      "</div>" +
+      '<div class="meta"><div class="nm">' + esc(g.name) + "</div>" +
+      '<div class="tg">' + esc(g.tag || "") + "</div></div>";
+    b.addEventListener("click", function () { open(g); });
+    return b;
+  }
+
+  /* ---------- ana ekran ---------- */
+  function render(filter) {
+    const f = (filter || "").trim().toLowerCase();
+    const list = GAMES.filter(function (g) {
+      if (!f) return true;
+      return (g.name + " " + (g.tag || "") + " " + (g.cat || "")).toLowerCase().indexOf(f) >= 0;
+    });
+    catsEl.innerHTML = "";
+
+    if (!list.length) {
+      catsEl.innerHTML = '<div class="empty">Oyun yok.<br>Yeni oyun eklemek için <code>games/&lt;id&gt;/index.html</code> ' +
+        "oluşturup <code>catalog.js</code> içine bir satır ekle.</div>";
+      document.getElementById("sub").textContent = "0 oyun";
       return;
     }
-    if (cur.api.start) cur.api.start();
-    if (cur.api.loop) rafId = requestAnimationFrame(cur.api.loop);
-    setTimeout(function () { hint.style.opacity = "0"; }, 3500);
+
+    let shown = 0;
+    CATS.forEach(function (cat) {
+      const inCat = list.filter(function (g) { return (g.cat || "diger") === cat.key; });
+      if (!inCat.length) return;
+      shown += inCat.length;
+      const sec = document.createElement("section");
+      sec.className = "cat";
+      sec.innerHTML = '<h2>' + esc(cat.name) + ' <span class="n">' + inCat.length + "</span></h2>" +
+        (cat.desc ? '<p class="cdesc">' + esc(cat.desc) + "</p>" : "");
+      const row = document.createElement("div");
+      row.className = "row";
+      inCat.forEach(function (g) { row.appendChild(card(g)); });
+      sec.appendChild(row);
+      catsEl.appendChild(sec);
+    });
+
+    // kategorisi CATS'te olmayanlar
+    const orphan = list.filter(function (g) {
+      return !CATS.some(function (c) { return c.key === (g.cat || "diger"); });
+    });
+    if (orphan.length) {
+      const sec = document.createElement("section");
+      sec.className = "cat";
+      sec.innerHTML = '<h2>Diğer <span class="n">' + orphan.length + "</span></h2>";
+      const row = document.createElement("div");
+      row.className = "row";
+      orphan.forEach(function (g) { row.appendChild(card(g)); });
+      sec.appendChild(row);
+      catsEl.appendChild(sec);
+      shown += orphan.length;
+    }
+
+    const nCats = CATS.filter(function (c) {
+      return GAMES.some(function (g) { return (g.cat || "diger") === c.key; });
+    }).length;
+    document.getElementById("sub").textContent =
+      shown + " oyun · " + nCats + " kategori" + (f ? " · “" + filter + "”" : "");
   }
 
-  function closeApp() {
-    cancelAnimationFrame(rafId);
-    if (cur && cur.api && cur.api.destroy) { try { cur.api.destroy(); } catch (e) {} }
+  /* ---------- aç / kapat ---------- */
+  function open(g) {
+    if (cur) close(true);
+    cur = g;
+    ttlEl.textContent = g.name;
+    errEl.classList.remove("on");
+    stage.classList.add("on");
+    document.getElementById("updateBtn").style.display = "none";
+    history.pushState({ game: g.id }, "", "#" + g.id);
+    frame.src = gameUrl(g);
+    frame.onerror = showErr;
+    setTimeout(function () {  // hiç yüklenmediyse uyar
+      if (cur === g && !frameLoaded) showErr();
+    }, 6000);
+    frameLoaded = false;
+  }
+
+  let frameLoaded = false;
+  frame.addEventListener("load", function () { frameLoaded = true; errEl.classList.remove("on"); });
+
+  function showErr() {
+    if (!cur) return;
+    errEl.innerHTML = "Bu oyun açılamadı.<br><span style='color:#6c6c85'>games/" +
+      esc(cur.id) + "/index.html bulunamadı ya da hatalı.</span>";
+    errEl.classList.add("on");
+  }
+
+  function close(silent) {
+    frame.src = "about:blank";
+    stage.classList.remove("on");
+    errEl.classList.remove("on");
+    document.getElementById("updateBtn").style.display = "";
     cur = null;
-    appEl.classList.remove("on");
-    var ub2 = document.getElementById("updateBtn"); if (ub2) ub2.style.display = "";
-    hint.style.opacity = "1";
-    if (location.hash) history.replaceState(null, "", location.pathname);
+    if (!silent && location.hash) history.replaceState(null, "", location.pathname);
   }
 
-  document.getElementById("back").addEventListener("click", closeApp);
-
-  // Yenile: uygulamayı yeniden başlatır (sahneyi yeniden kurar)
+  document.getElementById("back").addEventListener("click", function () {
+    if (history.state && history.state.game) history.back();
+    else close();
+  });
   document.getElementById("reload").addEventListener("click", function () {
     if (!cur) return;
-    var app = cur.app;
-    closeApp();
-    setTimeout(function () { openApp(app); }, 30);
+    const g = cur;
+    close(true);
+    setTimeout(function () { open(g); }, 20);
   });
   window.addEventListener("popstate", function () {
-    if (appEl.classList.contains("on")) closeApp();
+    if (stage.classList.contains("on")) {
+      if (history.state && history.state.game && byId[history.state.game]) {
+        const g = byId[history.state.game];
+        const wasCur = cur && cur.id === g.id;
+        close(true);
+        if (!wasCur) setTimeout(function () { open(g); }, 10);
+      } else close();
+    }
   });
 
-  var verEl = document.getElementById("ver");
-  if (verEl) verEl.textContent = "sürüm " + (window.BUILD || "?") + " · " + window.APPS.length + " araç";
+  qEl.addEventListener("input", function () { render(qEl.value); });
 
-  buildHome();
+  /* ---------- sürüm + güncelle ---------- */
+  document.getElementById("ver").textContent = "sürüm " + (window.BUILD || "?") + " · " + GAMES.length + " oyun";
+  document.title = "Oyun Merkezi · " + GAMES.length + " oyun";
 
-  // doğrudan uygulama linki (#sarkac)
-  const want = location.hash.replace("#", "");
-  if (want) {
-    const app = window.APPS.find(function (a) { return a.id === want && a.ready; });
-    if (app) openApp(app);
-  }
-
-  // Güncelle: service worker'ı güncelle, önbelleği boşalt, sayfayı tazele
-  var updBtn = document.getElementById("updateBtn");
-  if (updBtn) updBtn.addEventListener("click", async function () {
-    updBtn.textContent = "⟳ Güncelleniyor…";
+  document.getElementById("updateBtn").addEventListener("click", async function () {
+    this.textContent = "…";
     try {
       if ("caches" in window) {
-        var keys = await caches.keys();
-        await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        const ks = await caches.keys();
+        await Promise.all(ks.map(function (k) { return caches.delete(k); }));
       }
       if ("serviceWorker" in navigator) {
-        var regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        const rs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(rs.map(function (r) { return r.unregister(); }));
       }
     } catch (e) {}
     location.reload();
   });
 
-  // PWA — eski sürüm önbellekte takılı kalmasın:
-  // her açılışta önbellek + kayıt temizlenir, sw yeniden kaydedilir.
+  render("");
+
+  /* doğrudan link: #oyun-id */
+  const want = location.hash.replace("#", "");
+  if (want && byId[want]) open(byId[want]);
+
+  /* ---------- PWA: eski sürüm önbellekte takılmasın ---------- */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", async function () {
       try {
         if ("caches" in window) {
-          var ks = await caches.keys();
+          const ks = await caches.keys();
           await Promise.all(ks.map(function (k) { return caches.delete(k); }));
         }
-        var regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        const rs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(rs.map(function (r) { return r.unregister(); }));
       } catch (e) {}
-      // önbelleksiz kayıt: yeni sw hemen devreye girsin
       try { await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); } catch (e) {}
     });
   }

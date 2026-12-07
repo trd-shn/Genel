@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Örnek Oyun</title>
+<style>
+  html,body{height:100%;margin:0;background:#08080e;overflow:hidden}
+  body{display:grid;place-items:center;font-family:ui-sans-serif,system-ui,sans-serif;color:#ececf5}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  .hud{position:fixed;left:14px;top:calc(env(safe-area-inset-top) + 60px);font:700 13px ui-monospace,monospace;
+    color:#7ef0ff;pointer-events:none}
+  .note{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);
+    font-size:11.5px;color:#6c6c85;pointer-events:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="hud">tıklanan: 0</div>
+<div class="note">şablon oyun — serbestçe değiştir</div>
+<script>
+/* Kendi kendine yeten şablon: tek dosya, dış bağımlılık yok.
+   Oyun bitince window.parent'e mesaj atabilirsin (isteğe bağlı):
+   parent.postMessage({type:"gameover", score: 12}, "*")            */
+var cv=document.getElementById("c"), ctx=cv.getContext("2d"), W=0,H=0,dpr=1;
+var balls=[], n=0, hud=document.getElementById("hud");
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);
+  W=cv.clientWidth; H=cv.clientHeight;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize",resize);
+function spawn(x,y){
+  balls.push({x:x,y:y,vx:(Math.random()-.5)*260,vy:-120-Math.random()*200,
+    r:8+Math.random()*10,h:Math.random()*60+15});
+  n++; hud.textContent="tıklanan: "+n;
+}
+cv.addEventListener("pointerdown",function(e){
+  var r=cv.getBoundingClientRect(); spawn(e.clientX-r.left, e.clientY-r.top);
+});
+var last=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  var dt=last?Math.min((ts-last)/1000,.05):0.016; last=ts;
+  ctx.fillStyle="#08080e"; ctx.fillRect(0,0,W,H);
+  for(var i=balls.length-1;i>=0;i--){
+    var b=balls[i];
+    b.vy+=1400*dt; b.x+=b.vx*dt; b.y+=b.vy*dt;
+    if(b.y>b.r){ b.y=b.r; b.vy*=-0.62; b.vx*=0.99; if(Math.abs(b.vy)<28) b.vy=0; }
+    if(b.x<b.r){ b.x=b.r; b.vx=Math.abs(b.vx)*.7; }
+    if(b.x>W-b.r){ b.x=W-b.r; b.vx=-Math.abs(b.vx)*.7; }
+    if(balls.length>400){ balls.shift(); }
+    ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,6.2832);
+    ctx.fillStyle="hsl("+b.h+",86%,60%)"; ctx.fill();
+  }
+  if(!balls.length){
+    ctx.fillStyle="rgba(236,236,245,.55)"; ctx.font="600 15px ui-sans-serif,system-ui";
+    ctx.textAlign="center"; ctx.fillText("dokun → top düşsün", W/2, H/2);
+  }
+}
+resize(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
