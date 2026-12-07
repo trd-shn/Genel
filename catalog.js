@@ -22,7 +22,14 @@ window.CATS = [
 ];
 
 window.GAMES = [
-  // ÖRNEK (şablon) — ilk gerçek oyun gelince silinecek
-  { id: "_sablon", name: "Örnek Oyun", cat: "diger", tag: "katalog testi",
-    color: "#2a2a44", icon: "🧪", fit: "contain" }
+  { id: "crush-lab", name: "Crush Lab", cat: "ezme", tag: "hidrolik ezme · ayar paneli",
+    color: "#3a2418", icon: "🔨", new: true },
+  { id: "physics-lab-suite", name: "Physics Lab Suite", cat: "fizik", tag: "20 makine · geniş stüdyo",
+    color: "#1d2a3a", icon: "⚙️", new: true },
+  { id: "simforge", name: "SimForge", cat: "fizik", tag: "38 makine · 5'i 1 arada",
+    color: "#2a1f3a", icon: "🏭", new: true },
+  { id: "forge-lab", name: "Forge Lab", cat: "fizik", tag: "3'ü 1 arada · sanayi",
+    color: "#33241a", icon: "🛠️", new: true },
+  { id: "forge-lab-pro", name: "Forge Lab Pro", cat: "fizik", tag: "3'lü · geniş görünüm",
+    color: "#1f3226", icon: "🧰", new: true }
 ];
