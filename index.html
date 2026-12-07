@@ -48,31 +48,38 @@
     border:1px solid var(--line);border-radius:99px;padding:2px 7px}
   .cat .cdesc{margin:0 4px 11px;font-size:11.5px;color:#6c6c85}
 
-  .row{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-  @media (min-width:560px){ .row{grid-template-columns:repeat(3,1fr)} }
-  @media (min-width:820px){ .row{grid-template-columns:repeat(4,1fr)} }
+  /* her satırda 4 kart — 2 sütun yok */
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  @media (min-width:820px){ .row{grid-template-columns:repeat(5,1fr)} }
 
-  .card{position:relative;border:1px solid var(--line);border-radius:17px;overflow:hidden;
+  .card{position:relative;border:1px solid var(--line);border-radius:13px;overflow:hidden;
     background:linear-gradient(165deg,#191926,#0f0f17);cursor:pointer;text-align:left;
     padding:0;font-family:inherit;color:inherit;display:flex;flex-direction:column;
     transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
     box-shadow:0 6px 20px rgba(0,0,0,.35)}
   .card:hover,.card:focus-visible{transform:translateY(-2px);border-color:#3a3a5c;box-shadow:0 12px 28px rgba(0,0,0,.5)}
   .card:active{transform:scale(.985)}
-  .card .thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:34px;position:relative;
+  .card .thumb{aspect-ratio:1;display:grid;place-items:center;font-size:23px;position:relative;
     background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.07),transparent 60%)}
   .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .card .meta{padding:9px 11px 11px}
-  .card .nm{font-size:12.8px;font-weight:700;letter-spacing:-.01em;line-height:1.25;
+  .card .meta{padding:6px 7px 7px}
+  .card .nm{font-size:10.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;
     display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  .card .tg{font-size:10.5px;color:#6c6c85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .card .stack{position:absolute;inset:0;display:grid;place-items:center;font-size:38px}
-  .card.folder .thumb::after{content:"";position:absolute;left:10px;bottom:10px;right:10px;height:5px;
+  .card .tg{font-size:8.8px;color:#6c6c85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .stack{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+  .card.folder .thumb::after{content:"";position:absolute;left:7px;bottom:7px;right:7px;height:4px;
     border-radius:9px;background:rgba(255,255,255,.14)}
-  .card .cnt{position:absolute;top:8px;left:8px;font:800 9.5px/1 ui-monospace,monospace;letter-spacing:.06em;
-    background:rgba(10,10,16,.72);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:3px 6px;color:#cfcfe6}
-  .card.new::after{content:"YENİ";position:absolute;top:8px;right:8px;font:800 8.5px/1 ui-monospace,monospace;
-    letter-spacing:.09em;background:rgba(126,240,255,.16);color:var(--acc);border-radius:5px;padding:3px 5px}
+  .card .cnt{position:absolute;top:5px;left:5px;font:800 8px/1 ui-monospace,monospace;letter-spacing:.05em;
+    background:rgba(10,10,16,.72);border:1px solid rgba(255,255,255,.16);border-radius:5px;padding:2px 4px;color:#cfcfe6}
+  .card.new::after{content:"YENİ";position:absolute;top:5px;right:5px;font:800 7px/1 ui-monospace,monospace;
+    letter-spacing:.08em;background:rgba(126,240,255,.16);color:var(--acc);border-radius:4px;padding:2px 4px}
+  /* çok dar ekran: 4 sütun korunur ama yazı biraz daha küçülür */
+  @media (max-width:360px){
+    .row{gap:7px}
+    .card .nm{font-size:9.6px}
+    .card .tg{display:none}
+    .card .meta{padding:5px 6px 6px}
+  }
   .empty{max-width:640px;margin:34px auto;text-align:center;color:#6c6c85;font-size:13.5px;line-height:1.7}
   .empty code{background:#15151f;border:1px solid var(--line);border-radius:5px;padding:1px 5px;
     font:600 12px ui-monospace,monospace;color:#a9a9c4}
@@ -80,9 +87,12 @@
   /* ---------- OYUN EKRANI ---------- */
   #stage{position:fixed;inset:0;background:#000;display:none;z-index:50}
   #stage.on{display:block}
-  #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+  /* oyun, üst bardaki geri/yenile düğmelerinin ALTINDAN başlar (üstte 62px güvenli şerit) */
+  #stage iframe{position:absolute;left:0;right:0;bottom:0;
+    top:calc(env(safe-area-inset-top) + 58px);
+    width:auto;height:auto;border:0;background:#000;display:block}
   #stage .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
-    padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;pointer-events:none;
+    padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;pointer-events:none;
     background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.28) 60%,transparent)}
   #stage .topbar > *{pointer-events:auto}
   .iconbtn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.18);
@@ -124,7 +134,7 @@
 </div>
 
 <script>
-window.BUILD = "v16";
+window.BUILD = "v17";
 </script>
 <script src="catalog.js"></script>
 <script>
