@@ -61,6 +61,7 @@ const nodes = {};
 nodes.frame.src = "";
 
 const doc = {
+  addEventListener() {}, removeEventListener() {},
   getElementById(id) { return nodes[id] || (nodes[id] = el("div")); },
   createElement: el,
   title: "",

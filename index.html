@@ -126,6 +126,7 @@
     <button class="iconbtn" id="back" aria-label="Menüye dön">←</button>
     <div class="ttl" id="ttl">Oyun</div>
     <div class="grow"></div>
+    <button class="iconbtn" id="fs" aria-label="Tam ekran" title="Tam ekran">⛶</button>
     <button class="iconbtn" id="reload" aria-label="Yeniden başlat" title="Yeniden başlat">⟳</button>
   </div>
   <iframe id="frame" title="Oyun" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
@@ -133,7 +134,7 @@
 </div>
 
 <script>
-window.BUILD = "v18";
+window.BUILD = "v19";
 </script>
 <script src="catalog.js"></script>
 <script>
@@ -371,6 +372,22 @@ window.BUILD = "v18";
     if (history.state && history.state.game) history.back();
     else close();
   });
+  document.getElementById("fs").addEventListener("click", async function () {
+    try {
+      if (!document.fullscreenElement) {
+        await (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen() : Promise.reject());
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function(){});
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) {
+      // iOS/Safari: tam ekran API yok → iframe'i yeni sekmede aç
+      if (cur) window.open(gameUrl(cur), "_blank");
+    }
+    setTimeout(fitFrame, 350);
+  });
+  document.addEventListener("fullscreenchange", function () { setTimeout(fitFrame, 250); });
+
   document.getElementById("reload").addEventListener("click", function () {
     if (!cur) return;
     const g = cur;
