@@ -1,17 +1,10 @@
 /* Service worker — çevrimdışı çalışma + PWA kurulabilirliği.
    Strateji: ağ önce, başarısızsa önbellek (galeri her zaman taze kalsın). */
-const CACHE = "merkez-v12";
+const CACHE = "oyun-v1";
 const CORE = [
   "./",
   "./index.html",
-  "./arsiv/galeri-eski.html",
-  "./arsiv/test-eski.html",
-  "./render.html",
-  "./apps/kristal-engine.js",
-  "./apps/kristal.js",
-  "./assets/engine.js",
-  "./assets/scenes-a.js",
-  "./assets/scenes-b.js",
+  "./catalog.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
