@@ -87,13 +87,12 @@
   /* ---------- OYUN EKRANI ---------- */
   #stage{position:fixed;inset:0;background:#000;display:none;z-index:50}
   #stage.on{display:block}
-  /* oyun, üst bardaki geri/yenile düğmelerinin ALTINDAN başlar (üstte 62px güvenli şerit) */
-  #stage iframe{position:absolute;left:0;right:0;bottom:0;
-    top:calc(env(safe-area-inset-top) + 58px);
-    width:auto;height:auto;border:0;background:#000;display:block}
-  #stage .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
-    padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;pointer-events:none;
-    background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.28) 60%,transparent)}
+  /* oyun TAM EKRAN: üstte yalnızca düğmeler için şeffaf şerit bırakılır
+     (oyun kendi içeriğini üst şeridin altına zaten koyuyor) */
+  #stage{padding-top:0}
+  #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+  #stage .topbar{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top) + 8px) 12px 6px;pointer-events:none}
   #stage .topbar > *{pointer-events:auto}
   .iconbtn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1px solid rgba(255,255,255,.18);
     background:rgba(12,12,20,.7);backdrop-filter:blur(10px);color:#fff;font-size:16px;cursor:pointer;
@@ -134,7 +133,7 @@
 </div>
 
 <script>
-window.BUILD = "v17";
+window.BUILD = "v18";
 </script>
 <script src="catalog.js"></script>
 <script>
@@ -311,6 +310,25 @@ window.BUILD = "v17";
   }
 
   /* ---------- aç / kapat ---------- */
+  /* ---------- iframe'i telefon ekranına TAMOTURAT ---------- */
+  var GAME_W = 390;      // oyunlar bu genişlik için tasarlandı
+  var GAME_H = 780;
+  function fitFrame() {
+    if (!frame || !stage.classList.contains("on")) return;
+    var availW = stage.clientWidth;
+    var availH = stage.clientHeight;
+    if (!availW || !availH) return;
+    var top = (parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue("--safe-top")) || 0) || 0;
+    var scl = Math.min(availW / GAME_W, availH / GAME_H);
+    frame.style.transformOrigin = "top left";
+    frame.style.transform = "scale(" + scl + ")";
+    frame.style.width = GAME_W + "px";
+    frame.style.height = GAME_H + "px";
+  }
+  window.addEventListener("resize", fitFrame);
+  window.addEventListener("orientationchange", function () { setTimeout(fitFrame, 120); });
+
   function open(g) {
     if (cur) close(true);
     cur = g;
@@ -321,6 +339,9 @@ window.BUILD = "v17";
     history.pushState({ game: g.id }, "", "#" + g.id);
     frame.src = gameUrl(g);
     frame.onerror = showErr;
+    fitFrame();
+    setTimeout(fitFrame, 60);
+    setTimeout(fitFrame, 400);
     setTimeout(function () {  // hiç yüklenmediyse uyar
       if (cur === g && !frameLoaded) showErr();
     }, 6000);
