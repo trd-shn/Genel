@@ -161,6 +161,35 @@
       refresh();
     } else if (d.trdasmr === "modsRefresh") {
       refresh();
+    } else if (d.trdasmr === "clickLabel") {
+      // HARİTA'dan gelen tıklama: etiketi birebir eşleşen öğeyi bul ve tıkla
+      var want = String(d.label || "").trim().toLowerCase();
+      if (!want) return;
+      var found = null;
+      // 1) bilinen satırlar
+      for (var a = 0; a < rows.length && !found; a++) {
+        for (var b = 0; b < rows[a].items.length; b++) {
+          if (rows[a].items[b].label.toLowerCase() === want) { found = rows[a].items[b].el; break; }
+        }
+      }
+      // 2) tüm doküman
+      if (!found) {
+        var all = document.querySelectorAll("button,[role='tab'],li,div");
+        for (var c = 0; c < all.length; c++) {
+          var el = all[c];
+          if (el.children.length > 3) continue;
+          if (txt(el).toLowerCase() === want) { found = el; break; }
+        }
+      }
+      if (found) {
+        try { found.click(); } catch (e) {}
+        var par = found;
+        for (var k = 0; k < 3 && par; k++) { try { par.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true })); } catch (e) {} par = par.parentElement; }
+        POST({ trdasmr: "clicked", label: d.label });
+        setTimeout(refresh, 500);
+      } else {
+        POST({ trdasmr: "clickMiss", label: d.label });
+      }
     } else if (d.trdasmr === "modsToggle") {
       var rr = rows[d.row]; if (!rr) return;
       var ii = rr.items[d.item]; if (!ii) return;

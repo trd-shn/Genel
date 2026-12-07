@@ -1,0 +1,6367 @@
+[
+ {
+  "no": 1,
+  "id": "crush-lab",
+  "ad": "TrdAsmr Crush",
+  "listeler": [
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "circle",
+      "name": "Halka"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "tall",
+      "name": "Dikdörtgen"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "star",
+      "name": "Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Artı"
+     },
+     {
+      "id": "stadium",
+      "name": "Kapsül"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "flat",
+      "name": "Düz"
+     },
+     {
+      "id": "face",
+      "name": "Yüz"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "sparks",
+      "name": "Kıvılcım"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok dalgası"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "splat",
+      "name": "Sıçrama"
+     },
+     {
+      "id": "none",
+      "name": "Yok"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": "rainbow",
+      "name": "Gökkuşağı"
+     },
+     {
+      "id": "candy",
+      "name": "Şeker"
+     },
+     {
+      "id": "ocean",
+      "name": "Okyanus"
+     },
+     {
+      "id": "fire",
+      "name": "Ateş"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "mono",
+      "name": "Gri"
+     },
+     {
+      "id": "gold",
+      "name": "Altın"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar"
+     },
+     {
+      "id": "bubble",
+      "name": "Balon"
+     },
+     {
+      "id": "click",
+      "name": "Klik"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "auto",
+      "name": "Sığmayınca"
+     },
+     {
+      "id": "count",
+      "name": "Top sayısı"
+     },
+     {
+      "id": "time",
+      "name": "Süre"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "id": "physics-lab-suite",
+  "ad": "TrdAsmr Physics",
+  "listeler": [
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "sw-hydraulic-press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "sw-gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "sw-v-twin",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "sw-stamp-mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "sw-scissors",
+      "name": "Giant Scissors"
+     },
+     {
+      "id": "sw-trip-hammer",
+      "name": "Trip Hammer"
+     },
+     {
+      "id": "sw-metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "sw-guillotine",
+      "name": "Guillotine"
+     },
+     {
+      "id": "sw-camera-iris",
+      "name": "Camera Iris"
+     },
+     {
+      "id": "sw-double-iris",
+      "name": "Double Iris"
+     },
+     {
+      "id": "sw-boxer-engine",
+      "name": "Boxer Engine"
+     },
+     {
+      "id": "sw-turbine",
+      "name": "Jet Turbine"
+     },
+     {
+      "id": "sw-steel-peacocks",
+      "name": "Steel Peacocks"
+     },
+     {
+      "id": "sw-jaw-crusher",
+      "name": "Jaw Crusher"
+     },
+     {
+      "id": "sw-shredder",
+      "name": "Metal Shredder"
+     },
+     {
+      "id": "sw-wankel",
+      "name": "Wankel Engine"
+     },
+     {
+      "id": "sw-radial-engine",
+      "name": "Radial Engine"
+     },
+     {
+      "id": "sw-scissor-jack",
+      "name": "Scissor Jack"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "rounded-box",
+      "name": "Kasa"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "stadium",
+      "name": "Stadyum"
+     },
+     {
+      "id": "star",
+      "name": "Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Artı"
+     },
+     {
+      "id": "shield",
+      "name": "Kalkan"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "arch",
+      "name": "Kemer"
+     },
+     {
+      "id": "parallelogram",
+      "name": "Paralel"
+     },
+     {
+      "id": "astroid",
+      "name": "İçbükey"
+     },
+     {
+      "id": "gear-ring",
+      "name": "Dişli"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "heavy-steel",
+      "name": "Sanayi Çeliği"
+     },
+     {
+      "id": "cat-yellow",
+      "name": "İş Makinesi Sarısı"
+     },
+     {
+      "id": "cast-iron",
+      "name": "Dökme Demir"
+     },
+     {
+      "id": "brushed-chrome",
+      "name": "Fırçalanmış Krom"
+     },
+     {
+      "id": "caution-hazard",
+      "name": "Şantiye Uyarı"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum Gri"
+     },
+     {
+      "id": "copper-bronze",
+      "name": "Dövme Bronz"
+     },
+     {
+      "id": "carbon-fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "military-olive",
+      "name": "Askeri Haki"
+     },
+     {
+      "id": "crimson-forge",
+      "name": "Kızıl Pres"
+     },
+     {
+      "id": "cobalt-cnc",
+      "name": "Kobalt CNC"
+     },
+     {
+      "id": "granite",
+      "name": "Granit Taş"
+     },
+     {
+      "id": "obsidian",
+      "name": "Obsidyen Siyah"
+     },
+     {
+      "id": "wood-oak",
+      "name": "Meşe Ahşap"
+     },
+     {
+      "id": "neon-cyan",
+      "name": "Neon Siyan"
+     },
+     {
+      "id": "neon-amber",
+      "name": "Neon Amber"
+     },
+     {
+      "id": "crystal-ice",
+      "name": "Buz Kristali"
+     },
+     {
+      "id": "classic-white",
+      "name": "Klasik Beyaz"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "steel-bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "chrome",
+      "name": "Krom"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "gold",
+      "name": "Altın"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "matte",
+      "name": "Mat"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "wood",
+      "name": "Ahşap"
+     },
+     {
+      "id": "custom-image",
+      "name": "Özel Resim"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "rainbow-vivid",
+      "name": "Canlı Spektrum"
+     },
+     {
+      "id": "molten-heat",
+      "name": "Erimiş Metal"
+     },
+     {
+      "id": "cyber-neon",
+      "name": "Siber Neon"
+     },
+     {
+      "id": "hazard-amber",
+      "name": "Sanayi Amber"
+     },
+     {
+      "id": "ocean-cobalt",
+      "name": "Kobalt Mavi"
+     },
+     {
+      "id": "emerald-toxic",
+      "name": "Zümrüt Asit"
+     },
+     {
+      "id": "candy-pop",
+      "name": "Şekerleme"
+     },
+     {
+      "id": "ruby-gold",
+      "name": "Yakut & Altın"
+     },
+     {
+      "id": "steel-alloy",
+      "name": "Çelik Alaşım"
+     },
+     {
+      "id": "sunset-plasma",
+      "name": "Gün Batımı"
+     },
+     {
+      "id": "pastel-glow",
+      "name": "Pastel"
+     },
+     {
+      "id": "monochrome-bright",
+      "name": "Beyaz & Gümüş"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "items": [
+     {
+      "id": "sparks",
+      "name": "Kıvılcım"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "oil-smoke",
+      "name": "Buhar / Duman"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "stars",
+      "name": "Yıldız"
+     },
+     {
+      "id": "flame",
+      "name": "Alev"
+     },
+     {
+      "id": "electric",
+      "name": "Elektrik"
+     },
+     {
+      "id": "rings",
+      "name": "Halkalar"
+     },
+     {
+      "id": "metal-dust",
+      "name": "Metal Tozu"
+     },
+     {
+      "id": "none",
+      "name": "Yok"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "classic-pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar Tıpa"
+     },
+     {
+      "id": "bubble",
+      "name": "Su Baloncuğu"
+     },
+     {
+      "id": "metallic-ping",
+      "name": "Çelik Çınlama"
+     },
+     {
+      "id": "glass-snap",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "egg-crack",
+      "name": "Kabuk Çıtırtı"
+     },
+     {
+      "id": "hydraulic-click",
+      "name": "TrdAsmr Valf"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba"
+     },
+     {
+      "id": "woodblock",
+      "name": "Ahşap Blok"
+     },
+     {
+      "id": "spark-zap",
+      "name": "Kıvılcım Ark"
+     },
+     {
+      "id": "laser-blip",
+      "name": "Lazer"
+     },
+     {
+      "id": "coin-chime",
+      "name": "Metalik Zil"
+     },
+     {
+      "id": "water-drop",
+      "name": "Damla"
+     },
+     {
+      "id": "punch-thud",
+      "name": "Bas Vuruş"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": "workshop-steel",
+      "name": "Sanayi Atölyesi"
+     },
+     {
+      "id": "foundry-dark",
+      "name": "Dökümhane"
+     },
+     {
+      "id": "diamond-plate",
+      "name": "Baklava Sac"
+     },
+     {
+      "id": "concrete-bay",
+      "name": "Test Beton"
+     },
+     {
+      "id": "blueprint-cnc",
+      "name": "CNC Planı"
+     },
+     {
+      "id": "studio-black",
+      "name": "Saf Siyah"
+     },
+     {
+      "id": "custom-image",
+      "name": "Özel Arkaplan"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "ember-bloom",
+      "name": "Ember Bloom"
+     },
+     {
+      "id": "tide-cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "pearl-dome",
+      "name": "Pearl Dome"
+     },
+     {
+      "id": "aurora-crown",
+      "name": "Aurora Crown"
+     },
+     {
+      "id": "sunset-twist",
+      "name": "Sunset Twist"
+     },
+     {
+      "id": "prism-spiral",
+      "name": "Prism Spiral"
+     },
+     {
+      "id": "supernova",
+      "name": "Supernova"
+     },
+     {
+      "id": "night-galaxy",
+      "name": "Night Galaxy"
+     },
+     {
+      "id": "neon-hive",
+      "name": "Neon Hive"
+     },
+     {
+      "id": "scope",
+      "name": "Scope"
+     },
+     {
+      "id": "chladni",
+      "name": "Chladni"
+     },
+     {
+      "id": "balance",
+      "name": "Balance"
+     },
+     {
+      "id": "star-anise",
+      "name": "Star Anise"
+     },
+     {
+      "id": "flower-of-life",
+      "name": "Flower of Life"
+     },
+     {
+      "id": "compass",
+      "name": "Compass"
+     },
+     {
+      "id": "drumhead",
+      "name": "Drumhead"
+     },
+     {
+      "id": "swell",
+      "name": "Swell"
+     },
+     {
+      "id": "moire",
+      "name": "Moiré"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "ember",
+      "name": "Ember (Kor)"
+     },
+     {
+      "id": "tide",
+      "name": "Tide (Okyanus)"
+     },
+     {
+      "id": "pearl",
+      "name": "Pearl (İnci)"
+     },
+     {
+      "id": "aurora",
+      "name": "Aurora"
+     },
+     {
+      "id": "sunset",
+      "name": "Sunset"
+     },
+     {
+      "id": "prism",
+      "name": "Prism"
+     },
+     {
+      "id": "resonance-gold",
+      "name": "Resonance Altın"
+     },
+     {
+      "id": "neon-hive",
+      "name": "Neon Hive"
+     },
+     {
+      "id": "galaxy",
+      "name": "Night Galaxy"
+     },
+     {
+      "id": "industrial-copper",
+      "name": "Dövme Bakır"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "pentatonic",
+      "name": "C Pentatonik"
+     },
+     {
+      "id": "major",
+      "name": "Majör (Huzurlu)"
+     },
+     {
+      "id": "minor",
+      "name": "Doğal Minör"
+     },
+     {
+      "id": "hirajoshi",
+      "name": "Hirajoshi (Zen)"
+     },
+     {
+      "id": "lydian",
+      "name": "Lidyen (Uzay)"
+     },
+     {
+      "id": "ambient-fifth",
+      "name": "Beşli Akor"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "marimba",
+      "name": "Marimba"
+     },
+     {
+      "id": "glass-harp",
+      "name": "Kristal Arp"
+     },
+     {
+      "id": "kalimba",
+      "name": "Kalimba"
+     },
+     {
+      "id": "piano",
+      "name": "Yumuşak Piyano"
+     },
+     {
+      "id": "steel-drum",
+      "name": "Çelik Davul"
+     },
+     {
+      "id": "wood-marble",
+      "name": "Ahşap Bilye"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "cat",
+      "name": "Kedi"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "rocket",
+      "name": "Roket"
+     },
+     {
+      "id": "initials",
+      "name": "Harf / Metin"
+     },
+     {
+      "id": "tree",
+      "name": "Çam Ağacı"
+     },
+     {
+      "id": "gift",
+      "name": "Hediye"
+     },
+     {
+      "id": "crescent",
+      "name": "Ay-Yıldız"
+     },
+     {
+      "id": "smiley",
+      "name": "Gülen Yüz"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "all",
+      "name": "Tümü (18)"
+     },
+     {
+      "id": "core",
+      "name": "Kit (8)"
+     },
+     {
+      "id": "viral",
+      "name": "Viral (5)"
+     },
+     {
+      "id": "hits",
+      "name": "Hits (5)"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "pressure",
+      "name": "Basınç (Oto)"
+     },
+     {
+      "id": "count",
+      "name": "Top Sayısı"
+     },
+     {
+      "id": "time",
+      "name": "Süre (sn)"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "all",
+      "name": "Tümü (18)"
+     },
+     {
+      "id": 1,
+      "name": "Vol.1 Dark"
+     },
+     {
+      "id": 2,
+      "name": "Vol.2 Mirror"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "id": "nexusboxlab",
+  "ad": "TrdAsmr Lab",
+  "listeler": [
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "rounded-box",
+      "name": "Kasa"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "stadium",
+      "name": "Stadyum"
+     },
+     {
+      "id": "star",
+      "name": "Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Artı"
+     },
+     {
+      "id": "shield",
+      "name": "Kalkan"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "arch",
+      "name": "Kemer"
+     },
+     {
+      "id": "parallelogram",
+      "name": "Paralel"
+     },
+     {
+      "id": "astroid",
+      "name": "İçbükey"
+     },
+     {
+      "id": "gear-ring",
+      "name": "Dişli"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "heavy-steel",
+      "name": "Sanayi Çeliği"
+     },
+     {
+      "id": "cat-yellow",
+      "name": "İş Makinesi Sarısı"
+     },
+     {
+      "id": "cast-iron",
+      "name": "Dökme Demir"
+     },
+     {
+      "id": "brushed-chrome",
+      "name": "Fırçalanmış Krom"
+     },
+     {
+      "id": "caution-hazard",
+      "name": "Şantiye Uyarı"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum Gri"
+     },
+     {
+      "id": "copper-bronze",
+      "name": "Dövme Bronz"
+     },
+     {
+      "id": "carbon-fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "military-olive",
+      "name": "Askeri Haki"
+     },
+     {
+      "id": "crimson-forge",
+      "name": "Kızıl Pres"
+     },
+     {
+      "id": "cobalt-cnc",
+      "name": "Kobalt CNC"
+     },
+     {
+      "id": "granite",
+      "name": "Granit Taş"
+     },
+     {
+      "id": "obsidian",
+      "name": "Obsidyen Siyah"
+     },
+     {
+      "id": "wood-oak",
+      "name": "Meşe Ahşap"
+     },
+     {
+      "id": "neon-cyan",
+      "name": "Neon Siyan"
+     },
+     {
+      "id": "neon-amber",
+      "name": "Neon Amber"
+     },
+     {
+      "id": "crystal-ice",
+      "name": "Buz Kristali"
+     },
+     {
+      "id": "classic-white",
+      "name": "Klasik Beyaz"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "steel-bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "chrome",
+      "name": "Krom"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "gold",
+      "name": "Altın"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "matte",
+      "name": "Mat"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "wood",
+      "name": "Ahşap"
+     },
+     {
+      "id": "custom-image",
+      "name": "Özel Resim"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "rainbow-vivid",
+      "name": "Canlı Spektrum"
+     },
+     {
+      "id": "molten-heat",
+      "name": "Erimiş Metal"
+     },
+     {
+      "id": "cyber-neon",
+      "name": "Siber Neon"
+     },
+     {
+      "id": "hazard-amber",
+      "name": "Sanayi Amber"
+     },
+     {
+      "id": "ocean-cobalt",
+      "name": "Kobalt Mavi"
+     },
+     {
+      "id": "emerald-toxic",
+      "name": "Zümrüt Asit"
+     },
+     {
+      "id": "candy-pop",
+      "name": "Şekerleme"
+     },
+     {
+      "id": "ruby-gold",
+      "name": "Yakut & Altın"
+     },
+     {
+      "id": "steel-alloy",
+      "name": "Çelik Alaşım"
+     },
+     {
+      "id": "sunset-plasma",
+      "name": "Gün Batımı"
+     },
+     {
+      "id": "pastel-glow",
+      "name": "Pastel"
+     },
+     {
+      "id": "monochrome-bright",
+      "name": "Beyaz & Gümüş"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "items": [
+     {
+      "id": "sparks",
+      "name": "Kıvılcım"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "oil-smoke",
+      "name": "Buhar / Duman"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "stars",
+      "name": "Yıldız"
+     },
+     {
+      "id": "flame",
+      "name": "Alev"
+     },
+     {
+      "id": "electric",
+      "name": "Elektrik"
+     },
+     {
+      "id": "rings",
+      "name": "Halkalar"
+     },
+     {
+      "id": "metal-dust",
+      "name": "Metal Tozu"
+     },
+     {
+      "id": "none",
+      "name": "Yok"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "classic-pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar Tıpa"
+     },
+     {
+      "id": "bubble",
+      "name": "Su Baloncuğu"
+     },
+     {
+      "id": "metallic-ping",
+      "name": "Çelik Çınlama"
+     },
+     {
+      "id": "glass-snap",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "egg-crack",
+      "name": "Kabuk Çıtırtı"
+     },
+     {
+      "id": "hydraulic-click",
+      "name": "TrdAsmr Valf"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba"
+     },
+     {
+      "id": "woodblock",
+      "name": "Ahşap Blok"
+     },
+     {
+      "id": "spark-zap",
+      "name": "Kıvılcım Ark"
+     },
+     {
+      "id": "laser-blip",
+      "name": "Lazer"
+     },
+     {
+      "id": "coin-chime",
+      "name": "Metalik Zil"
+     },
+     {
+      "id": "water-drop",
+      "name": "Damla"
+     },
+     {
+      "id": "punch-thud",
+      "name": "Bas Vuruş"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": "workshop-steel",
+      "name": "Sanayi Atölyesi"
+     },
+     {
+      "id": "foundry-dark",
+      "name": "Dökümhane"
+     },
+     {
+      "id": "diamond-plate",
+      "name": "Baklava Sac"
+     },
+     {
+      "id": "concrete-bay",
+      "name": "Test Beton"
+     },
+     {
+      "id": "blueprint-cnc",
+      "name": "CNC Planı"
+     },
+     {
+      "id": "studio-black",
+      "name": "Saf Siyah"
+     },
+     {
+      "id": "custom-image",
+      "name": "Özel Arkaplan"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "pressure",
+      "name": "Basınç (Oto)"
+     },
+     {
+      "id": "count",
+      "name": "Top Sayısı"
+     },
+     {
+      "id": "time",
+      "name": "Süre (sn)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "id": "nexusboxlab-plus",
+  "ad": "TrdAsmr Lab P",
+  "listeler": [
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "bubble-pop",
+      "name": "Baloncuk Pop"
+     },
+     {
+      "id": "cork-pop",
+      "name": "Mantar Patlaması"
+     },
+     {
+      "id": "water-drop",
+      "name": "Su Damlası"
+     },
+     {
+      "id": "glass-clink",
+      "name": "Cam Çınlaması"
+     },
+     {
+      "id": "egg-crack",
+      "name": "Kabuk Kırılması"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba ASMR"
+     },
+     {
+      "id": "kalimba",
+      "name": "Kalimba Tını"
+     },
+     {
+      "id": "metallic-ping",
+      "name": "Çelik Çınlama"
+     },
+     {
+      "id": "laser-blip",
+      "name": "Plazma Blip"
+     },
+     {
+      "id": "wood-knock",
+      "name": "Ahşap Tokmak"
+     },
+     {
+      "id": "snap-click",
+      "name": "Sert Çıt"
+     },
+     {
+      "id": "crystal-chime",
+      "name": "Kristal Çan"
+     },
+     {
+      "id": "rubber-boing",
+      "name": "Kauçuk Sekme"
+     },
+     {
+      "id": "soft-thump",
+      "name": "Derin Bas Pop"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Klasik Halka"
+     },
+     {
+      "id": "square",
+      "name": "Kare Hazne"
+     },
+     {
+      "id": "rounded-square",
+      "name": "Yuvarlak Kare"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "star",
+      "name": "5 Köşeli Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Endüstriyel Haç"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "oval",
+      "name": "Oval"
+     },
+     {
+      "id": "shield",
+      "name": "Zırhlı Kalkan"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "arch",
+      "name": "Tünel Kemeri"
+     },
+     {
+      "id": "trapezoid",
+      "name": "Huni Trapez"
+     },
+     {
+      "id": "decagon",
+      "name": "Ongen Tambur"
+     },
+     {
+      "id": "gear-ring",
+      "name": "Dişli Stator"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "signature-steel",
+      "name": "Sanayi Çeliği"
+     },
+     {
+      "id": "hazard-industrial",
+      "name": "Ağır Pres Sarı"
+     },
+     {
+      "id": "brushed-titanium",
+      "name": "Fırçalı Titanyum"
+     },
+     {
+      "id": "cast-iron",
+      "name": "Dökme Demir"
+     },
+     {
+      "id": "chrome",
+      "name": "Ayna Krom"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "copper",
+      "name": "Dövme Bakır"
+     },
+     {
+      "id": "crimson-press",
+      "name": "Fabrika Kırmızısı"
+     },
+     {
+      "id": "neon-cyan",
+      "name": "Neon Plazma"
+     },
+     {
+      "id": "granite",
+      "name": "Granit"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "wood",
+      "name": "Masif Ahşap"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak 3D"
+     },
+     {
+      "id": "chrome-bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Küre"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon",
+      "name": "Neon Çekirdek"
+     },
+     {
+      "id": "matte",
+      "name": "Mat Seramik"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "spectrum",
+      "name": "Spektrum"
+     },
+     {
+      "id": "magma",
+      "name": "Magma"
+     },
+     {
+      "id": "cyber",
+      "name": "Siber Neon"
+     },
+     {
+      "id": "acid",
+      "name": "Asit Yeşil"
+     },
+     {
+      "id": "sapphire",
+      "name": "Safir"
+     },
+     {
+      "id": "gold-steel",
+      "name": "Altın & Çelik"
+     },
+     {
+      "id": "hazard",
+      "name": "Sanayi İkaz"
+     },
+     {
+      "id": "candy",
+      "name": "Şeker"
+     },
+     {
+      "id": "pastel",
+      "name": "Pastel"
+     },
+     {
+      "id": "monochrome",
+      "name": "Monokrom"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "sparks",
+      "name": "Kıvılcım"
+     },
+     {
+      "id": "shards",
+      "name": "Çelik Parça"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "steam",
+      "name": "Buhar"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "rings",
+      "name": "Halkalar"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "workshop-grid",
+      "name": "Atölye Izgara"
+     },
+     {
+      "id": "obsidian",
+      "name": "Koyu Stüdyo"
+     },
+     {
+      "id": "pure-black",
+      "name": "Saf Siyah (Viral)"
+     },
+     {
+      "id": "blueprint",
+      "name": "CAD Mavi Plan"
+     },
+     {
+      "id": "carbon-weave",
+      "name": "Karbon Doku"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "auto-overflow",
+      "name": "Sığmayınca Patla (Fiziksel)"
+     },
+     {
+      "id": "ball-count",
+      "name": "Top Sayısına Göre"
+     },
+     {
+      "id": "timer",
+      "name": "Süreye Göre"
+     },
+     {
+      "id": "endless",
+      "name": "Sonsuz Mod"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "id": "nexusboxlab-studio",
+  "ad": "TrdAsmr Lab S",
+  "listeler": [
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "rounded-square",
+      "name": "Yum. Kare"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "star-5",
+      "name": "5’li Yıldız"
+     },
+     {
+      "id": "star-8",
+      "name": "8’li Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Haç"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "oval-v",
+      "name": "Dikey Oval"
+     },
+     {
+      "id": "oval-h",
+      "name": "Yatay Oval"
+     },
+     {
+      "id": "shield",
+      "name": "Kalkan"
+     },
+     {
+      "id": "gear",
+      "name": "Dişli"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "silo",
+      "name": "Silo"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "signature-steel",
+      "name": "CNC Çelik"
+     },
+     {
+      "id": "cat-hazard",
+      "name": "CAT Sarı"
+     },
+     {
+      "id": "forged-iron",
+      "name": "Dövme Demir"
+     },
+     {
+      "id": "carbon-fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "brushed-chrome",
+      "name": "Fırçalı Krom"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum"
+     },
+     {
+      "id": "copper",
+      "name": "Bakır"
+     },
+     {
+      "id": "gold",
+      "name": "Altın Döküm"
+     },
+     {
+      "id": "military-olive",
+      "name": "Askeri Haki"
+     },
+     {
+      "id": "granite",
+      "name": "Granit"
+     },
+     {
+      "id": "wood",
+      "name": "Meşe Ahşap"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "magma",
+      "name": "Magma"
+     },
+     {
+      "id": "frost",
+      "name": "Buzul"
+     },
+     {
+      "id": "porcelain",
+      "name": "Porselen"
+     },
+     {
+      "id": "holo",
+      "name": "Hologram"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "steel-bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "matte",
+      "name": "Mat"
+     },
+     {
+      "id": "gold-orb",
+      "name": "Altın Küre"
+     },
+     {
+      "id": "rubber",
+      "name": "Kauçuk"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "rainbow",
+      "name": "Gökkuşağı"
+     },
+     {
+      "id": "cyber-neon",
+      "name": "Siber Neon"
+     },
+     {
+      "id": "industrial",
+      "name": "Sanayi"
+     },
+     {
+      "id": "lava",
+      "name": "Lav & Kor"
+     },
+     {
+      "id": "ocean",
+      "name": "Okyanus"
+     },
+     {
+      "id": "pastel",
+      "name": "Pastel"
+     },
+     {
+      "id": "emerald",
+      "name": "Zümrüt"
+     },
+     {
+      "id": "gold-noir",
+      "name": "Altın & Siyah"
+     },
+     {
+      "id": "chrome",
+      "name": "Krom Bilye"
+     },
+     {
+      "id": "custom",
+      "name": "Özel Renk"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "items": [
+     {
+      "id": "industrial-mix",
+      "name": "Sanayi Kıvılcım+"
+     },
+     {
+      "id": "sparks",
+      "name": "Kaynak Kıvılcımı"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "steam",
+      "name": "Buhar / Duman"
+     },
+     {
+      "id": "glass-shards",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "paint-splat",
+      "name": "Boya Sıçraması"
+     },
+     {
+      "id": "ring-burst",
+      "name": "Halka Patlama"
+     },
+     {
+      "id": "stars",
+      "name": "Yıldızlar"
+     },
+     {
+      "id": "pixels",
+      "name": "Pikseller"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer Işını"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar (Cork)"
+     },
+     {
+      "id": "egg",
+      "name": "Yumurta Çatlağı"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "metal",
+      "name": "Metal Çınlama"
+     },
+     {
+      "id": "bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba (Müzikal)"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal Çan"
+     },
+     {
+      "id": "bubble",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "snap",
+      "name": "Çıt (Snap)"
+     },
+     {
+      "id": "thump",
+      "name": "Ağır Tokmak"
+     },
+     {
+      "id": "drop",
+      "name": "Su Damlası"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer"
+     },
+     {
+      "id": "blip",
+      "name": "Elektronik Blip"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "bolted-steel",
+      "name": "Cıvatalı Çelik"
+     },
+     {
+      "id": "hazard-armor",
+      "name": "Zırhlı Sarı"
+     },
+     {
+      "id": "concrete-steel",
+      "name": "Beton & Çelik"
+     },
+     {
+      "id": "glass-tank",
+      "name": "Basınçlı Cam"
+     },
+     {
+      "id": "neon-frame",
+      "name": "Neon Çerçeve"
+     },
+     {
+      "id": "carbon-ring",
+      "name": "Karbon Halka"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "factory-workshop",
+      "name": "Fabrika Atölyesi"
+     },
+     {
+      "id": "dark-studio",
+      "name": "Koyu Stüdyo"
+     },
+     {
+      "id": "pure-black",
+      "name": "Saf Siyah (Viral)"
+     },
+     {
+      "id": "blueprint",
+      "name": "Teknik blueprint"
+     },
+     {
+      "id": "concrete",
+      "name": "Dökme Beton"
+     },
+     {
+      "id": "neon-grid",
+      "name": "Neon Izgara"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "hydraulic-classic",
+      "name": "400T TrdAsmr C-Press"
+     },
+     {
+      "id": "spinning-hooks-viral",
+      "name": "Spinning Hooks (45M Viral)"
+     },
+     {
+      "id": "cat-big-press",
+      "name": "850T CAT Dev Pres"
+     },
+     {
+      "id": "revolver-turbo",
+      "name": "Revolver Hızlanma"
+     },
+     {
+      "id": "quad-diamond",
+      "name": "Quad Smash Elmas"
+     },
+     {
+      "id": "corner-hooks-chaos",
+      "name": "Corner Hooks 4x Kaos"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "id": "nexusboxlab-pro",
+  "ad": "TrdAsmr Lab Pro",
+  "listeler": [
+   {
+    "n": 32,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     },
+     {
+      "id": "sw-hydraulic-press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "sw-gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "sw-v-twin",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "sw-stamp-mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "sw-scissors",
+      "name": "Giant Scissors"
+     },
+     {
+      "id": "sw-trip-hammer",
+      "name": "Trip Hammer"
+     },
+     {
+      "id": "sw-metronome",
+      "name": "Metronome"
+     },
+     {
+      "id": "sw-guillotine",
+      "name": "Guillotine"
+     },
+     {
+      "id": "bb-hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "bb-gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "bb-color-takeover",
+      "name": "Color Takeover"
+     },
+     {
+      "id": "bb-swing-crush",
+      "name": "Swing Crush"
+     },
+     {
+      "id": "bb-c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "bb-big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "bb-revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "bb-beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "bb-twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "bb-spinning-hooks",
+      "name": "Spinning Hooks"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "rounded-square",
+      "name": "Yum. Kare"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "star-5",
+      "name": "5’li Yıldız"
+     },
+     {
+      "id": "star-8",
+      "name": "8’li Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Haç"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "oval-v",
+      "name": "Dikey Oval"
+     },
+     {
+      "id": "oval-h",
+      "name": "Yatay Oval"
+     },
+     {
+      "id": "shield",
+      "name": "Kalkan"
+     },
+     {
+      "id": "gear",
+      "name": "Dişli"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "silo",
+      "name": "Silo"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "signature-steel",
+      "name": "CNC Çelik"
+     },
+     {
+      "id": "cat-hazard",
+      "name": "CAT Sarı"
+     },
+     {
+      "id": "forged-iron",
+      "name": "Dövme Demir"
+     },
+     {
+      "id": "carbon-fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "brushed-chrome",
+      "name": "Fırçalı Krom"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum"
+     },
+     {
+      "id": "copper",
+      "name": "Bakır"
+     },
+     {
+      "id": "gold",
+      "name": "Altın Döküm"
+     },
+     {
+      "id": "military-olive",
+      "name": "Askeri Haki"
+     },
+     {
+      "id": "granite",
+      "name": "Granit"
+     },
+     {
+      "id": "wood",
+      "name": "Meşe Ahşap"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "magma",
+      "name": "Magma"
+     },
+     {
+      "id": "frost",
+      "name": "Buzul"
+     },
+     {
+      "id": "porcelain",
+      "name": "Porselen"
+     },
+     {
+      "id": "holo",
+      "name": "Hologram"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "steel-bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "matte",
+      "name": "Mat"
+     },
+     {
+      "id": "gold-orb",
+      "name": "Altın Küre"
+     },
+     {
+      "id": "rubber",
+      "name": "Kauçuk"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "rainbow",
+      "name": "Gökkuşağı"
+     },
+     {
+      "id": "cyber-neon",
+      "name": "Siber Neon"
+     },
+     {
+      "id": "industrial",
+      "name": "Sanayi"
+     },
+     {
+      "id": "lava",
+      "name": "Lav & Kor"
+     },
+     {
+      "id": "ocean",
+      "name": "Okyanus"
+     },
+     {
+      "id": "pastel",
+      "name": "Pastel"
+     },
+     {
+      "id": "emerald",
+      "name": "Zümrüt"
+     },
+     {
+      "id": "gold-noir",
+      "name": "Altın & Siyah"
+     },
+     {
+      "id": "chrome",
+      "name": "Krom Bilye"
+     },
+     {
+      "id": "custom",
+      "name": "Özel Renk"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "items": [
+     {
+      "id": "industrial-mix",
+      "name": "Sanayi Kıvılcım+"
+     },
+     {
+      "id": "sparks",
+      "name": "Kaynak Kıvılcımı"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "steam",
+      "name": "Buhar / Duman"
+     },
+     {
+      "id": "glass-shards",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "paint-splat",
+      "name": "Boya Sıçraması"
+     },
+     {
+      "id": "ring-burst",
+      "name": "Halka Patlama"
+     },
+     {
+      "id": "stars",
+      "name": "Yıldızlar"
+     },
+     {
+      "id": "pixels",
+      "name": "Pikseller"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer Işını"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar (Cork)"
+     },
+     {
+      "id": "egg",
+      "name": "Yumurta Çatlağı"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "metal",
+      "name": "Metal Çınlama"
+     },
+     {
+      "id": "bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba (Müzikal)"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal Çan"
+     },
+     {
+      "id": "bubble",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "snap",
+      "name": "Çıt (Snap)"
+     },
+     {
+      "id": "thump",
+      "name": "Ağır Tokmak"
+     },
+     {
+      "id": "drop",
+      "name": "Su Damlası"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer"
+     },
+     {
+      "id": "blip",
+      "name": "Elektronik Blip"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "bolted-steel",
+      "name": "Cıvatalı Çelik"
+     },
+     {
+      "id": "hazard-armor",
+      "name": "Zırhlı Sarı"
+     },
+     {
+      "id": "concrete-steel",
+      "name": "Beton & Çelik"
+     },
+     {
+      "id": "glass-tank",
+      "name": "Basınçlı Cam"
+     },
+     {
+      "id": "neon-frame",
+      "name": "Neon Çerçeve"
+     },
+     {
+      "id": "carbon-ring",
+      "name": "Karbon Halka"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "factory-workshop",
+      "name": "Fabrika Atölyesi"
+     },
+     {
+      "id": "dark-studio",
+      "name": "Koyu Stüdyo"
+     },
+     {
+      "id": "pure-black",
+      "name": "Saf Siyah (Viral)"
+     },
+     {
+      "id": "blueprint",
+      "name": "Teknik blueprint"
+     },
+     {
+      "id": "concrete",
+      "name": "Dökme Beton"
+     },
+     {
+      "id": "neon-grid",
+      "name": "Neon Izgara"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "hydraulic-classic",
+      "name": "400T TrdAsmr C-Press"
+     },
+     {
+      "id": "spinning-hooks-viral",
+      "name": "Spinning Hooks (45M Viral)"
+     },
+     {
+      "id": "cat-big-press",
+      "name": "850T CAT Dev Pres"
+     },
+     {
+      "id": "revolver-turbo",
+      "name": "Revolver Hızlanma"
+     },
+     {
+      "id": "quad-diamond",
+      "name": "Quad Smash Elmas"
+     },
+     {
+      "id": "corner-hooks-chaos",
+      "name": "Corner Hooks 4x Kaos"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "dome",
+      "name": "Kubbe"
+     },
+     {
+      "id": "galaxy",
+      "name": "Galaksi"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "sphere",
+      "name": "Küre"
+     },
+     {
+      "id": "cat",
+      "name": "Kedi"
+     },
+     {
+      "id": "rocket",
+      "name": "Roket"
+     },
+     {
+      "id": "letters",
+      "name": "AK Harfleri"
+     },
+     {
+      "id": "smiley",
+      "name": "Gülen Yüz"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "trdasmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "trdasmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "SplitWorks"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmrLab"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "pulley",
+      "name": "Makara Dengesi"
+     },
+     {
+      "id": "bounces",
+      "name": "1001 Sekme"
+     },
+     {
+      "id": "collision",
+      "name": "Beton Duvar"
+     },
+     {
+      "id": "pendulum",
+      "name": "Sarkaç"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "id": "nexusboxlab-max",
+  "ad": "TrdAsmr Lab Max",
+  "listeler": [
+   {
+    "n": 23,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     },
+     {
+      "id": "sw-press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "sw-gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "sw-vtwin",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "sw-stamp-mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "sw-scissors",
+      "name": "Giant Scissors"
+     },
+     {
+      "id": "sw-trip-hammer",
+      "name": "Trip Hammer"
+     },
+     {
+      "id": "sw-metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "sw-guillotine",
+      "name": "Guillotine"
+     },
+     {
+      "id": "swing-crush",
+      "name": "Swing Crush"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "rounded-square",
+      "name": "Yum. Kare"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "star-5",
+      "name": "5’li Yıldız"
+     },
+     {
+      "id": "star-8",
+      "name": "8’li Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Haç"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "oval-v",
+      "name": "Dikey Oval"
+     },
+     {
+      "id": "oval-h",
+      "name": "Yatay Oval"
+     },
+     {
+      "id": "shield",
+      "name": "Kalkan"
+     },
+     {
+      "id": "gear",
+      "name": "Dişli"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "silo",
+      "name": "Silo"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "signature-steel",
+      "name": "CNC Çelik"
+     },
+     {
+      "id": "cat-hazard",
+      "name": "CAT Sarı"
+     },
+     {
+      "id": "forged-iron",
+      "name": "Dövme Demir"
+     },
+     {
+      "id": "carbon-fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "brushed-chrome",
+      "name": "Fırçalı Krom"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum"
+     },
+     {
+      "id": "copper",
+      "name": "Bakır"
+     },
+     {
+      "id": "gold",
+      "name": "Altın Döküm"
+     },
+     {
+      "id": "military-olive",
+      "name": "Askeri Haki"
+     },
+     {
+      "id": "granite",
+      "name": "Granit"
+     },
+     {
+      "id": "wood",
+      "name": "Meşe Ahşap"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "magma",
+      "name": "Magma"
+     },
+     {
+      "id": "frost",
+      "name": "Buzul"
+     },
+     {
+      "id": "porcelain",
+      "name": "Porselen"
+     },
+     {
+      "id": "holo",
+      "name": "Hologram"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "steel-bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "matte",
+      "name": "Mat"
+     },
+     {
+      "id": "gold-orb",
+      "name": "Altın Küre"
+     },
+     {
+      "id": "rubber",
+      "name": "Kauçuk"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal"
+     },
+     {
+      "id": "emoji",
+      "name": "Emoji (TrdAsmr)"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "rainbow",
+      "name": "Gökkuşağı"
+     },
+     {
+      "id": "cyber-neon",
+      "name": "Siber Neon"
+     },
+     {
+      "id": "industrial",
+      "name": "Sanayi"
+     },
+     {
+      "id": "lava",
+      "name": "Lav & Kor"
+     },
+     {
+      "id": "ocean",
+      "name": "Okyanus"
+     },
+     {
+      "id": "pastel",
+      "name": "Pastel"
+     },
+     {
+      "id": "emerald",
+      "name": "Zümrüt"
+     },
+     {
+      "id": "gold-noir",
+      "name": "Altın & Siyah"
+     },
+     {
+      "id": "chrome",
+      "name": "Krom Bilye"
+     },
+     {
+      "id": "custom",
+      "name": "Özel Renk"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "items": [
+     {
+      "id": "industrial-mix",
+      "name": "Sanayi Kıvılcım+"
+     },
+     {
+      "id": "sparks",
+      "name": "Kaynak Kıvılcımı"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "steam",
+      "name": "Buhar / Duman"
+     },
+     {
+      "id": "glass-shards",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "paint-splat",
+      "name": "Boya Sıçraması"
+     },
+     {
+      "id": "ring-burst",
+      "name": "Halka Patlama"
+     },
+     {
+      "id": "stars",
+      "name": "Yıldızlar"
+     },
+     {
+      "id": "pixels",
+      "name": "Pikseller"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer Işını"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar (Cork)"
+     },
+     {
+      "id": "egg",
+      "name": "Yumurta Çatlağı"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "metal",
+      "name": "Metal Çınlama"
+     },
+     {
+      "id": "bearing",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba (Müzikal)"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal Çan"
+     },
+     {
+      "id": "bubble",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "snap",
+      "name": "Çıt (Snap)"
+     },
+     {
+      "id": "thump",
+      "name": "Ağır Tokmak"
+     },
+     {
+      "id": "drop",
+      "name": "Su Damlası"
+     },
+     {
+      "id": "laser",
+      "name": "Lazer"
+     },
+     {
+      "id": "blip",
+      "name": "Elektronik Blip"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "bolted-steel",
+      "name": "Cıvatalı Çelik"
+     },
+     {
+      "id": "hazard-armor",
+      "name": "Zırhlı Sarı"
+     },
+     {
+      "id": "concrete-steel",
+      "name": "Beton & Çelik"
+     },
+     {
+      "id": "glass-tank",
+      "name": "Basınçlı Cam"
+     },
+     {
+      "id": "neon-frame",
+      "name": "Neon Çerçeve"
+     },
+     {
+      "id": "carbon-ring",
+      "name": "Karbon Halka"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "factory-workshop",
+      "name": "Fabrika Atölyesi"
+     },
+     {
+      "id": "dark-studio",
+      "name": "Koyu Stüdyo"
+     },
+     {
+      "id": "pure-black",
+      "name": "Saf Siyah (Viral)"
+     },
+     {
+      "id": "blueprint",
+      "name": "Teknik blueprint"
+     },
+     {
+      "id": "concrete",
+      "name": "Dökme Beton"
+     },
+     {
+      "id": "neon-grid",
+      "name": "Neon Izgara"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "hydraulic-classic",
+      "name": "400T TrdAsmr C-Press"
+     },
+     {
+      "id": "spinning-hooks-viral",
+      "name": "Spinning Hooks (45M Viral)"
+     },
+     {
+      "id": "cat-big-press",
+      "name": "850T CAT Dev Pres"
+     },
+     {
+      "id": "revolver-turbo",
+      "name": "Revolver Hızlanma"
+     },
+     {
+      "id": "quad-diamond",
+      "name": "Quad Smash Elmas"
+     },
+     {
+      "id": "corner-hooks-chaos",
+      "name": "Corner Hooks 4x Kaos"
+     },
+     {
+      "id": "TrdAsmr-hydraulic",
+      "name": "TrdAsmr: Hydraulic Press (seed 101)"
+     },
+     {
+      "id": "TrdAsmr-swing",
+      "name": "TrdAsmr: Swing Crush (9M+ view)"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "disc",
+      "name": "Disc"
+     },
+     {
+      "id": "cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "dome",
+      "name": "Dome"
+     },
+     {
+      "id": "galaxy",
+      "name": "Galaxy"
+     },
+     {
+      "id": "bloom",
+      "name": "Ember Bloom"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "heart",
+      "name": "❤️ Kalp"
+     },
+     {
+      "id": "rocket",
+      "name": "🚀 Roket"
+     },
+     {
+      "id": "text",
+      "name": "🔤 Baş Harf (AK)"
+     },
+     {
+      "id": "image",
+      "name": "🖼️ Kendi Resmim"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "pulley",
+      "name": "Makara Sistemi"
+     },
+     {
+      "id": "bounces",
+      "name": "1001 Sekme"
+     },
+     {
+      "id": "impact",
+      "name": "120 km/s Çarpma"
+     },
+     {
+      "id": "light",
+      "name": "Işık Sekmesi"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "id": "forge-lab",
+  "ad": "TrdAsmr Forge",
+  "listeler": [
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "hydraulic_press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "gear_crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "v_twin",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "stamp_mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "scissors",
+      "name": "Giant Pair of Scissors"
+     },
+     {
+      "id": "trip_hammer",
+      "name": "Giant Trip Hammer"
+     },
+     {
+      "id": "metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "guillotine",
+      "name": "Guillotine"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c_press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad_smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe_fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the_hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook_crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner_hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big_press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin_sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning_hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat_hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat_arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall_arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Ring"
+     },
+     {
+      "id": "hexagon",
+      "name": "Hexagon"
+     },
+     {
+      "id": "octagon",
+      "name": "Octagon"
+     },
+     {
+      "id": "square",
+      "name": "Square"
+     },
+     {
+      "id": "diamond",
+      "name": "Diamond"
+     },
+     {
+      "id": "shield",
+      "name": "Shield"
+     },
+     {
+      "id": "cross",
+      "name": "Cross"
+     },
+     {
+      "id": "star",
+      "name": "Star"
+     },
+     {
+      "id": "heart",
+      "name": "Heart"
+     },
+     {
+      "id": "triangle",
+      "name": "Triangle"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "hazard_steel",
+      "name": "İkaz Çeliği"
+     },
+     {
+      "id": "brushed_steel",
+      "name": "Fırçalanmış Çelik"
+     },
+     {
+      "id": "cast_iron",
+      "name": "Dökme Demir"
+     },
+     {
+      "id": "carbon_fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "copper_bronze",
+      "name": "Bronz / Bakır"
+     },
+     {
+      "id": "neon_titanium",
+      "name": "Neon Titanyum"
+     },
+     {
+      "id": "granite",
+      "name": "Granit Blok"
+     },
+     {
+      "id": "molten_iron",
+      "name": "Kızgın Demir"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": "glossy_candy",
+      "name": "Parlak"
+     },
+     {
+      "id": "chrome_bearing",
+      "name": "Krom Bilye"
+     },
+     {
+      "id": "glass_crystal",
+      "name": "Cam Kristal"
+     },
+     {
+      "id": "marble_stone",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon_core",
+      "name": "Neon Çekirdek"
+     },
+     {
+      "id": "hazard_orb",
+      "name": "Sanayi Topu"
+     },
+     {
+      "id": "pixel_block",
+      "name": "Piksel Küre"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "sparks",
+      "name": "Çelik Kıvılcım"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "steam",
+      "name": "Buhar & Kıvılcım"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "paint",
+      "name": "Boya Sıçraması"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma Ark"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "metallic",
+      "name": "Metalik Çınlama"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar Patlama"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Çatlama"
+     },
+     {
+      "id": "hydraulic",
+      "name": "TrdAsmr Ezme"
+     },
+     {
+      "id": "shell",
+      "name": "Kabuk Kırılma"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "factory_bay",
+      "name": "Fabrika Test Hücresi"
+     },
+     {
+      "id": "obsidian",
+      "name": "Mat Obsidyen"
+     },
+     {
+      "id": "concrete_cell",
+      "name": "Beton Bunker"
+     },
+     {
+      "id": "blueprint",
+      "name": "CNC Mavi Plan"
+     },
+     {
+      "id": "ember_forge",
+      "name": "Dökümhane Ocağı"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "items": [
+     {
+      "id": "ember_bloom",
+      "name": "Ember Bloom"
+     },
+     {
+      "id": "tide_cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "pearl_dome",
+      "name": "Pearl Dome"
+     },
+     {
+      "id": "aurora_crown",
+      "name": "Aurora Crown"
+     },
+     {
+      "id": "sunset_twist",
+      "name": "Sunset Twist"
+     },
+     {
+      "id": "prism_spiral",
+      "name": "Prism Spiral"
+     },
+     {
+      "id": "supernova",
+      "name": "Supernova"
+     },
+     {
+      "id": "night_galaxy",
+      "name": "Night Galaxy"
+     },
+     {
+      "id": "neon_hive",
+      "name": "Neon Hive"
+     },
+     {
+      "id": "scope",
+      "name": "Scope"
+     },
+     {
+      "id": "chladni",
+      "name": "Chladni"
+     },
+     {
+      "id": "balance",
+      "name": "Balance"
+     },
+     {
+      "id": "star_anise",
+      "name": "Star Anise"
+     },
+     {
+      "id": "flower_of_life",
+      "name": "Flower of Life"
+     },
+     {
+      "id": "compass",
+      "name": "Compass"
+     },
+     {
+      "id": "drumhead",
+      "name": "Drumhead"
+     },
+     {
+      "id": "swell",
+      "name": "Swell"
+     },
+     {
+      "id": "moire",
+      "name": "Moiré"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cat",
+      "name": "Kedi"
+     },
+     {
+      "id": "rocket",
+      "name": "Roket"
+     },
+     {
+      "id": "ak",
+      "name": "AK Harfler"
+     },
+     {
+      "id": "crescent",
+      "name": "Ay-Yıldız"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "tree",
+      "name": "Pixel Ağaç"
+     },
+     {
+      "id": "custom_text",
+      "name": "Özel Yazı"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "id": "forge-lab-nexus",
+  "ad": "TrdAsmr Forge N",
+  "listeler": [
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-and-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "hydraulic-press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "v-twin-engine",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "stamp-mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "giant-scissors",
+      "name": "Giant Scissors"
+     },
+     {
+      "id": "trip-hammer",
+      "name": "Trip Hammer"
+     },
+     {
+      "id": "giant-metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "guillotine",
+      "name": "Guillotine"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "rounded-square",
+      "name": "Yuvarlatılmış"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "pentagon",
+      "name": "Beşgen"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     },
+     {
+      "id": "star-5",
+      "name": "5 Yıldız"
+     },
+     {
+      "id": "star-6",
+      "name": "6 Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Artı"
+     },
+     {
+      "id": "capsule",
+      "name": "Kapsül"
+     },
+     {
+      "id": "shield",
+      "name": "Kalkan"
+     },
+     {
+      "id": "gear-ring",
+      "name": "Dişli Halka"
+     },
+     {
+      "id": "clover",
+      "name": "Yonca"
+     },
+     {
+      "id": "oval",
+      "name": "Oval"
+     },
+     {
+      "id": "trapezoid",
+      "name": "Yamuk"
+     },
+     {
+      "id": "arch",
+      "name": "Kemer"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "chrome",
+      "name": "Çelik Bilye"
+     },
+     {
+      "id": "candy",
+      "name": "Şeker"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon"
+     },
+     {
+      "id": "brass",
+      "name": "Pirinç"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     },
+     {
+      "id": "ceramic",
+      "name": "Seramik"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "custom",
+      "name": "Özel Foto"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "items": [
+     {
+      "id": "industrial-steel",
+      "name": "Fırçalı Çelik"
+     },
+     {
+      "id": "hazard-yellow",
+      "name": "Sanayi Sarısı"
+     },
+     {
+      "id": "cast-iron",
+      "name": "Dökme Demir"
+     },
+     {
+      "id": "hydraulic-chrome",
+      "name": "TrdAsmr Krom"
+     },
+     {
+      "id": "carbon-fiber",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum"
+     },
+     {
+      "id": "copper-bronze",
+      "name": "Bakır & Bronz"
+     },
+     {
+      "id": "crimson-anodized",
+      "name": "Ağır Kırmızı"
+     },
+     {
+      "id": "cobalt-machined",
+      "name": "Kobalt Mavi"
+     },
+     {
+      "id": "granite",
+      "name": "Granit"
+     },
+     {
+      "id": "wood-oak",
+      "name": "Meşe Ahşap"
+     },
+     {
+      "id": "neon-cyber",
+      "name": "Neon Siber"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "mixed",
+      "name": "Kıvılcım + Şok"
+     },
+     {
+      "id": "sparks",
+      "name": "Kaynak Kıvılcımı"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "shards",
+      "name": "Metal Parça"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "steam",
+      "name": "Buhar Püskürme"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "electric",
+      "name": "Elektrik Arkı"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar Patırtısı"
+     },
+     {
+      "id": "metal",
+      "name": "Çelik Çınlama"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Kırığı"
+     },
+     {
+      "id": "egg",
+      "name": "Kabuk Çatlağı"
+     },
+     {
+      "id": "rubber",
+      "name": "Kauçuk Şakırtı"
+     },
+     {
+      "id": "wood",
+      "name": "Ahşap Tık"
+     },
+     {
+      "id": "bubble",
+      "name": "Su Kabarcığı"
+     },
+     {
+      "id": "hydraulic",
+      "name": "TrdAsmr Tıslama"
+     },
+     {
+      "id": "anvil",
+      "name": "Örs Darbesi"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "tide-cone",
+      "name": "02 Tide Cone"
+     },
+     {
+      "id": "ember-bloom",
+      "name": "01 Ember Bloom"
+     },
+     {
+      "id": "spiral-galaxy",
+      "name": "03 Spiral Galaxy"
+     },
+     {
+      "id": "pulse-dome",
+      "name": "04 Pulse Dome"
+     },
+     {
+      "id": "helix-ring",
+      "name": "05 Helix Ring"
+     },
+     {
+      "id": "ripple-disc",
+      "name": "06 Ripple Disc"
+     },
+     {
+      "id": "cross-wave",
+      "name": "07 Cross Wave"
+     },
+     {
+      "id": "vortex-crown",
+      "name": "08 Vortex Crown"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "pentatonic",
+      "name": "Pentatonik"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal Harp"
+     },
+     {
+      "id": "lydian",
+      "name": "Lidyen"
+     },
+     {
+      "id": "minor",
+      "name": "Minör Atmosfer"
+     },
+     {
+      "id": "bell",
+      "name": "Çelik Çan"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cat",
+      "name": "Kedi"
+     },
+     {
+      "id": "rocket",
+      "name": "Roket"
+     },
+     {
+      "id": "star",
+      "name": "Yıldız"
+     },
+     {
+      "id": "bolt",
+      "name": "Yıldırım"
+     },
+     {
+      "id": "tree",
+      "name": "Çam Ağacı"
+     },
+     {
+      "id": "initials",
+      "name": "Baş Harf (AK)"
+     },
+     {
+      "id": "upload",
+      "name": "Foto Yükle"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "factory-dark",
+      "name": "Fabrika"
+     },
+     {
+      "id": "obsidian",
+      "name": "Obsidyen"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon"
+     },
+     {
+      "id": "concrete",
+      "name": "Beton"
+     },
+     {
+      "id": "blueprint",
+      "name": "blueprint"
+     },
+     {
+      "id": "studio-light",
+      "name": "Açık Stüdyo"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "machine",
+      "name": "Makine (14)"
+     },
+     {
+      "id": "physics",
+      "name": "Top & Fizik"
+     },
+     {
+      "id": "arena",
+      "name": "Arena & Stil"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "physics",
+      "name": "Fiziksel"
+     },
+     {
+      "id": "count",
+      "name": "Top Sayısı"
+     },
+     {
+      "id": "time",
+      "name": "Süre"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "machine",
+      "name": "Makine (8)"
+     },
+     {
+      "id": "seed",
+      "name": "Take & Seed"
+     },
+     {
+      "id": "style",
+      "name": "Stil & Fizik"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": "trdasmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "TrdAsmr",
+      "name": "TrdAsmr"
+     },
+     {
+      "id": "trdasmr",
+      "name": "TrdAsmr"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "id": "forge-lab-triple",
+  "ad": "TrdAsmr Forge T",
+  "listeler": [
+   {
+    "n": 14,
+    "items": [
+     {
+      "id": "c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall-arms",
+      "name": "Wall Arms"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "hydraulic-press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "v-twin",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "stamp-mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "giant-scissors",
+      "name": "Giant Pair of Scissors"
+     },
+     {
+      "id": "trip-hammer",
+      "name": "Giant Trip Hammer"
+     },
+     {
+      "id": "giant-metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "guillotine",
+      "name": "Guillotine"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Klasik Halka"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "square",
+      "name": "Kare Kasa"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "star",
+      "name": "Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Artı Kasa"
+     },
+     {
+      "id": "pill",
+      "name": "Kapsül"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "industrial-steel",
+      "name": "Fırçalı Çelik"
+     },
+     {
+      "id": "hazard-forge",
+      "name": "Şantiye Sarı"
+     },
+     {
+      "id": "dark-carbon",
+      "name": "Koyu Karbon"
+     },
+     {
+      "id": "titanium",
+      "name": "Titanyum"
+     },
+     {
+      "id": "brass-foundry",
+      "name": "Döküm Pirinç"
+     },
+     {
+      "id": "neon-forge",
+      "name": "Siber Çelik"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "chrome",
+      "name": "Krom"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "custom-image",
+      "name": "Görsel"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "sparks",
+      "name": "Kıvılcım"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalga"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "embers",
+      "name": "Köz"
+     },
+     {
+      "id": "plasma",
+      "name": "Plazma"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "items": [
+     {
+      "id": "hydraulic-pop",
+      "name": "TrdAsmr Pop"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar Pop"
+     },
+     {
+      "id": "metallic",
+      "name": "Metalik"
+     },
+     {
+      "id": "glass",
+      "name": "Cam"
+     },
+     {
+      "id": "bubble",
+      "name": "Baloncuk"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "sw-hydraulic",
+      "name": "1 Top vs TrdAsmr Pres"
+     },
+     {
+      "id": "sw-gear",
+      "name": "Çift Dişli Öğütücü"
+     },
+     {
+      "id": "sw-vtwin",
+      "name": "V-Twin Motor Bloğu"
+     },
+     {
+      "id": "nbl-cpress",
+      "name": "C-Press · Kare Kasa"
+     },
+     {
+      "id": "nbl-quad",
+      "name": "Quad Smash · Altıgen"
+     },
+     {
+      "id": "nbl-revolver",
+      "name": "Revolver Rotor · Yıldız"
+     },
+     {
+      "id": "trdasmr-tide",
+      "name": "Tide Cone · 1.600 Bilye"
+     },
+     {
+      "id": "trdasmr-pixel",
+      "name": "Pixel Me · 1.024 Kalp"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "tide-cone",
+      "name": "01 · Tide Cone"
+     },
+     {
+      "id": "ember-bloom",
+      "name": "02 · Ember Bloom"
+     },
+     {
+      "id": "galaxy-spiral",
+      "name": "03 · Galaxy Spiral"
+     },
+     {
+      "id": "ripple-dome",
+      "name": "04 · Ripple Dome"
+     },
+     {
+      "id": "twin-vortex",
+      "name": "05 · Twin Vortex"
+     },
+     {
+      "id": "wave-disc",
+      "name": "06 · Wave Disc"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "heart",
+      "name": "♥ Kalp"
+     },
+     {
+      "id": "cat",
+      "name": "🐱 Kedi"
+     },
+     {
+      "id": "rocket",
+      "name": "🚀 Roket"
+     },
+     {
+      "id": "star",
+      "name": "★ Yıldız"
+     },
+     {
+      "id": "tr",
+      "name": "🇹🇷 Ay Yıldız"
+     },
+     {
+      "id": "ak",
+      "name": "AB Baş Harf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 11,
+  "id": "nexus-industrial",
+  "ad": "TrdAsmr Press",
+  "listeler": [
+   {
+    "n": 31,
+    "items": [
+     {
+      "id": "c_press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad_smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe_and_fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the_hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook_crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner_hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big_press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin_sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning_hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat_hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat_arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall_arms",
+      "name": "Wall Arms"
+     },
+     {
+      "id": "sw_hydraulic_press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "sw_gear_crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "sw_v_twin_engine",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "sw_stamp_mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "sw_giant_scissors",
+      "name": "Giant Pair of Scissors"
+     },
+     {
+      "id": "sw_trip_hammer",
+      "name": "Giant Trip Hammer"
+     },
+     {
+      "id": "sw_metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "sw_guillotine",
+      "name": "Guillotine"
+     },
+     {
+      "id": "bb_swing_crush",
+      "name": "Swing Crush"
+     },
+     {
+      "id": "bb_hook_crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "bb_color_takeover",
+      "name": "Color Takeover"
+     },
+     {
+      "id": "bb_ring_doubler",
+      "name": "Ring Doubler"
+     },
+     {
+      "id": "bb_gear_crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "bb_growing_ball",
+      "name": "Growing Ball"
+     },
+     {
+      "id": "bb_piston_squeeze",
+      "name": "Piston Squeeze"
+     },
+     {
+      "id": "bb_wall_press",
+      "name": "Wall Press"
+     },
+     {
+      "id": "bb_spinning_blades",
+      "name": "Spinning Blades"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": null,
+      "name": "Crimson"
+     },
+     {
+      "id": null,
+      "name": "Cobalt"
+     },
+     {
+      "id": null,
+      "name": "Amber"
+     },
+     {
+      "id": null,
+      "name": "Emerald"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "items": [
+     {
+      "id": "ember_bloom",
+      "name": "Ember Bloom"
+     },
+     {
+      "id": "tide_cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "pearl_dome",
+      "name": "Pearl Dome"
+     },
+     {
+      "id": "aurora_crown",
+      "name": "Aurora Crown"
+     },
+     {
+      "id": "sunset_twist",
+      "name": "Sunset Twist"
+     },
+     {
+      "id": "prism_spiral",
+      "name": "Prism Spiral"
+     },
+     {
+      "id": "supernova",
+      "name": "Supernova"
+     },
+     {
+      "id": "night_galaxy",
+      "name": "Night Galaxy"
+     },
+     {
+      "id": "neon_hive",
+      "name": "Neon Hive"
+     },
+     {
+      "id": "chladni",
+      "name": "Chladni Plate"
+     },
+     {
+      "id": "lissajous",
+      "name": "Lissajous Scope"
+     },
+     {
+      "id": "flower_of_life",
+      "name": "Flower of Life"
+     },
+     {
+      "id": "drumhead",
+      "name": "Drumhead"
+     },
+     {
+      "id": "compass",
+      "name": "Compass"
+     },
+     {
+      "id": "moire",
+      "name": "Moiré"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 12,
+  "id": "nexus-industrial-2",
+  "ad": "TrdAsmr Press 2",
+  "listeler": [
+   {
+    "n": 31,
+    "items": [
+     {
+      "id": "c_press",
+      "name": "C-Press"
+     },
+     {
+      "id": "quad_smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "pipe_and_fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "the_hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "hook_crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "corner_hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "big_press",
+      "name": "Big Press"
+     },
+     {
+      "id": "twin_sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "spinning_hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "beat_hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "beat_arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "wall_arms",
+      "name": "Wall Arms"
+     },
+     {
+      "id": "sw_hydraulic_press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "sw_gear_crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "sw_v_twin_engine",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "sw_stamp_mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "sw_giant_scissors",
+      "name": "Giant Pair of Scissors"
+     },
+     {
+      "id": "sw_trip_hammer",
+      "name": "Giant Trip Hammer"
+     },
+     {
+      "id": "sw_metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "sw_guillotine",
+      "name": "Guillotine"
+     },
+     {
+      "id": "bb_swing_crush",
+      "name": "Swing Crush"
+     },
+     {
+      "id": "bb_hook_crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "bb_color_takeover",
+      "name": "Color Takeover"
+     },
+     {
+      "id": "bb_ring_doubler",
+      "name": "Ring Doubler"
+     },
+     {
+      "id": "bb_gear_crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "bb_growing_ball",
+      "name": "Growing Ball"
+     },
+     {
+      "id": "bb_piston_squeeze",
+      "name": "Piston Squeeze"
+     },
+     {
+      "id": "bb_wall_press",
+      "name": "Wall Press"
+     },
+     {
+      "id": "bb_spinning_blades",
+      "name": "Spinning Blades"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": null,
+      "name": "Crimson"
+     },
+     {
+      "id": null,
+      "name": "Cobalt"
+     },
+     {
+      "id": null,
+      "name": "Amber"
+     },
+     {
+      "id": null,
+      "name": "Emerald"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "items": [
+     {
+      "id": "ember_bloom",
+      "name": "Ember Bloom"
+     },
+     {
+      "id": "tide_cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "pearl_dome",
+      "name": "Pearl Dome"
+     },
+     {
+      "id": "aurora_crown",
+      "name": "Aurora Crown"
+     },
+     {
+      "id": "sunset_twist",
+      "name": "Sunset Twist"
+     },
+     {
+      "id": "prism_spiral",
+      "name": "Prism Spiral"
+     },
+     {
+      "id": "supernova",
+      "name": "Supernova"
+     },
+     {
+      "id": "night_galaxy",
+      "name": "Night Galaxy"
+     },
+     {
+      "id": "neon_hive",
+      "name": "Neon Hive"
+     },
+     {
+      "id": "chladni",
+      "name": "Chladni Plate"
+     },
+     {
+      "id": "lissajous",
+      "name": "Lissajous Scope"
+     },
+     {
+      "id": "flower_of_life",
+      "name": "Flower of Life"
+     },
+     {
+      "id": "drumhead",
+      "name": "Drumhead"
+     },
+     {
+      "id": "compass",
+      "name": "Compass"
+     },
+     {
+      "id": "moire",
+      "name": "Moiré"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 13,
+  "id": "makine-lab",
+  "ad": "TrdAsmr Mashine",
+  "listeler": [
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": null,
+      "name": "Dolunca Patlat"
+     },
+     {
+      "id": null,
+      "name": "Top Sayısında"
+     },
+     {
+      "id": null,
+      "name": "Sürede"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "items": [
+     {
+      "id": null,
+      "name": "Klasik 400T TrdAsmr Pres"
+     },
+     {
+      "id": null,
+      "name": "Neon 6’lı Revolver"
+     },
+     {
+      "id": null,
+      "name": "Altın Giyotin"
+     },
+     {
+      "id": null,
+      "name": "Kristal Dişli Kırıcı"
+     },
+     {
+      "id": null,
+      "name": "Lav 4-Yönlü Pres"
+     },
+     {
+      "id": null,
+      "name": "İkaz Şeritli Dev Makas"
+     },
+     {
+      "id": null,
+      "name": "Karbon Tokmak Değirmeni"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": null,
+      "name": "Instagram"
+     },
+     {
+      "id": null,
+      "name": "TikTok"
+     },
+     {
+      "id": null,
+      "name": "Facebook"
+     },
+     {
+      "id": null,
+      "name": "YouTube Shorts"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "items": [
+     {
+      "id": null,
+      "name": "Engine Lite"
+     },
+     {
+      "id": null,
+      "name": "Pixel Me"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": null,
+      "name": "🐱 Kedi"
+     },
+     {
+      "id": null,
+      "name": "❤️ Kalp"
+     },
+     {
+      "id": null,
+      "name": "🚀 Roket"
+     },
+     {
+      "id": null,
+      "name": "AK · Harfler"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": null,
+      "name": "Palanga: 1 kg vs 10 kg"
+     },
+     {
+      "id": null,
+      "name": "1001 Sekme"
+     },
+     {
+      "id": null,
+      "name": "120 km/s Çarpışma"
+     },
+     {
+      "id": null,
+      "name": "Ayna Odası Lazer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 14,
+  "id": "simforge",
+  "ad": "TrdAsmr Forge X",
+  "listeler": [
+   {
+    "n": 38,
+    "items": [
+     {
+      "id": "nx-c-press",
+      "name": "C-Press"
+     },
+     {
+      "id": "nx-quad-smash",
+      "name": "Quad Smash"
+     },
+     {
+      "id": "nx-pipe-fork",
+      "name": "Pipe & Fork"
+     },
+     {
+      "id": "nx-revolver",
+      "name": "Revolver"
+     },
+     {
+      "id": "nx-chevrons",
+      "name": "Chevrons"
+     },
+     {
+      "id": "nx-the-hawk",
+      "name": "The Hawk"
+     },
+     {
+      "id": "nx-hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "nx-corner-hooks",
+      "name": "Corner Hooks"
+     },
+     {
+      "id": "nx-big-press",
+      "name": "Big Press"
+     },
+     {
+      "id": "nx-twin-sticks",
+      "name": "Twin Sticks"
+     },
+     {
+      "id": "nx-spinning-hooks",
+      "name": "Spinning Hooks"
+     },
+     {
+      "id": "nx-beat-hooks",
+      "name": "Beat Hooks"
+     },
+     {
+      "id": "nx-beat-arms",
+      "name": "Beat Arms"
+     },
+     {
+      "id": "nx-wall-arms",
+      "name": "Wall Arms"
+     },
+     {
+      "id": "trdasmr-engine-lite",
+      "name": "Engine Lite"
+     },
+     {
+      "id": "trdasmr-pixel-me",
+      "name": "Pixel Me · 1.024"
+     },
+     {
+      "id": "sw-hydraulic-press",
+      "name": "Hydraulic Press"
+     },
+     {
+      "id": "sw-gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "sw-v-twin",
+      "name": "V-Twin Engine"
+     },
+     {
+      "id": "sw-stamp-mill",
+      "name": "Stamp Mill"
+     },
+     {
+      "id": "sw-scissors",
+      "name": "Giant Pair of Scissors"
+     },
+     {
+      "id": "sw-trip-hammer",
+      "name": "Giant Trip Hammer"
+     },
+     {
+      "id": "sw-metronome",
+      "name": "Giant Metronome"
+     },
+     {
+      "id": "sw-guillotine",
+      "name": "Guillotine"
+     },
+     {
+      "id": "bb-swing-crush",
+      "name": "Swing Crush"
+     },
+     {
+      "id": "bb-hook-crush",
+      "name": "Hook Crush"
+     },
+     {
+      "id": "bb-color-takeover",
+      "name": "Color Takeover"
+     },
+     {
+      "id": "bb-ring-doubler",
+      "name": "Ring Doubler"
+     },
+     {
+      "id": "bb-gear-crusher",
+      "name": "Gear Crusher"
+     },
+     {
+      "id": "bb-growing-ball",
+      "name": "Growing Ball"
+     },
+     {
+      "id": "bb-piston-squeeze",
+      "name": "Piston Squeeze"
+     },
+     {
+      "id": "bb-wall-press",
+      "name": "Wall Press"
+     },
+     {
+      "id": "bb-spinning-blades",
+      "name": "Spinning Blades"
+     },
+     {
+      "id": "sl-pulley",
+      "name": "1 kg vs 10 kg Palanga"
+     },
+     {
+      "id": "sl-balance",
+      "name": "Tork & Ağırlık Dengesi"
+     },
+     {
+      "id": "sl-bounces",
+      "name": "1.000 Sekme Kaos Odası"
+     },
+     {
+      "id": "sl-impact",
+      "name": "120 km/h Beton Çarpışma"
+     },
+     {
+      "id": "sl-galileo",
+      "name": "Galilei Top Zinciri"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "candy",
+      "name": "Candy Viral"
+     },
+     {
+      "id": "industrial",
+      "name": "Sanayi Çelik"
+     },
+     {
+      "id": "ember",
+      "name": "Ember Kor"
+     },
+     {
+      "id": "cyber",
+      "name": "Neon Siber"
+     },
+     {
+      "id": "ocean",
+      "name": "Tide Okyanus"
+     },
+     {
+      "id": "goldsteel",
+      "name": "Pirinç & Krom"
+     },
+     {
+      "id": "forest",
+      "name": "Zümrüt Asit"
+     },
+     {
+      "id": "crimson",
+      "name": "Kızıl Alaşım"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "items": [
+     {
+      "id": "ring",
+      "name": "Halka"
+     },
+     {
+      "id": "square",
+      "name": "Kare"
+     },
+     {
+      "id": "hexagon",
+      "name": "Altıgen"
+     },
+     {
+      "id": "octagon",
+      "name": "Sekizgen"
+     },
+     {
+      "id": "stadium",
+      "name": "Stadyum"
+     },
+     {
+      "id": "diamond",
+      "name": "Elmas"
+     },
+     {
+      "id": "star",
+      "name": "Yıldız"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "cross",
+      "name": "Artı / Haç"
+     },
+     {
+      "id": "triangle",
+      "name": "Üçgen"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "items": [
+     {
+      "id": "steel",
+      "name": "Fırçalı Çelik"
+     },
+     {
+      "id": "hazard",
+      "name": "Şantiye Sarı"
+     },
+     {
+      "id": "iron",
+      "name": "Dökme Demir"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon Fiber"
+     },
+     {
+      "id": "copper",
+      "name": "Pirinç / Bakır"
+     },
+     {
+      "id": "granite",
+      "name": "Granit"
+     },
+     {
+      "id": "crystal",
+      "name": "Kristal Buz"
+     },
+     {
+      "id": "neon",
+      "name": "Neon Çerçeve"
+     },
+     {
+      "id": "wood",
+      "name": "Meşe Ahşap"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "items": [
+     {
+      "id": "glossy",
+      "name": "Parlak"
+     },
+     {
+      "id": "steel",
+      "name": "Rulman Çelik"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Bilye"
+     },
+     {
+      "id": "marble",
+      "name": "Mermer"
+     },
+     {
+      "id": "neon",
+      "name": "Neon"
+     },
+     {
+      "id": "pixel",
+      "name": "Piksel"
+     },
+     {
+      "id": "flat",
+      "name": "Mat"
+     },
+     {
+      "id": "emoji",
+      "name": "Emoji"
+     },
+     {
+      "id": "image",
+      "name": "Özel Görsel"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "mixed",
+      "name": "Kıvılcım + Şok"
+     },
+     {
+      "id": "sparks",
+      "name": "Metal Kıvılcım"
+     },
+     {
+      "id": "shockwave",
+      "name": "Şok Dalgası"
+     },
+     {
+      "id": "confetti",
+      "name": "Konfeti"
+     },
+     {
+      "id": "bubbles",
+      "name": "Baloncuk"
+     },
+     {
+      "id": "smoke",
+      "name": "Buhar / Yağ Sisi"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "items": [
+     {
+      "id": "pop",
+      "name": "Klasik Pop"
+     },
+     {
+      "id": "bearing",
+      "name": "Çelik Rulman"
+     },
+     {
+      "id": "cork",
+      "name": "Mantar Patlama"
+     },
+     {
+      "id": "glass",
+      "name": "Cam Tınlaması"
+     },
+     {
+      "id": "egg",
+      "name": "Kabuk Çatlağı"
+     },
+     {
+      "id": "bubble",
+      "name": "Su Baloncuğu"
+     },
+     {
+      "id": "hydraulic",
+      "name": "TrdAsmr Vuruş"
+     },
+     {
+      "id": "marimba",
+      "name": "Marimba Nota"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "workshop",
+      "name": "Test Odası"
+     },
+     {
+      "id": "obsidian",
+      "name": "Saf Siyah"
+     },
+     {
+      "id": "steelplate",
+      "name": "Çelik Plaka"
+     },
+     {
+      "id": "blueprint",
+      "name": "Teknik Çizim"
+     },
+     {
+      "id": "carbon",
+      "name": "Karbon Izgara"
+     },
+     {
+      "id": "amberdark",
+      "name": "Fırın Işığı"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "items": [
+     {
+      "id": "bloom",
+      "name": "Ember Bloom"
+     },
+     {
+      "id": "cone",
+      "name": "Tide Cone"
+     },
+     {
+      "id": "dome",
+      "name": "Dome Wave"
+     },
+     {
+      "id": "galaxy",
+      "name": "Galaxy Spiral"
+     },
+     {
+      "id": "ripple",
+      "name": "Ripple Matrix"
+     },
+     {
+      "id": "vortex",
+      "name": "Crown Vortex"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "pentatonic",
+      "name": "Pentatonik"
+     },
+     {
+      "id": "major",
+      "name": "Majör"
+     },
+     {
+      "id": "minor",
+      "name": "Minör"
+     },
+     {
+      "id": "lydian",
+      "name": "Lydian"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": "cat",
+      "name": "Kedi"
+     },
+     {
+      "id": "heart",
+      "name": "Kalp"
+     },
+     {
+      "id": "rocket",
+      "name": "Roket"
+     },
+     {
+      "id": "initials",
+      "name": "Harf / Logo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "no": 15,
+  "id": "physics-machine-lab",
+  "ad": "TrdAsmr Mashine X",
+  "listeler": [
+   {
+    "n": 3,
+    "items": [
+     {
+      "id": null,
+      "name": "When full"
+     },
+     {
+      "id": null,
+      "name": "At ball count"
+     },
+     {
+      "id": null,
+      "name": "At time"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "items": [
+     {
+      "id": null,
+      "name": "Engine Lite"
+     },
+     {
+      "id": null,
+      "name": "Pixel Me"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "items": [
+     {
+      "id": null,
+      "name": "🐱 Cat"
+     },
+     {
+      "id": null,
+      "name": "❤️ Heart"
+     },
+     {
+      "id": null,
+      "name": "🚀 Rocket"
+     },
+     {
+      "id": null,
+      "name": "Aa Initials"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "items": [
+     {
+      "id": null,
+      "name": "⚙️ Pulley: 1 kg vs 10 kg"
+     },
+     {
+      "id": null,
+      "name": "🏀 1001 bounces"
+     }
+    ]
+   }
+  ]
+ }
+]

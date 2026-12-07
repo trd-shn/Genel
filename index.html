@@ -49,6 +49,30 @@
   #editBar button.acc{border-color:rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:#7ef0ff}
   #editBar button.del{border-color:rgba(255,90,90,.6);background:rgba(255,90,90,.14);color:#ff9b9b}
   #editBar {max-height:52vh;overflow:auto}
+  #mapPanel{position:fixed;left:0;right:0;bottom:0;z-index:64;display:none;flex-direction:column;
+    max-height:76vh;background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;
+    box-shadow:0 -14px 40px rgba(0,0,0,.6);color:#ececf5}
+  #mapPanel.on{display:flex}
+  #mapPanel .mh{display:flex;align-items:center;gap:6px;padding:10px 12px 8px;
+    font:800 11.5px ui-sans-serif;color:#9a9ab2;border-bottom:1px solid #15151e}
+  #mapPanel .mh button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
+    border-radius:8px;padding:7px 10px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
+  #mapPanel .find{padding:8px 12px 0}
+  #mapPanel .find input{width:100%;background:#12121a;border:1px solid #26263a;color:#ececf5;
+    border-radius:9px;padding:9px 11px;font:600 12px inherit;font-family:inherit}
+  #mapPanel .mb{overflow:auto;padding:8px 12px 18px;min-height:0}
+  #mapPanel h5{margin:10px 0 4px;font:800 10px ui-sans-serif;color:#5f5f78;letter-spacing:.06em}
+  #mapPanel .it{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid #14141d;
+    font:600 11.5px inherit;font-family:inherit;color:#d8d8e6}
+  #mapPanel .it b{color:#ff8a3d;font:800 10px ui-monospace,monospace;min-width:26px}
+  #mapPanel .it span{flex:1}
+  #mapPanel .it button{border:1px solid #2a2a3a;background:#15151f;color:#9fb6c9;border-radius:7px;
+    padding:5px 8px;font:700 9.5px inherit;font-family:inherit;cursor:pointer}
+  #mapPanel .it button.off{color:#ff9b9b;border-color:#3a1f26;background:#241419}
+  #mapPanel .empty{font-size:11.5px;color:#6a6a85;padding:10px 0}
+  #mapBtn{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 62px);z-index:20;
+    height:40px;padding:0 12px;border-radius:20px;border:1px solid #2a2a3a;background:#12121a;
+    color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
   #modsBar{position:fixed;left:0;right:0;bottom:0;z-index:22;display:none;
     background:rgba(10,11,16,.96);border-top:1px solid #1d1d29;
     padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);max-height:26vh;overflow:auto}
@@ -79,7 +103,7 @@
     width:20px;height:20px;font:800 10px/20px ui-sans-serif;cursor:pointer}
   #modsPanel .chip .rm{background:#3a1f26;color:#ff9b9b}
   #modsPanel .chip .eye{width:20px;height:20px;border:0;background:#22222f;color:#b9b9cc;border-radius:5px;cursor:pointer}
-  #modsBtn{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 62px);z-index:20;
+  #modsBtn{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 108px);z-index:20;
     height:40px;padding:0 12px;border-radius:20px;border:1px solid #2a2a3a;background:#12121a;
     color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
   #editList{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;
@@ -129,12 +153,21 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v27</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v28</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
 <button id="logBtn" aria-label="Log">log</button>
 <button id="editBtn">✎ düzenle</button>
+
+<button id="mapBtn">☰ harita</button>
+<div id="mapPanel">
+  <div class="mh">Harita · bu oyunun tüm parçaları
+    <button id="mapClose">Kapat</button>
+  </div>
+  <div class="find"><input id="mapFind" placeholder="ara: press, hammer, çelik…" /></div>
+  <div class="mb" id="mapBody"></div>
+</div>
 
 <div id="modsBar"><div class="ttl" id="modsTtl"></div><div class="chips" id="modsChips"></div>
   <div class="hint">dokun → gizle/göster · numara ile söyle</div></div>
@@ -186,13 +219,13 @@
 
 <script>
 /* eski service worker / önbellek kalıntısı varsa hemen temizle */
-window.BUILD = "v27";
+window.BUILD = "v28";
 try{
   if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
   if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
 }catch(e){}
 </script>
-<script src="catalog.js?b=v27"></script>
+<script src="catalog.js?b=v28"></script>
 <script>
 /* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
    Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
@@ -415,6 +448,67 @@ try{
     modRows = d.rows || [];
     renderMods();
   });
+
+
+  /* ---------------- HARİTA: oyunun tüm parçaları ---------------- */
+  let MAP = null, mapFilter = "";
+  const LSM2 = "trdasmr:harita-gizli";
+  let mapHidden = {};
+  try { mapHidden = JSON.parse(localStorage.getItem(LSM2) || "{}") || {}; } catch (e) { mapHidden = {}; }
+  const saveMapHidden = () => { try { localStorage.setItem(LSM2, JSON.stringify(mapHidden)); } catch (e) {} };
+
+  async function loadMap() {
+    if (MAP) return MAP;
+    try { MAP = await (await fetch("map.json?b=" + (window.BUILD || "v28"))).json(); } catch (e) { MAP = []; }
+    return MAP;
+  }
+  $("mapBtn").onclick = async () => {
+    $("mapPanel").classList.toggle("on");
+    if (!$("mapPanel").classList.contains("on")) return;
+    await loadMap();
+    renderMap();
+  };
+  $("mapClose").onclick = () => $("mapPanel").classList.remove("on");
+  $("mapFind").oninput = e => { mapFilter = e.target.value.trim().toLowerCase(); renderMap(); };
+
+  function renderMap() {
+    const host = $("mapBody");
+    host.innerHTML = "";
+    if (!cur) { host.innerHTML = '<div class="empty">Önce bir oyun aç.</div>'; return; }
+    if (!MAP || !MAP.length) { host.innerHTML = '<div class="empty">Harita yüklenemedi.</div>'; return; }
+    const o = MAP.find(x => x.id === cur.id);
+    if (!o) { host.innerHTML = '<div class="empty">Bu oyunun haritası yok.</div>'; return; }
+    const key = cur.id;
+    mapHidden[key] = mapHidden[key] || {};
+    (o.listeler || []).forEach((l, li) => {
+      const L = String.fromCharCode(65 + li);
+      const items = l.items.filter(x => !mapFilter || x.name.toLowerCase().includes(mapFilter));
+      if (!items.length) return;
+      const h = document.createElement("h5");
+      h.textContent = L + " · " + l.n + " öğe";
+      host.appendChild(h);
+      items.forEach(it => {
+        const d = document.createElement("div");
+        d.className = "it";
+        const no = l.items.indexOf(it) + 1;
+        const hid = mapHidden[key][L + ":" + it.name];
+        d.innerHTML = "<b>" + L + no + "</b><span>" + esc(it.name) + "</span>";
+        const go = document.createElement("button");
+        go.textContent = "aç";
+        go.onclick = () => { post({ trdasmr: "clickLabel", label: it.name }); log("harita → " + it.name); };
+        const hd = document.createElement("button");
+        hd.textContent = hid ? "gizli" : "gizle";
+        if (hid) hd.className = "off";
+        hd.onclick = () => {
+          mapHidden[key][L + ":" + it.name] = !hid;
+          saveMapHidden(); renderMap();
+        };
+        d.appendChild(go); d.appendChild(hd);
+        host.appendChild(d);
+      });
+    });
+    if (!host.children.length) host.innerHTML = '<div class="empty">Eşleşen öğe yok.</div>';
+  }
 
   /* ---- basit modül barı (numara + dokun) ---- */
   let modRowSel = 0;
