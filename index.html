@@ -2,714 +2,126 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TrdAsmr</title>
 <link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#08080c" />
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="TrdAsmr" />
 <style>
-  :root{--bg:#08080c;--line:#1d1d29;--txt:#ececf5;--acc:#ff8a3d}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--txt)}
-  body{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-
-  /* ---------- ana ekran: 15 klasör ---------- */
+  html,body{height:100%;margin:0;background:#08080c;color:#ececf5}
+  body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
   #home{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
     padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 14px)}
   .brandbar{display:flex;align-items:center;gap:8px;margin:0 4px 12px}
-  .brandbar .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  .brandbar .dot{width:8px;height:8px;border-radius:50%;background:#ff8a3d}
   .brandbar b{font-size:15px;font-weight:800}
-  .brandbar small{font:600 10px ui-monospace,monospace;color:#464659}
-  .brandbar #ver{margin-left:auto;color:#5c8;border:1px solid #244;border-radius:6px;padding:2px 5px;cursor:pointer}
-  .brandbar #cnt{margin-left:6px}
+  .brandbar small{margin-left:auto;font:600 10px ui-monospace,monospace;color:#464659}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   @media (min-width:760px){ .grid{grid-template-columns:repeat(6,1fr)} }
   .cell{border:0;padding:0;background:none;font-family:inherit;color:inherit;cursor:pointer;
     display:flex;flex-direction:column;gap:5px;text-align:center}
-  .cell .sq{position:relative;aspect-ratio:1;border-radius:13px;border:1px solid var(--line);
-    background:linear-gradient(160deg,#191926,#0c0c13);display:grid;place-items:center;font-size:22px;
-    transition:transform .12s}
-  .cell:active .sq{transform:scale(.96)}
-  .cell .sq .no{position:absolute;top:4px;right:4px;min-width:15px;height:15px;border-radius:5px;
-    background:rgba(255,138,61,.92);color:#150a02;font:800 9px/15px ui-monospace,monospace;text-align:center}
-  .cell .x{position:absolute;top:-6px;left:-6px;width:19px;height:19px;border-radius:50%;
-    background:#ff5a5a;color:#fff;font:800 11px/19px ui-sans-serif;text-align:center;display:none}
-  body.edit .cell .x{display:block}
-  body.edit .cell .sq{outline:2px dashed rgba(255,138,61,.5)}
-  #editBar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
-    padding:calc(10px + env(safe-area-inset-bottom)) 12px 12px;background:#0e0e15;
-    border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;color:#ececf5}
-  body.edit #editBar{display:block}
-  #editBar h4{margin:0 0 8px;font:800 12px ui-sans-serif;color:#9a9ab2}
-  #editBar .wrap{display:flex;gap:6px;flex-wrap:wrap}
-  #editBar button{flex:1 1 30%;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
-    border-radius:9px;padding:10px 6px;font:700 11px inherit;font-family:inherit;cursor:pointer}
-  #editBar button.acc{border-color:rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:#7ef0ff}
-  #editBar button.del{border-color:rgba(255,90,90,.6);background:rgba(255,90,90,.14);color:#ff9b9b}
-  #editBar {max-height:52vh;overflow:auto}
-  #mapPanel{position:fixed;left:0;right:0;bottom:0;z-index:64;display:none;flex-direction:column;
-    max-height:76vh;background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;
-    box-shadow:0 -14px 40px rgba(0,0,0,.6);color:#ececf5}
-  #mapPanel.on{display:flex}
-  #mapPanel .mh{display:flex;align-items:center;gap:6px;padding:10px 12px 8px;
-    font:800 11.5px ui-sans-serif;color:#9a9ab2;border-bottom:1px solid #15151e}
-  #mapPanel .mh button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
-    border-radius:8px;padding:7px 10px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
-  #mapPanel .find{padding:8px 12px 0}
-  #mapPanel .find input{width:100%;background:#12121a;border:1px solid #26263a;color:#ececf5;
-    border-radius:9px;padding:9px 11px;font:600 12px inherit;font-family:inherit}
-  #mapPanel .mb{overflow:auto;padding:8px 12px 18px;min-height:0}
-  #mapPanel h5{margin:10px 0 4px;font:800 10px ui-sans-serif;color:#5f5f78;letter-spacing:.06em}
-  #mapPanel .it{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid #14141d;
-    font:600 11.5px inherit;font-family:inherit;color:#d8d8e6}
-  #mapPanel .it b{color:#ff8a3d;font:800 10px ui-monospace,monospace;min-width:26px}
-  #mapPanel .it span{flex:1}
-  #mapPanel .it button{border:1px solid #2a2a3a;background:#15151f;color:#9fb6c9;border-radius:7px;
-    padding:5px 8px;font:700 9.5px inherit;font-family:inherit;cursor:pointer}
-  #mapPanel .it button.off{color:#ff9b9b;border-color:#3a1f26;background:#241419}
-  #mapPanel .empty{font-size:11.5px;color:#6a6a85;padding:10px 0}
-  #mapBtn{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 62px);z-index:20;
-    height:40px;padding:0 12px;border-radius:20px;border:1px solid #2a2a3a;background:#12121a;
-    color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
-  #modsBar{position:fixed;left:0;right:0;bottom:0;z-index:22;display:none;
-    background:rgba(10,11,16,.96);border-top:1px solid #1d1d29;
-    padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);max-height:26vh;overflow:auto}
-  #modsBar.on{display:block}
-  #modsBar .ttl{font:700 9.5px ui-monospace,monospace;color:#5f5f78;margin:0 2px 5px}
-  #modsBar .chips{display:flex;gap:5px;flex-wrap:wrap}
-  #modsBar .c{display:flex;align-items:center;gap:4px;border:1px solid #26263a;background:#15151f;
-    border-radius:8px;padding:5px 7px;font:700 10px inherit;font-family:inherit;color:#d8d8e6;cursor:pointer}
-  #modsBar .c b{color:#ff8a3d;font:800 10px ui-monospace,monospace}
-  #modsBar .c.off{opacity:.4;text-decoration:line-through}
-  #modsBar .hint{font:600 9.5px ui-monospace,monospace;color:#4d4d63;margin-top:5px}
-  #modsPanel{position:fixed;inset:auto 0 0 0;z-index:65;display:none;flex-direction:column;max-height:72vh;
-    background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;color:#ececf5;
-    box-shadow:0 -14px 40px rgba(0,0,0,.6)}
-  #modsPanel.on{display:flex}
-  #modsPanel .mh{display:flex;align-items:center;gap:6px;padding:10px 12px 8px;
-    font:800 11.5px ui-sans-serif;color:#9a9ab2;border-bottom:1px solid #15151e}
-  #modsPanel .mh button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
-    border-radius:8px;padding:7px 10px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
-  #modsPanel .mb{overflow:auto;padding:8px 12px 16px;min-height:0}
-  #modsPanel h5{margin:10px 0 5px;font:800 10.5px ui-sans-serif;color:#5f5f78;letter-spacing:.06em;text-transform:uppercase}
-  #modsPanel .row{display:flex;gap:4px;flex-wrap:wrap}
-  #modsPanel .chip{display:flex;align-items:center;gap:5px;border:1px solid #26263a;background:#15151f;
-    border-radius:9px;padding:5px 6px;font:700 10.5px inherit;font-family:inherit;color:#d8d8e6}
-  #modsPanel .chip.off{opacity:.45;text-decoration:line-through}
-  #modsPanel .chip b{font-weight:700}
-  #modsPanel .chip .mv,#modsPanel .chip .rm{border:0;background:#22222f;color:#b9b9cc;border-radius:5px;
-    width:20px;height:20px;font:800 10px/20px ui-sans-serif;cursor:pointer}
-  #modsPanel .chip .rm{background:#3a1f26;color:#ff9b9b}
-  #modsPanel .chip .eye{width:20px;height:20px;border:0;background:#22222f;color:#b9b9cc;border-radius:5px;cursor:pointer}
-  #modsBtn{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 108px);z-index:20;
-    height:40px;padding:0 12px;border-radius:20px;border:1px solid #2a2a3a;background:#12121a;
-    color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
-  #editList{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;
-    font:600 11px ui-monospace,monospace;color:#8f8fa8;max-height:120px;overflow:auto}
-  #editList div{display:flex;gap:6px}
-  #editList b{color:#ff8a3d;min-width:18px}
-  #editList .hide{color:#4a4a5e;text-decoration:line-through}
-  #editCount{font:700 10.5px ui-monospace,monospace;color:#7ef0ff;margin-top:6px}
-  .cell .sq .badge{position:absolute;top:4px;left:4px;font:800 7.5px/1 ui-monospace,monospace;
-    background:rgba(8,8,12,.8);border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:2px 4px;color:#c9c9dd}
-  /* log */
-  #editBtn{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
-    height:44px;padding:0 12px;border-radius:22px;border:1px solid #2a2a3a;background:#12121a;
-    color:#8f8fa8;font:800 10.5px ui-sans-serif;cursor:pointer}
-  body.edit #editBtn{color:#ff8a3d;border-color:rgba(255,138,61,.6)}
-  #logBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
-    width:44px;height:44px;border-radius:50%;border:1px solid #2a2a3a;background:#12121a;
-    color:#8f8fa8;font:800 10px ui-monospace,monospace;cursor:pointer}
-  #logPanel{position:fixed;inset:auto 0 0 0;z-index:60;display:none;flex-direction:column;
-    max-height:70vh;background:#0e0e15;border-top:1px solid #1d1d29;border-radius:14px 14px 0 0;
-    box-shadow:0 -14px 40px rgba(0,0,0,.6)}
-  #logPanel.on{display:flex}
-  #logPanel .lh{display:flex;align-items:center;gap:6px;padding:10px 12px 8px;
-    font:800 11.5px ui-sans-serif;color:#9a9ab2;border-bottom:1px solid #15151e}
-  #logPanel .lh button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
-    border-radius:8px;padding:7px 11px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
-  #logPanel pre{margin:0;padding:10px 12px 18px;overflow:auto;font:600 10.5px/1.6 ui-monospace,monospace;
-    color:#b9b9cc;white-space:pre-wrap;word-break:break-word}
+  .cell .sq{position:relative;aspect-ratio:1;border-radius:13px;border:1px solid #1d1d29;
+    background:linear-gradient(160deg,#191926,#0c0c13);display:grid;place-items:center;font-size:22px}
+  .cell .no{position:absolute;top:4px;right:4px;min-width:15px;height:15px;border-radius:5px;
+    background:#ff8a3d;color:#150a02;font:800 9px/15px ui-monospace,monospace;text-align:center}
   .cell .nm{font-size:10px;font-weight:700;line-height:1.22;min-height:24px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-  /* ---------- sahne ---------- */
   #app{position:fixed;inset:0;background:#000;display:none;z-index:50;flex-direction:column}
   #app.on{display:flex}
-  #app .bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;
-    padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;background:#0b0b11;z-index:5}
-  #app .bar .ic{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid #262635;
+  .bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;background:#0b0b11}
+  .bar .ic{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid #262635;
     background:#12121a;color:#fff;font-size:15px;display:grid;place-items:center;cursor:pointer}
-  #app .bar b{flex:1 1 auto;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #app .stagebox{flex:1 1 auto;position:relative;background:#000;overflow:hidden;min-height:0}
-  #app iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;background:#000;
+  .bar b{flex:1 1 auto;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stagebox{flex:1 1 auto;position:relative;background:#000;overflow:hidden;min-height:0}
+  iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;background:#000;
     display:block;transform-origin:top left}
-  #app .loading{position:absolute;inset:0;display:grid;place-items:center;color:#5f5f78;
-    font:600 11.5px ui-monospace,monospace;pointer-events:none}
 </style>
 </head>
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver">v29</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
-</div>
-
-<button id="logBtn" aria-label="Log">log</button>
-<button id="editBtn">✎ düzenle</button>
-
-<button id="mapBtn">☰ harita</button>
-<div id="mapPanel">
-  <div class="mh">Harita · bu oyunun tüm parçaları
-    <button id="mapClose">Kapat</button>
-  </div>
-  <div class="find"><input id="mapFind" placeholder="ara: press, hammer, çelik…" /></div>
-  <div class="mb" id="mapBody"></div>
-</div>
-
-<div id="modsBar"><div class="ttl" id="modsTtl"></div><div class="chips" id="modsChips"></div>
-  <div class="hint">dokun → gizle/göster · numara ile söyle</div></div>
-<button id="modsBtn">▤ modüller</button>
-<div id="modsPanel">
-  <div class="mh">Modüller · istediğini gizle, sırasını değiştir
-    <button id="modsClose">Kapat</button>
-  </div>
-  <div class="mb" id="modsBody"></div>
-</div>
-
-<div id="editBar">
-  <h4>Düzenleme · istediğin gibi oynat, sonra "ayarları gönder"</h4>
-  <div id="editList"></div>
-  <div class="wrap">
-    <button id="eMove">↑ Sıra değiştir</button>
-    <button id="eRename">✎ Ad değiştir</button>
-    <button id="eHide">✕ Gizle</button>
-    <button id="eUp">◀ Öne al</button>
-    <button id="eDown">▶ Sona al</button>
-    <button id="eReset">↺ Sıfırla</button>
-    <button id="eSend" class="acc">⤴ Ayarları gönder</button>
-    <button id="eClose">Kapat</button>
-  </div>
-  <div id="editCount"></div>
-</div>
-<div id="logPanel">
-  <div class="lh">Uygulama logu
-    <button id="logCopy">Kopyala</button>
-    <button id="logDl">İndir</button>
-    <button id="logUpd">Güncelle</button>
-    <button id="logClose">Kapat</button>
-  </div>
-  <pre id="logTxt"></pre>
 </div>
 
 <div id="app">
   <div class="bar">
-    <button class="ic" id="back" aria-label="Geri">←</button>
+    <button class="ic" id="back">←</button>
     <b id="ttl">—</b>
-    <button class="ic" id="restart" aria-label="Yeniden başlat">⟳</button>
-    <button class="ic" id="fullsc" aria-label="Tam ekran">⛶</button>
+    <button class="ic" id="restart">⟳</button>
+    <button class="ic" id="fullsc">⛶</button>
   </div>
-  <div class="stagebox">
-    <iframe id="frame" title="Sahne" allow="fullscreen; autoplay" allowfullscreen></iframe>
-    <div class="loading" id="loading">sahne yükleniyor…</div>
-  </div>
+  <div class="stagebox"><iframe id="frame" title="Sahne" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
 </div>
 
+<script src="catalog.js"></script>
 <script>
-/* eski service worker / önbellek kalıntısı varsa hemen temizle */
-window.BUILD = "v29";
-try{
-  if("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});});
-  if("caches" in window) caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});
-}catch(e){}
-</script>
-<script src="catalog.js?b=v29"></script>
-<script>
-/* TrdAsmr — sade kabuk: 15 klasör olduğu gibi, satırda 4 kutu.
-   Oyun içine eklenen hiçbir şey yok; her oyun kendi haliyle açılıyor. */
+/* Sade kabuk: 15 klasör, satırda 4 kutu, numaralı. Oyunlara hiçbir şey eklenmiyor. */
 (function () {
   const GAMES = window.GAMES || [];
   const $ = id => document.getElementById(id);
-  const gridEl = $("grid"), app = $("app"), frame = $("frame");
+  const grid = $("grid"), app = $("app"), frame = $("frame");
   let cur = null;
-
-  /* ---------------- log ---------------- */
-  const LOG = [];
-  const ts = () => new Date().toLocaleTimeString("tr-TR", { hour12: false });
-  function log(line) {
-    LOG.push(ts() + "  " + line);
-    if (LOG.length > 300) LOG.shift();
-    const t = $("logTxt");
-    if (t) t.textContent = LOG.join("\n");
-  }
-  window.addEventListener("error", e => log("HATA  " + (e.message || "?") + "  @" + ((e.filename || "").split("/").pop() || "") + ":" + (e.lineno || 0)));
-  window.addEventListener("unhandledrejection", e => log("HATA  promise  " + (e.reason && e.reason.message ? e.reason.message : e.reason)));
-
-  $("logBtn").onclick = () => { $("logPanel").classList.toggle("on"); $("logTxt").textContent = LOG.join("\n"); };
-  $("logClose").onclick = () => $("logPanel").classList.remove("on");
-  $("logUpd").onclick = () => forceUpdate();
-  $("ver").onclick = () => forceUpdate();
-
-  async function forceUpdate() {
-    log("güncelleme zorlanıyor…");
-    try {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.unregister()));
-    } catch (e) {}
-    try {
-      if ("caches" in window) { const k = await caches.keys(); await Promise.all(k.map(x => caches.delete(x))); }
-    } catch (e) {}
-    location.replace(location.pathname + "?v=" + Date.now() + (location.hash || ""));
-  }
-  $("logCopy").onclick = async () => {
-    const txt = LOG.join("\n") || "(boş)";
-    try { await navigator.clipboard.writeText(txt); $("logCopy").textContent = "kopyalandı"; }
-    catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); $("logCopy").textContent = "kopyalandı"; } catch (e2) {}
-      ta.remove();
-    }
-    setTimeout(() => { $("logCopy").textContent = "Kopyala"; }, 1600);
-  };
-  $("logDl").onclick = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([LOG.join("\n")], { type: "text/plain" }));
-    a.download = "trdasmr-log.txt"; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  };
-  log("TrdAsmr v24 açıldı · " + (GAMES.length || 0) + " oyun · " + (navigator.userAgent || "").slice(0, 60));
-
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------------- düzenleme durumu (cihazda saklanır) ---------------- */
-  const LSK = "trdasmr:duzen";
-  let dzn = null;
-  function loadDzn() {
-    try {
-      const raw = localStorage.getItem(LSK);
-      if (raw) { dzn = JSON.parse(raw); if (!Array.isArray(dzn.order)) dzn = null; }
-    } catch (e) { dzn = null; }
-    if (!dzn) dzn = { order: GAMES.map(g => g.id), hidden: [], names: {} };
-    // katalog değiştiyse yeni oyunları sona ekle, silinenleri at
-    const ids = GAMES.map(g => g.id);
-    dzn.order = dzn.order.filter(id => ids.includes(id)).concat(ids.filter(id => !dzn.order.includes(id)));
-    dzn.hidden = (dzn.hidden || []).filter(id => ids.includes(id));
-    dzn.names = dzn.names || {};
-    return dzn;
-  }
-  function saveDzn() { try { localStorage.setItem(LSK, JSON.stringify(dzn)); } catch (e) {} }
-  function visibleGames() {
-    return dzn.order.map(id => GAMES.find(g => g.id === id)).filter(Boolean)
-      .filter(g => !dzn.hidden.includes(g.id));
-  }
-  function nameOf(g) { return dzn.names[g.id] || g.name; }
-  function noOf(g) { return dzn.order.indexOf(g.id) + 1; }
-
-  function draw() {
-    gridEl.innerHTML = "";
-    visibleGames().forEach(g => {
-      const b = document.createElement("button");
-      b.className = "cell";
-      b.innerHTML =
-        '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
-          esc(g.icon || "▶") +
-          '<span class="no">' + noOf(g) + "</span>" +
-          '<span class="x">✕</span>' +
-        '</div><div class="nm">' + esc(nameOf(g)) + "</div>";
-      b.onclick = () => { if (document.body.classList.contains("edit")) return selectCell(g.id, b); open(g); };
-      gridEl.appendChild(b);
-    });
-    $("cnt").textContent = visibleGames().length + " oyun" + (dzn.hidden.length ? " · " + dzn.hidden.length + " gizli" : "");
-  }
-
-
-  /* ---------------- düzenleme modu ---------------- */
-  let sel = null;
-  function selectCell(id, el) {
-    sel = id;
-    document.querySelectorAll(".cell").forEach(c => c.style.outline = "");
-    document.querySelectorAll(".cell .sq").forEach(c => c.style.outline = "");
-    if (el) el.querySelector(".sq").style.outline = "2px solid #7ef0ff";
-    renderEditList();
-  }
-  function renderEditList() {
-    const list = $("editList");
-    list.innerHTML = "";
-    dzn.order.forEach(id => {
-      const g = GAMES.find(x => x.id === id); if (!g) return;
-      const d = document.createElement("div");
-      const hidden = dzn.hidden.includes(id);
-      d.innerHTML = "<b>" + (dzn.order.indexOf(id) + 1) + "</b><span class='" + (hidden ? "hide" : "") + "'>" +
-        esc(nameOf(g)) + (hidden ? " (gizli)" : "") + "</span>";
-      d.onclick = () => selectCell(id, null);
-      list.appendChild(d);
-    });
-    $("editCount").textContent = "seçili: " + (sel ? "#" + (dzn.order.indexOf(sel) + 1) + " " + (GAMES.find(g => g.id === sel) || {}).name : "yok");
-  }
-  function enterEdit(on) {
-    document.body.classList.toggle("edit", on);
-    if (on) { renderEditList(); draw(); }
-  }
-  $("editBtn").onclick = () => enterEdit(!document.body.classList.contains("edit"));
-  $("eClose").onclick = () => { enterEdit(false); sel = null; draw(); };
-  $("eReset").onclick = () => {
-    if (!confirm("Düzen sıfırlansın mı? (adlar, gizlemeler, sıra)")) return;
-    try { localStorage.removeItem(LSK); } catch (e) {}
-    dzn = loadDzn(); saveDzn(); sel = null; draw(); renderEditList();
-  };
-  function needSel() { if (!sel) { $("editCount").textContent = "önce bir klasöre dokun"; return false; } return true; }
-
-  $("eUp").onclick = () => {
-    if (!needSel()) return;
-    const i = dzn.order.indexOf(sel);
-    if (i > 0) { dzn.order.splice(i, 1); dzn.order.splice(i - 1, 0, sel); saveDzn(); draw(); renderEditList(); }
-  };
-  $("eDown").onclick = () => {
-    if (!needSel()) return;
-    const i = dzn.order.indexOf(sel);
-    if (i >= 0 && i < dzn.order.length - 1) { dzn.order.splice(i, 1); dzn.order.splice(i + 1, 0, sel); saveDzn(); draw(); renderEditList(); }
-  };
-  $("eMove").onclick = () => {
-    if (!needSel()) return;
-    const to = prompt("Kaçıncı sıraya gelsin? (1-" + dzn.order.length + ")", String(dzn.order.indexOf(sel) + 1));
-    const n = parseInt(to, 10);
-    if (!n || n < 1 || n > dzn.order.length) return;
-    const i = dzn.order.indexOf(sel);
-    dzn.order.splice(i, 1);
-    dzn.order.splice(n - 1, 0, sel);
-    saveDzn(); draw(); renderEditList();
-  };
-  $("eRename").onclick = () => {
-    if (!needSel()) return;
-    const g = GAMES.find(x => x.id === sel); if (!g) return;
-    const v = prompt("Yeni ad:", nameOf(g));
-    if (v == null) return;
-    const t = v.trim();
-    if (!t) { delete dzn.names[sel]; } else { dzn.names[sel] = t.slice(0, 40); }
-    saveDzn(); draw(); renderEditList();
-  };
-  $("eHide").onclick = () => {
-    if (!needSel()) return;
-    const i = dzn.hidden.indexOf(sel);
-    if (i >= 0) dzn.hidden.splice(i, 1); else dzn.hidden.push(sel);
-    saveDzn(); draw(); renderEditList();
-  };
-  $("eSend").onclick = async () => {
-    const payload = {
-      surum: "duzen-1",
-      tarih: new Date().toISOString(),
-      sira: dzn.order.map(id => ({ no: dzn.order.indexOf(id) + 1, id: id })),
-      gizli: dzn.hidden,
-      adlar: dzn.names,
-      gorunen: visibleGames().map((g, i) => (i + 1) + ". " + nameOf(g))
-    };
-    const txt = JSON.stringify(payload, null, 1);
-    try { await navigator.clipboard.writeText(txt); $("eSend").textContent = "✓ panoya kopyalandı"; }
-    catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = txt; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); $("eSend").textContent = "✓ kopyalandı"; } catch (e2) { $("eSend").textContent = "kopyalanamadı"; }
-      ta.remove();
-    }
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" }));
-    a.download = "trdasmr-duzen.json"; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 6000);
-    log("düzen gönderildi: " + payload.gorunen.length + " görünen, " + payload.gizli.length + " gizli");
-    setTimeout(() => { $("eSend").textContent = "⤴ Ayarları gönder"; }, 2200);
-  };
-
-
-  /* ---------------- modül denetimi ---------------- */
-  const LSM = "trdasmr:modlar";
-  let modCfg = {};
-  try { modCfg = JSON.parse(localStorage.getItem(LSM) || "{}") || {}; } catch (e) { modCfg = {}; }
-  let modRows = [];
-  const saveMods = () => { try { localStorage.setItem(LSM, JSON.stringify(modCfg)); } catch (e) {} };
-  const post = m => { try { frame.contentWindow.postMessage(m, "*"); } catch (e) {} };
-
-  function sendMods() { post({ trdasmr: "modsConfig", cfg: modCfg }); }
-
-  $("modsBtn").onclick = () => {
-    $("modsBar").classList.toggle("on");
-    if ($("modsBar").classList.contains("on")) sendMods();
-  };
-  $("modsClose").onclick = () => $("modsPanel").classList.remove("on");
-
-  window.addEventListener("message", ev => {
-    const d = ev.data || {};
-    if (!d || d.trdasmr !== "modules") {
-      if (d && d.trdasmr === "modsCfg") { modCfg = d.cfg || {}; saveMods(); renderBar(); }
-      return;
-    }
-    modRows = d.rows || [];
-    renderMods();
-    if ($("mapPanel").classList.contains("on")) renderMap();
+  GAMES.forEach((g, i) => {
+    const b = document.createElement("button");
+    b.className = "cell";
+    b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
+      esc(g.icon || "▶") + '<span class="no">' + (i + 1) + '</span></div>' +
+      '<div class="nm">' + esc(g.name) + '</div>';
+    b.onclick = () => open(g);
+    grid.appendChild(b);
   });
-
-
-  /* ---------------- HARİTA: oyunun tüm parçaları, gruplu ---------------- */
-  let MAP = null, mapFilter = "";
-  const LSN = "trdasmr:grup-adlari";     // { "oyunId|grupIdx": "Pres & kırıcı" }
-  let groupNames = {};
-  try { groupNames = JSON.parse(localStorage.getItem(LSN) || "{}") || {}; } catch (e) { groupNames = {}; }
-  const saveGroupNames = () => { try { localStorage.setItem(LSN, JSON.stringify(groupNames)); } catch (e) {} };
-
-  async function loadMap() {
-    if (MAP) return MAP;
-    try { MAP = await (await fetch("map.json?b=" + (window.BUILD || "v28"))).json(); } catch (e) { MAP = []; }
-    return MAP;
-  }
-  const gName = (gameId, gi, fallback) => groupNames[gameId + "|" + gi] || (fallback && fallback !== "liste" ? fallback : "grup " + (gi + 1));
-
-  function liveRowsOf() {
-    // oyun içindeki gerçek satırların etiketleri (mods.js'ten)
-    return modRows.map(r => r.items.map(x => x.label));
-  }
-
-  $("mapBtn").onclick = async () => {
-    $("mapPanel").classList.toggle("on");
-    if (!$("mapPanel").classList.contains("on")) return;
-    await loadMap();
-    sendRowLabels();
-    renderMap();
-  };
-  $("mapClose").onclick = () => $("mapPanel").classList.remove("on");
-  $("mapFind").oninput = e => { mapFilter = e.target.value.trim().toLowerCase(); renderMap(); };
-
-  function sendRowLabels() {
-    if (!cur || !MAP) return;
-    const o = MAP.find(x => x.id === cur.id); if (!o) return;
-    const labels = {};
-    o.gruplar.forEach((gr, i) => { labels[String(i)] = gName(cur.id, i, gr.label); });
-    post({ trdasmr: "rowLabels", labels });
-  }
-
-  function renderMap() {
-    const host = $("mapBody");
-    host.innerHTML = "";
-    if (!cur) { host.innerHTML = '<div class="empty">Önce bir oyun aç.</div>'; return; }
-    if (!MAP || !MAP.length) { host.innerHTML = '<div class="empty">Harita yüklenemedi.</div>'; return; }
-    const o = MAP.find(x => x.id === cur.id);
-    if (!o) { host.innerHTML = '<div class="empty">Bu oyunun haritası yok.</div>'; return; }
-    const live = liveRowsOf();
-    o.gruplar.forEach((gr, gi) => {
-      const name = gName(cur.id, gi, gr.label);
-      const items = gr.items.filter(x => !mapFilter || x.name.toLowerCase().includes(mapFilter));
-      if (mapFilter && !items.length) return;
-      const h = document.createElement("h5");
-      h.innerHTML = '<span style="color:#7ef0ff">' + esc(name) + "</span> · " + gr.n + " öğe " +
-        '<button data-ren="' + gi + '" style="margin-left:6px;border:1px solid #2a2a3a;background:#15151f;' +
-        'color:#9fb6c9;border-radius:6px;padding:3px 7px;font:700 9px inherit;font-family:inherit;cursor:pointer">ad ver</button>';
-      host.appendChild(h);
-      const ren = h.querySelector("[data-ren]");
-      if (ren) ren.onclick = () => {
-        const v = prompt("Bu grubun adı ne olsun?\n(oyunun içinde de bu ad görünecek)", name);
-        if (v == null) return;
-        groupNames[cur.id + "|" + gi] = v.trim() || name;
-        saveGroupNames(); sendRowLabels(); renderMap();
-      };
-      // canlı satır eşleşmesi: ilk öğe ismi tutuyorsa "canlı" işareti
-      const liveIdx = live.findIndex(r => r[0] && gr.items[0] && r[0].toLowerCase() === gr.items[0].name.toLowerCase());
-      if (liveIdx >= 0) {
-        const b = document.createElement("div");
-        b.style.cssText = "font:700 9px ui-monospace,monospace;color:#5ce08a;margin:-4px 0 2px 2px";
-        b.textContent = "● oyunda " + (liveIdx + 1) + ". satır";
-        host.appendChild(b);
-      }
-      if (items.length) {
-        items.forEach(it => {
-          const d = document.createElement("div");
-          d.className = "it";
-          const no = gr.items.indexOf(it) + 1;
-          d.innerHTML = "<b>" + no + "</b><span>" + esc(it.name) + "</span>";
-          const go = document.createElement("button");
-          go.textContent = "aç";
-          go.onclick = () => { post({ trdasmr: "clickLabel", label: it.name }); log("harita → " + it.name); };
-          d.appendChild(go);
-          host.appendChild(d);
-        });
-      }
-    });
-    if (!host.children.length) host.innerHTML = '<div class="empty">Eşleşen öğe yok.</div>';
-  }
-  /* ---- basit modül barı (numara + dokun) ---- */
-  let modRowSel = 0;
-  function renderBar() {
-    const bar = $("modsBar"), chips = $("modsChips"), ttl = $("modsTtl");
-    if (!cur) { bar.classList.remove("on"); return; }
-    if (!modRows.length) { bar.classList.remove("on"); return; }
-    if (modRowSel >= modRows.length) modRowSel = 0;
-    const row = modRows[modRowSel];
-    bar.classList.add("on");
-    ttl.textContent = "modül " + (modRowSel + 1) + "/" + modRows.length +
-      " · " + row.items.length + " öğe  ·  " + (cur ? cur.name : "");
-    chips.innerHTML = "";
-    row.items.forEach((it, idx) => {
-      const c = document.createElement("button");
-      c.className = "c" + (it.hidden ? " off" : "");
-      c.innerHTML = "<b>" + (it.no || idx + 1) + "</b>" + esc(it.label);
-      c.onclick = () => {
-        post({ trdasmr: "modsToggle", row: modRows.indexOf(row), item: idx });
-        it.hidden = !it.hidden;
-        c.classList.toggle("off", it.hidden);
-      };
-      chips.appendChild(c);
-    });
-    if (modRows.length > 1) {
-      const sw = document.createElement("button");
-      sw.className = "c";
-      sw.innerHTML = "↔ " + (modRowSel + 1) + "/" + modRows.length;
-      sw.onclick = () => { modRowSel = (modRowSel + 1) % modRows.length; renderBar(); };
-      chips.appendChild(sw);
-    }
-  }
-
-  function renderMods() {
-    const host = $("modsBody");
-    host.innerHTML = "";
-    if (!modRows.length) {
-      host.innerHTML = '<p style="font-size:11.5px;color:#6a6a85;margin:10px 0">Bu oyunda modül satırı bulunamadı. ' +
-        'Oyunu bir kez açıp tekrar dene.</p>';
-      return;
-    }
-    modRows.forEach((row, ri) => {
-      const h = document.createElement("h5");
-      h.textContent = "satır " + (ri + 1) + " · " + row.items.length + " modül";
-      host.appendChild(h);
-      const wrap = document.createElement("div");
-      wrap.className = "row";
-      row.items.forEach((it, ii) => {
-        const chip = document.createElement("div");
-        chip.className = "chip" + (it.hidden ? " off" : "");
-        const eye = document.createElement("button");
-        eye.className = "eye";
-        eye.textContent = it.hidden ? "◌" : "●";
-        eye.onclick = () => toggleMod(row.sig, it.label);
-        const lb = document.createElement("b");
-        lb.textContent = it.label;
-        lb.onclick = () => post({ trdasmr: "modsTest", row: ri, item: ii });
-        const up = document.createElement("button");
-        up.className = "mv"; up.textContent = "↑";
-        up.onclick = () => moveMod(row.sig, it.label, -1, row);
-        const dn = document.createElement("button");
-        dn.className = "mv"; dn.textContent = "↓";
-        dn.onclick = () => moveMod(row.sig, it.label, 1, row);
-        const rm = document.createElement("button");
-        rm.className = "rm"; rm.textContent = "✕";
-        rm.onclick = () => toggleMod(row.sig, it.label, true);
-        chip.appendChild(eye); chip.appendChild(lb); chip.appendChild(up); chip.appendChild(dn); chip.appendChild(rm);
-        wrap.appendChild(chip);
-      });
-      host.appendChild(wrap);
-    });
-    const tip = document.createElement("p");
-    tip.style.cssText = "font-size:10.5px;color:#6a6a85;margin:12px 0 0;line-height:1.5";
-    tip.textContent = "● görünür, ◌ gizli. ✕ gizler, ↑↓ sırayı değiştirir. Modül adına dokununca o modül oyunda açılır (gizliyse geçici gösterilir).";
-    host.appendChild(tip);
-    renderBar();
-  }
-
-  function toggleMod(sig, label, forceHide) {
-    modCfg[sig] = modCfg[sig] || { hidden: [], order: [] };
-    const hid = modCfg[sig].hidden;
-    const i = hid.indexOf(label);
-    if (i >= 0) { if (!forceHide) hid.splice(i, 1); }
-    else hid.push(label);
-    saveMods(); sendMods();
-    setTimeout(sendMods, 500);
-  }
-  function moveMod(sig, label, dir, row) {
-    modCfg[sig] = modCfg[sig] || { hidden: [], order: [] };
-    const c = modCfg[sig];
-    if (!c.order || !c.order.length) c.order = row.items.map(x => x.label);
-    const i = c.order.indexOf(label);
-    const j = i + dir;
-    if (i < 0 || j < 0 || j >= c.order.length) return;
-    c.order.splice(i, 1);
-    c.order.splice(j, 0, label);
-    saveMods(); sendMods();
-    setTimeout(sendMods, 500);
-  }
+  $("cnt").textContent = GAMES.length + " oyun";
 
   function open(g) {
     cur = g;
-    const no = noOf(g);
-    const t0 = performance.now();
-    log("#" + no + " " + g.id + " açılıyor");
-    setTimeout(() => { if (cur === g) log("#" + no + " " + g.id + " hâlâ yükleniyor (" + Math.round(performance.now() - t0) + " ms)"); }, 8000);
     $("ttl").textContent = g.name;
-    $("loading").style.display = "grid";
     app.classList.add("on");
-    history.pushState({ game: g.id }, "", "#" + g.id);
-    modRows = []; modRowSel = 0; $("modsChips").innerHTML = ""; $("modsBar").classList.remove("on");
     frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
     fit();
   }
   function close() {
-    $("modsBar").classList.remove("on");
-    if (cur) log("#" + noOf(cur) + " " + cur.id + " kapatıldı");
     frame.src = "about:blank";
     app.classList.remove("on");
     cur = null;
-    history.replaceState(null, "", location.pathname);
   }
-
   $("back").onclick = close;
   $("restart").onclick = () => { if (!cur) return; const g = cur; close(); setTimeout(() => open(g), 40); };
   $("fullsc").onclick = async () => {
-    try {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
-      else await document.exitFullscreen();
-    } catch (e) {}
+    try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (e) {}
     setTimeout(fit, 250);
   };
-
   let raf = 0;
   function fit() {
     if (!cur) return;
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
-      const box = frame.parentElement;
-      const aw = box.clientWidth, ah = box.clientHeight;
+      const box = frame.parentElement, aw = box.clientWidth, ah = box.clientHeight;
       if (!aw || !ah) return;
-      const GW = 390, GH = 780, s = Math.min(aw / GW, ah / GH);
+      const s = Math.min(aw / 390, ah / 780);
       frame.style.transform = "scale(" + s.toFixed(4) + ")";
-      frame.style.left = Math.round((aw - GW * s) / 2) + "px";
-      frame.style.top = Math.round((ah - GH * s) / 2) + "px";
+      frame.style.left = Math.round((aw - 390 * s) / 2) + "px";
+      frame.style.top = Math.round((ah - 780 * s) / 2) + "px";
     });
   }
-  frame.addEventListener("load", () => {
-    $("loading").style.display = "none";
-    fit();
-    if (cur) {
-      const no = noOf(cur);
-      log("#" + no + " " + cur.id + " açıldı");
-      setTimeout(sendMods, 350);
-      setTimeout(sendMods, 1200);
-    }
-  });
+  frame.addEventListener("load", fit);
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".stagebox"));
 
-  loadDzn(); draw();
-  const g0 = GAMES.find(g => g.id === location.hash.replace("#", ""));
+  const g0 = GAMES.find(x => x.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
-  /* eski service worker / önbellek kalmasın */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", async () => {
       try {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(r => r.unregister()));
-        if ("caches" in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
+        const r = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(r.map(x => x.unregister()));
+        if ("caches" in window) { const k = await caches.keys(); await Promise.all(k.map(x => caches.delete(x))); }
       } catch (e) {}
     });
   }
