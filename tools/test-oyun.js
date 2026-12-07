@@ -36,6 +36,9 @@ ok("alt/üst panel yok", !/id="sheet"|nativeBar|Sahne Ayarları/.test(html));
 ok("kayıt kodu yok", !/MediaRecorder|getDisplayMedia|captureStream/.test(html));
 ok("marka TrdAsmr", html.indexOf("TrdAsmr") > 0);
 ok("build v24", /BUILD = "v24"/.test(html));
+ok("uygulama içi log", html.indexOf('id="logBtn"') > 0 && html.indexOf('id="logTxt"') > 0
+   && html.indexOf("unhandledrejection") > 0);
+ok("log kopyala/indir", html.indexOf('id="logCopy"') > 0 && html.indexOf('id="logDl"') > 0);
 
 /* ---- oyunlara enjeksiyon yok ---- */
 console.log("\n3) Oyun dosyaları temiz");
@@ -45,6 +48,12 @@ const dirty = dirs.filter(d => {
 });
 ok("oyunlara eklenen kod yok", dirty.length === 0, dirty.join(",") || "hepsi temiz");
 ok("bridge.js silindi", !fs.existsSync(path.join(root, "bridge.js")));
+
+console.log("\n4) LOG.md");
+const md = fs.readFileSync(path.join(root, "LOG.md"), "utf8");
+const rows = md.split("\n").filter(l => /^\|\s*\d+\s*\|/.test(l));
+ok("LOG.md 15 satır", rows.length === 15, rows.length + " satır");
+ok("LOG.md sırası katalogla aynı", rows.every((r, i) => r.indexOf("`" + GAMES[i].id + "`") > 0));
 
 console.log("\nSONUÇ: " + (fail ? fail + " test BAŞARISIZ" : "tüm testler geçti"));
 process.exit(fail ? 1 : 0);
