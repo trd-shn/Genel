@@ -638,6 +638,158 @@
     };
   })();
 
+
+  /* ======================================================================== */
+  /* 7) SAHNE KAYDI — patlama anına kadar kaydet, kendiliğinden indir           */
+  /* ======================================================================== */
+  (function sceneRec() {
+    var rec = null, chunks = [], t0 = 0, breachTimer = null, lastBlob = null;
+
+    function pickCanvas() {
+      var cs = document.querySelectorAll("canvas"), best = null, area = -1;
+      for (var i = 0; i < cs.length; i++) {
+        var c = cs[i], a = (c.width || 0) * (c.height || 0);
+        if (a > area) { area = a; best = c; }
+      }
+      return best;
+    }
+
+    function bestMime() {
+      var list = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+      for (var i = 0; i < list.length; i++) {
+        try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+      }
+      return "";
+    }
+
+    function start(opt) {
+      opt = opt || {};
+      if (rec) return true;
+      var c = pickCanvas();
+      if (!c || !c.captureStream) { say("kayıt: sahne bulunamadı"); return false; }
+      var stream;
+      try { stream = c.captureStream(opt.fps || 60); } catch (e) { say("kayıt: captureStream yok"); return false; }
+
+      var mime = bestMime(), mr;
+      try {
+        mr = new window.MediaRecorder(stream, {
+          mimeType: mime || undefined,
+          videoBitsPerSecond: 48000000
+        });
+      } catch (e) {
+        try { mr = new window.MediaRecorder(stream); } catch (e2) { say("kayıt: MediaRecorder yok"); return false; }
+      }
+
+      chunks = []; t0 = Date.now();
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        var ms = Date.now() - t0;
+        var blob = new Blob(chunks, { type: (mr.mimeType || "video/webm").split(";")[0] });
+        lastBlob = blob;
+        try { parent.postMessage({ trdasmr: "recDone", game: GAME, ms: ms, size: blob.size,
+                                   w: c.width, h: c.height, auto: !!opt.auto }, "*"); } catch (e) {}
+        if (opt.download !== false) download(blob);
+        rec = null;
+        stopBreachWatch();
+        say("kayıt bitti · " + (ms / 1000).toFixed(1) + " sn · " + (blob.size / 1048576).toFixed(1) + " MB");
+      };
+
+      rec = { mr: mr, canvas: c, auto: !!opt.auto };
+      try { mr.start(400); } catch (e) { rec = null; return false; }
+      say("kayıt başladı · " + c.width + "×" + c.height + " · 48 Mbps");
+      try { parent.postMessage({ trdasmr: "recStarted", game: GAME, w: c.width, h: c.height, auto: !!opt.auto }, "*"); } catch (e) {}
+      if (opt.stopOnBreach !== false) startBreachWatch();
+      return true;
+    }
+
+    function stop() {
+      if (!rec) return;
+      try { if (rec.mr.state !== "inactive") rec.mr.stop(); } catch (e) {}
+    }
+
+    function download(blob) {
+      try {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "trdasmr-" + GAME + "-" + Date.now() + ".webm";
+        a.style.display = "none";
+        (document.body || document.documentElement).appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 10000);
+      } catch (e) {}
+    }
+
+    /* ---- patlama algılama ---- */
+    var BREACH = /(^|[\s"'(:])(BOOM|PATLADI|PATLAMA|ÇÖKTÜ|YIKILDI|SHATTER|BREACH|KRİTİK|MAX PRESSURE)([\s"'!:.）)]|$)/i;
+    var lastCheck = 0;
+    function text() {
+      var t = "";
+      try {
+        var els = document.querySelectorAll("[class*='absolute'],[class*='fixed'],header,footer,[class*='toast'],[class*='badge']");
+        for (var i = 0; i < els.length && t.length < 1400; i++) {
+          var el = els[i];
+          if (el.closest && el.closest("[data-trdasmr-nav]")) continue;
+          t += " " + (el.textContent || "");
+        }
+      } catch (e) {}
+      if (!t.trim() && document.body) t = (document.body.innerText || "").slice(0, 1400);
+      return t;
+    }
+    function check() {
+      if (!rec) return;
+      var now = Date.now();
+      if (now - lastCheck < 150) return;
+      lastCheck = now;
+      if (BREACH.test(text())) {
+        say("patlama algılandı · kayıt kesiliyor");
+        stopBreachWatch();
+        setTimeout(stop, 250);   // patlama anını kaçırma
+      }
+    }
+    function startBreachWatch() {
+      if (breachTimer || !window.MutationObserver) return;
+      var mo = new MutationObserver(check);
+      try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+      breachTimer = mo;
+    }
+    function stopBreachWatch() {
+      if (breachTimer) { try { breachTimer.disconnect(); } catch (e) {} breachTimer = null; }
+    }
+
+    function say(msg) {
+      try { parent.postMessage({ trdasmr: "recLog", game: GAME, msg: msg }, "*"); } catch (e) {}
+      toast(msg);
+    }
+
+    /* API */
+    window.TRD.core.rec = {
+      start: start, stop: stop,
+      active: function () { return !!rec; },
+      download: function () { if (lastBlob) download(lastBlob); },
+      autoOn: function () { return ls("trdasmr:otokayit", "0") === "1"; },
+      setAuto: function (v) { lsSet("trdasmr:otokayit", v ? "1" : "0"); }
+    };
+
+    /* mesajlar */
+    window.addEventListener("message", function (ev) {
+      var d = ev.data || {};
+      if (!d) return;
+      if (d.trdasmr === "recStart") start({ auto: d.auto, fps: d.fps, stopOnBreach: d.stopOnBreach !== false, download: d.download !== false });
+      else if (d.trdasmr === "recStop") stop();
+      else if (d.trdasmr === "recDownload") window.TRD.core.rec.download();
+    });
+
+    /* otomatik: oyun açılırken kayıt açıksa başla */
+    function autoStart() {
+      if (!window.TRD.core.rec.autoOn()) return;
+      // sahne kurulsun
+      setTimeout(function () { if (!rec) start({ auto: true }); }, 1400);
+      setTimeout(function () { if (!rec) start({ auto: true }); }, 3200);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", autoStart);
+    else autoStart();
+  })();
+
   /* ======================================================================== */
   /* dışa açılan API + kabuk iletişimi                                        */
   /* ======================================================================== */

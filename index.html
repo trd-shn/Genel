@@ -50,6 +50,15 @@
     padding:10px 14px;font:700 11.5px inherit;font-family:inherit;opacity:0;pointer-events:none;
     transition:all .2s ease;max-width:86vw;text-align:center}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #recBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 114px);z-index:22;
+    width:44px;height:44px;border-radius:50%;border:1px solid #3a2430;background:#1a1016;
+    color:#ff9b9b;font-size:15px;cursor:pointer}
+  #recBtn.on{border-color:rgba(255,90,90,.8);background:rgba(255,90,90,.18);animation:recPulse 1.4s infinite}
+  @keyframes recPulse{50%{opacity:.55}}
+  #recInfo{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 120px);z-index:22;
+    background:#15151f;border:1px solid #2a2a3a;border-radius:9px;padding:6px 10px;
+    font:700 10px ui-monospace,monospace;color:#ff9b9b;display:none}
+  #recInfo.on{display:block}
   #gearBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
     width:44px;height:44px;border-radius:50%;border:1px solid #262635;background:#12121a;
     color:#9aa;font-size:17px;cursor:pointer}
@@ -89,7 +98,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v33</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v34</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -101,6 +110,8 @@
   <button id="navGear"><i>⚙</i>Ayarlar</button>
 </nav>
 <div id="toast"></div>
+<button id="recBtn" title="Sahneyi kaydet (patlamada kes)">●</button>
+<div id="recInfo"></div>
 <button id="gearBtn" aria-label="Ayarlar">⚙</button>
 <div id="panel">
   <div class="ph">TrdAsmr · Ayarlar
@@ -133,6 +144,20 @@
       <label id="curName">—</label>
       <div class="seg"><button id="resetGame">Bu oyunu varsayılana döndür</button></div>
     </div>
+
+    <h6>Sahne kaydı</h6>
+    <div class="r">
+      <label>Otomatik</label>
+      <div class="seg" id="recAuto">
+        <button data-v="1">Açık</button>
+        <button data-v="0">Kapalı</button>
+      </div>
+    </div>
+    <div class="r">
+      <label>Anında</label>
+      <div class="seg"><button id="recNow">● Kaydı başlat</button><button id="recStop">■ Durdur</button></div>
+    </div>
+    <p class="note">Kayıt sahnenin kendi canvas'ından 48 Mbps ile alınır. Patlama anında (BOOM / PATLADI / ÇÖKTÜ) kayıt kendiliğinden kesilir ve dosya iner. Oyun ayrıca hiçbir şey yapmaz — kasma olmaz.</p>
 
     <h6>Varsayılanlar</h6>
     <div class="r">
@@ -203,6 +228,31 @@
     location.replace(location.pathname + "?v=" + Date.now());
   };
 
+
+
+  /* ---------------- sahne kaydı (kabuk tarafı) ---------------- */
+  const RSA = "trdasmr:otokayit";
+  const recAutoOn = () => { try { return localStorage.getItem(RSA) === "1"; } catch (e) { return false; } };
+  let recOn = false, recT0 = 0, recTick = 0;
+
+  function paintRec() {
+    $("recBtn").classList.toggle("on", recOn);
+    $("recInfo").classList.toggle("on", recOn);
+    [...$("recAuto").children].forEach(x => x.classList.toggle("on", (x.dataset.v === "1") === recAutoOn()));
+  }
+  $("recBtn").onclick = () => {
+    if (!cur) { toast("Önce bir oyun aç"); return; }
+    if (recOn) { post({ trdasmr: "recStop" }); }
+    else { post({ trdasmr: "recStart", fps: 60, stopOnBreach: true, download: true }); }
+  };
+  $("recNow").onclick = () => { if (!cur) { toast("Önce bir oyun aç"); return; } post({ trdasmr: "recStart", fps: 60, stopOnBreach: true, download: true }); $("panel").classList.remove("on"); };
+  $("recStop").onclick = () => post({ trdasmr: "recStop" });
+  $("recAuto").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    try { localStorage.setItem(RSA, b.dataset.v); } catch (e) {}
+    paintRec();
+    toast(b.dataset.v === "1" ? "Otomatik kayıt açık — oyun açılınca başlar" : "Otomatik kayıt kapalı");
+  };
 
   /* ---------------- mobil alt menü ---------------- */
   const LSL = "trdasmr:son-oyun";
@@ -331,6 +381,22 @@
     const d = ev.data || {};
     if (!d || !d.trdasmr) return;
     if (d.trdasmr === "home") { close(); return; }
+    if (d.trdasmr === "recStarted") {
+      recOn = true; recT0 = Date.now(); paintRec();
+      clearInterval(recTick);
+      recTick = setInterval(() => {
+        const s2 = ((Date.now() - recT0) / 1000).toFixed(1);
+        $("recInfo").textContent = "● " + s2 + " sn";
+      }, 200);
+      toast("Kayıt başladı" + (d.auto ? " (otomatik)" : ""));
+      return;
+    }
+    if (d.trdasmr === "recDone") {
+      recOn = false; clearInterval(recTick); paintRec();
+      toast("Kayıt indi · " + (d.ms / 1000).toFixed(1) + " sn · " + (d.size / 1048576).toFixed(1) + " MB");
+      return;
+    }
+    if (d.trdasmr === "recLog") { log("kayıt: " + d.msg); return; }
     if (d.trdasmr === "coreReady") { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }
     if (d.trdasmr === "resetDone") { log("oyun ayarları sıfırlandı: " + d.game); paintPanel(); }
   });
@@ -353,16 +419,27 @@
     $("ttl").textContent = g.name;
     app.classList.add("on");
     navShow(true); navPaint();
+  if (typeof paintRec === "function") paintRec();
     try { localStorage.setItem(LSL, g.id); } catch (e) {}
     frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); post({ trdasmr: "mobile" }); }, 700);
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); }, 1800);
+    // otomatik sahne kaydı açıksa başlat
+    setTimeout(() => {
+      if (!recAutoOn()) return;
+      post({ trdasmr: "recStart", auto: true, fps: 60, stopOnBreach: true, download: true });
+    }, 1500);
+    setTimeout(() => {
+      if (!recAutoOn()) return;
+      post({ trdasmr: "recStart", auto: true, fps: 60, stopOnBreach: true, download: true });
+    }, 3400);
     fit();
   }
   function close() {
     frame.src = "about:blank";
     app.classList.remove("on");
     navShow(true); navPaint();
+  if (typeof paintRec === "function") paintRec();
     cur = null;
   }
   $("back").onclick = close;
@@ -392,6 +469,7 @@
   brandLabel();
   if (typeof paintPanel === "function") paintPanel();
   navShow(true); navPaint();
+  if (typeof paintRec === "function") paintRec();
   const g0 = GAMES.find(x => x.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
