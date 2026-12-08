@@ -37,8 +37,8 @@ ok("16 oyunda tek motor bağlı", dirs.every(d => fs.readFileSync(path.join(root
 ok("marka merkezi", core.indexOf("FOREIGN") > 0 && core.indexOf("setBrand") > 0);
 ok("kalite merkezi (48 Mbps)", core.indexOf("48000000") > 0 && core.indexOf("videoBitsPerSecond") > 0);
 ok("ayar lokale kaydediliyor", core.indexOf("trdasmr:ayar:") > 0 && core.indexOf("restore") > 0);
-ok("sahne kaydı: patlamada kes + indir", core.indexOf("captureStream") > 0 && core.indexOf("BREACH") > 0 && core.indexOf("function oneOff") > 0);
-ok("kayıt otomatik başlayabiliyor", core.indexOf("function auto()") > 0 && core.indexOf("trdasmr:otokayit") > 0);
+ok("kayıt: oyunun kendi düğmesi bulunuyor", core.indexOf("function findRec") > 0 && core.indexOf("pressRec") > 0);
+ok("ayar modu (?ayar=1)", core.indexOf("ayar=1") > 0 && core.indexOf("trdasmr-ayar-css") > 0);
 
 ok("akıcılık motoru (perf)", core.indexOf("visibilitychange") > 0 && core.indexOf("requestAnimationFrame = function") > 0);
 ok("pahalı CSS kaldırılıyor", core.indexOf("backdrop-filter:none") > 0);
@@ -60,9 +60,11 @@ ok("tek panel var", html.indexOf('id="panel"') > 0 && html.indexOf('id="brandNam
 ok("panelden marka + kalite + sıfırlama", html.indexOf("brandApply") > 0 && html.indexOf("qSeg") > 0
    && html.indexOf("resetGame") > 0 && html.indexOf("resetAll") > 0);
 ok("marka her yerde (etiket)", html.indexOf("brandLabel") > 0);
-ok("izlemeden üretim: kuyruk + indirme", html.indexOf('id="prodGo"') > 0 && html.indexOf("prodNext") > 0 && html.indexOf("prodDone") > 0);
-ok("seçim kutuları (kart köşesi)", html.indexOf('className = "pick"') > 0);
-ok("kabukta kayıt düğmesi + panel", html.indexOf('id="recBtn"') > 0 && html.indexOf("İzlemeden üretim") > 0);
+ok("klasör içine giriliyor", html.indexOf('id="foldGrid"') > 0 && html.indexOf("function openFolder") > 0);
+ok("oyun ayarları ayrı ekran", html.indexOf('id="setFrame"') > 0 && html.indexOf("function openSettings") > 0);
+ok("her varyant ayrı oyun (MODES)", Object.keys(sb.window.MODES||{}).length >= 14, Object.keys(sb.window.MODES||{}).length);
+ok("kart köşesinde ayar düğmesi", html.indexOf('"pick"') > 0);
+ok("kayıt oyunun kendi düğmesiyle", core.indexOf("recPress") > 0 && core.indexOf("function findRec") > 0);
 ok("alt menü sabit (oyunda da)", html.indexOf("body.hasNav #app") > 0);
 ok("mobil alt menü (kabuk)", html.indexOf('id="nav"') > 0 && html.indexOf("navShow") > 0);
 ok("üst barda varsayılana dön", html.indexOf('id="btnDefault"') > 0);
