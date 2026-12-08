@@ -221,7 +221,8 @@
   const save = () => { try { localStorage.setItem("trdasmr:foundry", JSON.stringify(S)); } catch (e) {} };
 
   /* ---------------- çekirdek ---------------- */
-  let world, renderer, sound, G, raf = 0, last = 0, fpsAcc = 0, fpsN = 0, fpsT = 0;
+  let world, renderer, sound, G, raf = 0, last = 0, fpsAcc = 0, fpsN = 0, acc = 0;
+  let perf = { slow: 0, lastCheck: 0 };   // otomatik kalite düşürme
 
   const game = {
     world: null,
@@ -240,9 +241,9 @@
     world.onImpact = (a, b, power, nx, ny) => {
       if (power < 0.18) return;
       if (Math.random() < 0.35) sound.ping(power, (a.hue || 190) / 360 * 200);
-      if (power > 0.5) {
+      if (power > 0.55 && world.parts.a.length < world.parts.max * 0.5) {
         world.parts.emit((a.x + (b ? b.x : a.x)) / 2, (a.y + (b ? b.y : a.y)) / 2,
-          Math.round(2 + power * 5), {
+          Math.round(1 + power * 3), {
             c: power > .75 ? world.pal.hot2 : world.pal.ball0,
             s0: 30, s1: 60 + power * 180, l0: .15, l1: .45, r0: 1, r1: 2.6
           });
@@ -273,12 +274,16 @@
     let dt = (now - last) / 1000;
     last = now;
     if (!world) return;
-    dt = Math.min(dt, 1 / 24);
+    dt = Math.min(dt, 1 / 20);          // sekme geri gelince sıçrama olmasın
 
     if (!S.paused) {
-      const steps = 2;
-      for (let s = 0; s < steps; s++) {
-        const h = dt / steps;
+      // sabit adım 1/120, en fazla 4 adım → düşük fps'de bile donma yok
+      const FIXED = 1 / 120;
+      acc += dt;
+      let steps = 0;
+      while (acc >= FIXED && steps < 4) {
+        const h = FIXED;
+        acc -= FIXED; steps++;
         // makine güncellemeleri
         for (let i = 0; i < G.machines.length; i++) {
           const m = G.machines[i];
@@ -292,8 +297,11 @@
         if (MODES[S.mode].update) MODES[S.mode].update(G, h);
         world.step(h);
       }
-      // kadraj dışına çıkan ölüleri at
-      if (world.balls.length > 1600) world.balls = world.balls.filter(b => b.alive);
+      // ölü bilyeleri seyrek temizle (her karede filter pahalı)
+      if (world.balls.length > 1200) {
+        world.balls = world.balls.filter(b => b.alive);
+        world.rebuild();
+      }
       world.parts.step(dt);
     }
 
@@ -319,7 +327,22 @@
     if (prog >= 0.999) banner(MODES[S.mode].title + " tamam!");
 
     fpsAcc += dt; fpsN++;
-    if (fpsAcc > .5) { $("fps").textContent = Math.round(fpsN / fpsAcc) + " fps"; fpsAcc = 0; fpsN = 0; }
+    if (fpsAcc > .5) {
+      const f = Math.round(fpsN / fpsAcc);
+      $("fps").textContent = f + " fps";
+      fpsAcc = 0; fpsN = 0;
+      // otomatik koruma: sürekli 45'in altındaysa yükü azalt
+      const now = performance.now();
+      if (now - perf.lastCheck > 2500) {
+        perf.lastCheck = now;
+        if (f < 45) {
+          world.parts.max = Math.max(120, Math.round(world.parts.max * 0.6));
+          if (renderer.dpr > 1 && f < 35) { renderer.dpr = 1; renderer.resize(); }
+        } else if (f > 57) {
+          world.parts.max = Math.min(S.parts, Math.round(world.parts.max + 60));
+        }
+      }
+    }
   }
 
   /* ---------------- HUD ---------------- */
@@ -403,7 +426,8 @@
   };
   $("btnBurst").onclick = () => {
     if (!world) return;
-    for (let i = 0; i < 14; i++) {
+    const room = Math.max(0, 900 - world.count());
+    for (let i = 0; i < Math.min(14, room); i++) {
       const b = world.add(rnd(60, world.w - 60), rnd(60, 220), rnd(7, 16), {
         vx: rnd(-260, 260), vy: rnd(-120, 260), hue: rndi(180, 210)
       });

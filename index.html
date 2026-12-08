@@ -29,9 +29,9 @@
 
   /* ---------- tek ayar/marka paneli ---------- */
   /* ---------- mobil alt menü ---------- */
-  #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
     align-items:center;gap:4px;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);
-    background:rgba(10,11,16,.97);border-top:1px solid #1d1d29;backdrop-filter:blur(8px)}
+    background:#0a0b10;border-top:1px solid #1d1d29;transform:translateZ(0)}
   #nav.on{display:flex}
   #nav button{flex:1 1 0;min-width:0;border:0;background:none;color:#6f7a89;
     font:800 9.5px/1.2 inherit;font-family:inherit;cursor:pointer;
@@ -39,6 +39,9 @@
   #nav button i{font-size:17px;font-style:normal;line-height:1}
   #nav button.on{color:#ff8a3d}
   body.hasNav #home{padding-bottom:calc(env(safe-area-inset-bottom) + 74px)}
+  /* oyun açıkken alt menü sabit kalır; sahne onun üstünde biter */
+  body.hasNav #app{bottom:calc(env(safe-area-inset-bottom) + 58px)}
+  body.hasNav #gearBtn{bottom:calc(env(safe-area-inset-bottom) + 62px)}
   body.hasNav #gearBtn{bottom:calc(env(safe-area-inset-bottom) + 70px)}
   #ver{font:800 9.5px ui-monospace,monospace;color:#7ef0ff;border:1px solid rgba(126,240,255,.35);
     border-radius:6px;padding:2px 5px;margin-left:auto;cursor:pointer}
@@ -86,7 +89,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v32</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v33</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -349,7 +352,7 @@
     cur = g;
     $("ttl").textContent = g.name;
     app.classList.add("on");
-    navShow(false);
+    navShow(true); navPaint();
     try { localStorage.setItem(LSL, g.id); } catch (e) {}
     frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); post({ trdasmr: "mobile" }); }, 700);
