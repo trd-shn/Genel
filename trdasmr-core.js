@@ -640,10 +640,12 @@
 
 
   /* ======================================================================== */
-  /* 7) SAHNE KAYDI — patlama anına kadar kaydet, kendiliğinden indir           */
   /* ======================================================================== */
-  (function sceneRec() {
-    var rec = null, chunks = [], t0 = 0, breachTimer = null, lastBlob = null;
+  /* 7) ÜRETİM — izlemeden, patlamaya kadar kaydet ve indir                     */
+  /* ======================================================================== */
+  (function prod() {
+    var job = null;          // {mr, chunks, t0, opt, canvas}
+    var lastBlob = null, lastMs = 0;
 
     function pickCanvas() {
       var cs = document.querySelectorAll("canvas"), best = null, area = -1;
@@ -653,61 +655,113 @@
       }
       return best;
     }
-
     function bestMime() {
-      var list = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
-      for (var i = 0; i < list.length; i++) {
-        try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+      var l = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+      for (var i = 0; i < l.length; i++) {
+        try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(l[i])) return l[i]; } catch (e) {}
       }
       return "";
     }
+    function tell(o) { try { parent.postMessage(o, "*"); } catch (e) {} }
 
+    /* ---- patlama algılama ---- */
+    var BREACH = /(BOOM|PATLADI|PATLAMA|PATLAR|ÇÖKTÜ|YIKILDI|SHATTER|BREACH|KRİTİK|İNFLAK|INFLATION)/i;
+    function sceneText() {
+      var t = "";
+      try {
+        var els = document.querySelectorAll("[class*='absolute'],[class*='fixed'],header,footer,[class*='toast'],[class*='badge']");
+        for (var i = 0; i < els.length && t.length < 1600; i++) {
+          var el = els[i];
+          if (el.closest && el.closest("[data-trdasmr-nav]")) continue;
+          t += " " + (el.textContent || "");
+        }
+      } catch (e) {}
+      if (!t.trim() && document.body) t = (document.body.innerText || "").slice(0, 1600);
+      return t;
+    }
+    var breachSeen = false, lastCheck = 0, mo = null;
+    function watchBreach(on) {
+      if (!on) { if (mo) { try { mo.disconnect(); } catch (e) {} mo = null; } return; }
+      if (mo || !window.MutationObserver) return;
+      mo = new MutationObserver(function () {
+        if (!job || breachSeen) return;
+        var now = Date.now();
+        if (now - lastCheck < 200) return;
+        lastCheck = now;
+        if (BREACH.test(sceneText())) {
+          breachSeen = true;
+          tell({ trdasmr: "prodBreach", game: GAME });
+          setTimeout(finish, 350);   // patlama anı kareye girsin
+        }
+      });
+      try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    }
+
+    /* ---- kayıt ---- */
     function start(opt) {
       opt = opt || {};
-      if (rec) return true;
+      if (job) return true;
       var c = pickCanvas();
-      if (!c || !c.captureStream) { say("kayıt: sahne bulunamadı"); return false; }
+      if (!c || !c.captureStream) { tell({ trdasmr: "prodErr", game: GAME, msg: "Sahne (canvas) bulunamadı" }); return false; }
       var stream;
-      try { stream = c.captureStream(opt.fps || 60); } catch (e) { say("kayıt: captureStream yok"); return false; }
+      try { stream = c.captureStream(opt.fps || 60); } catch (e) { tell({ trdasmr: "prodErr", game: GAME, msg: "captureStream yok" }); return false; }
 
       var mime = bestMime(), mr;
       try {
-        mr = new window.MediaRecorder(stream, {
-          mimeType: mime || undefined,
-          videoBitsPerSecond: 48000000
-        });
+        mr = new window.MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: (opt.bitrate || 48000000) });
       } catch (e) {
-        try { mr = new window.MediaRecorder(stream); } catch (e2) { say("kayıt: MediaRecorder yok"); return false; }
+        try { mr = new window.MediaRecorder(stream); }
+        catch (e2) { tell({ trdasmr: "prodErr", game: GAME, msg: "MediaRecorder yok" }); return false; }
       }
 
-      chunks = []; t0 = Date.now();
-      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      mr.onstop = function () {
-        var ms = Date.now() - t0;
-        var blob = new Blob(chunks, { type: (mr.mimeType || "video/webm").split(";")[0] });
-        lastBlob = blob;
-        try { parent.postMessage({ trdasmr: "recDone", game: GAME, ms: ms, size: blob.size,
-                                   w: c.width, h: c.height, auto: !!opt.auto }, "*"); } catch (e) {}
-        if (opt.download !== false) download(blob);
-        rec = null;
-        stopBreachWatch();
-        say("kayıt bitti · " + (ms / 1000).toFixed(1) + " sn · " + (blob.size / 1048576).toFixed(1) + " MB");
-      };
+      breachSeen = false;
+      job = { mr: mr, chunks: [], t0: Date.now(), canvas: c, opt: opt, limit: (opt.maxMs || 240000) };
+      mr.ondataavailable = function (e) { if (job && e.data && e.data.size) job.chunks.push(e.data); };
+      mr.onstop = function () { deliver(); };
+      try { mr.start(500); } catch (e) { job = null; return false; }
 
-      rec = { mr: mr, canvas: c, auto: !!opt.auto };
-      try { mr.start(400); } catch (e) { rec = null; return false; }
-      say("kayıt başladı · " + c.width + "×" + c.height + " · 48 Mbps");
-      try { parent.postMessage({ trdasmr: "recStarted", game: GAME, w: c.width, h: c.height, auto: !!opt.auto }, "*"); } catch (e) {}
-      if (opt.stopOnBreach !== false) startBreachWatch();
+      watchBreach(opt.stopOnBreach !== false);
+      tell({ trdasmr: "prodStarted", game: GAME, w: c.width, h: c.height, label: opt.label || GAME });
+      toast("Üretim başladı · " + c.width + "×" + c.height + " · 48 Mbps");
+
+      // zaman aşımı koruması
+      job.timer = setInterval(function () {
+        if (!job) return;
+        if (Date.now() - job.t0 > job.limit) { tell({ trdasmr: "prodTimeout", game: GAME }); finish(); }
+      }, 1000);
       return true;
     }
 
-    function stop() {
-      if (!rec) return;
-      try { if (rec.mr.state !== "inactive") rec.mr.stop(); } catch (e) {}
+    function finish() {
+      if (!job) return;
+      watchBreach(false);
+      if (job.timer) clearInterval(job.timer);
+      try { if (job.mr.state !== "inactive") job.mr.stop(); } catch (e) { deliver(); }
     }
 
-    function download(blob) {
+    function deliver() {
+      var j = job; job = null;
+      if (!j) return;
+      var ms = j.opt.cutMs || (Date.now() - j.t0);
+      var blob = new Blob(j.chunks, { type: (j.mr.mimeType || "video/webm").split(";")[0] });
+      lastBlob = blob; lastMs = ms;
+      var info = {
+        trdasmr: "prodDone", game: GAME, ms: ms, size: blob.size,
+        w: j.canvas.width, h: j.canvas.height, ts: Date.now()
+      };
+      if (blob.size <= 6 * 1048576) {
+        var rd = new FileReader();
+        rd.onload = function () { info.b64 = rd.result; tell(info); };
+        rd.onerror = function () { tell(info); };
+        try { rd.readAsDataURL(blob); } catch (e) { tell(info); }
+      } else {
+        tell(info);   // büyük dosya: bellekte tutmadan doğrudan indirildi
+      }
+      if (j.opt.download !== false) oneOff(blob);
+      toast("Hazır · " + (ms / 1000).toFixed(1) + " sn · " + (blob.size / 1048576).toFixed(1) + " MB");
+    }
+
+    function oneOff(blob) {
       try {
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -719,75 +773,38 @@
       } catch (e) {}
     }
 
-    /* ---- patlama algılama ---- */
-    var BREACH = /(^|[\s"'(:])(BOOM|PATLADI|PATLAMA|ÇÖKTÜ|YIKILDI|SHATTER|BREACH|KRİTİK|MAX PRESSURE)([\s"'!:.）)]|$)/i;
-    var lastCheck = 0;
-    function text() {
-      var t = "";
+    /* otomatik: oyun açılırken "otokayit" açıksa kendiliğinden üret */
+    function auto() {
       try {
-        var els = document.querySelectorAll("[class*='absolute'],[class*='fixed'],header,footer,[class*='toast'],[class*='badge']");
-        for (var i = 0; i < els.length && t.length < 1400; i++) {
-          var el = els[i];
-          if (el.closest && el.closest("[data-trdasmr-nav]")) continue;
-          t += " " + (el.textContent || "");
-        }
-      } catch (e) {}
-      if (!t.trim() && document.body) t = (document.body.innerText || "").slice(0, 1400);
-      return t;
-    }
-    function check() {
-      if (!rec) return;
-      var now = Date.now();
-      if (now - lastCheck < 150) return;
-      lastCheck = now;
-      if (BREACH.test(text())) {
-        say("patlama algılandı · kayıt kesiliyor");
-        stopBreachWatch();
-        setTimeout(stop, 250);   // patlama anını kaçırma
-      }
-    }
-    function startBreachWatch() {
-      if (breachTimer || !window.MutationObserver) return;
-      var mo = new MutationObserver(check);
-      try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
-      breachTimer = mo;
-    }
-    function stopBreachWatch() {
-      if (breachTimer) { try { breachTimer.disconnect(); } catch (e) {} breachTimer = null; }
+        if (/[?&]uretim=1/.test(location.search)) return;   // üretim kuyruğu kendi yönetir
+        if (ls("trdasmr:otokayit", "0") !== "1") return;
+      } catch (e) { return; }
+      setTimeout(function () { if (!job) start({ auto: true }); }, 1600);
+      setTimeout(function () { if (!job) start({ auto: true }); }, 3400);
     }
 
-    function say(msg) {
-      try { parent.postMessage({ trdasmr: "recLog", game: GAME, msg: msg }, "*"); } catch (e) {}
-      toast(msg);
-    }
-
-    /* API */
-    window.TRD.core.rec = {
-      start: start, stop: stop,
-      active: function () { return !!rec; },
-      download: function () { if (lastBlob) download(lastBlob); },
+    window.TRD.core.prod = {
+      start: start, stop: finish,
+      active: function () { return !!job; },
+      download: function () { if (lastBlob) oneOff(lastBlob); },
       autoOn: function () { return ls("trdasmr:otokayit", "0") === "1"; },
       setAuto: function (v) { lsSet("trdasmr:otokayit", v ? "1" : "0"); }
     };
+    window.TRD.core.rec = window.TRD.core.prod;   // geriye uyum
 
-    /* mesajlar */
     window.addEventListener("message", function (ev) {
       var d = ev.data || {};
       if (!d) return;
-      if (d.trdasmr === "recStart") start({ auto: d.auto, fps: d.fps, stopOnBreach: d.stopOnBreach !== false, download: d.download !== false });
-      else if (d.trdasmr === "recStop") stop();
-      else if (d.trdasmr === "recDownload") window.TRD.core.rec.download();
+      if (d.trdasmr === "recStart" || d.trdasmr === "prodStart") {
+        start({ label: d.label, auto: d.auto, fps: d.fps, bitrate: d.bitrate,
+                stopOnBreach: d.stopOnBreach !== false, download: d.download === true,
+                maxMs: d.maxMs, cutMs: d.cutMs });
+      } else if (d.trdasmr === "recStop" || d.trdasmr === "prodStop") finish();
+      else if (d.trdasmr === "prodDownload") window.TRD.core.prod.download();
     });
 
-    /* otomatik: oyun açılırken kayıt açıksa başla */
-    function autoStart() {
-      if (!window.TRD.core.rec.autoOn()) return;
-      // sahne kurulsun
-      setTimeout(function () { if (!rec) start({ auto: true }); }, 1400);
-      setTimeout(function () { if (!rec) start({ auto: true }); }, 3200);
-    }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", autoStart);
-    else autoStart();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto);
+    else auto();
   })();
 
   /* ======================================================================== */
