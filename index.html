@@ -27,6 +27,36 @@
   .cell .nm{font-size:10px;font-weight:700;line-height:1.22;min-height:24px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
+
+  /* klasör kartı + varyantlar */
+  .cell .sq .cnt{position:absolute;bottom:4px;right:4px;border-radius:5px;background:rgba(0,0,0,.6);
+    color:#ffb27a;font:800 8.5px/1 ui-monospace,monospace;padding:3px 4px;border:1px solid rgba(255,138,61,.45)}
+  .cell.folder .sq::after{content:"";position:absolute;inset:0;border-radius:13px;
+    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+  .cell.folder .sq{box-shadow:inset 0 -3px 0 rgba(255,138,61,.35)}
+  .cell.sub .sq{transform:scale(.96)}
+  .cell.sub .nm{color:#b9b9cc}
+  .cell.sub .no{background:#2a2a3c;color:#cfcfe4}
+  /* klasör sayfası */
+  #fold{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;
+    background:#08080c;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 76px)}
+  #fold.on{display:flex}
+  #fold .fh{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+  #fold .fh button{border:1px solid #26263a;background:#12121a;color:#ececf5;border-radius:10px;
+    width:34px;height:34px;font-size:15px;cursor:pointer;flex:0 0 auto}
+  #fold .fh b{font-size:14px;font-weight:800}
+  #fold .fh small{margin-left:auto;font:600 10px ui-monospace,monospace;color:#464659}
+  #fold .fg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;padding-bottom:10px}
+  @media (min-width:760px){ #fold .fg{grid-template-columns:repeat(6,1fr)} }
+  /* oyun ayarları sayfası */
+  #setg{position:fixed;inset:0;z-index:46;display:none;flex-direction:column;background:#08080c}
+  #setg.on{display:flex}
+  #setg .sh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#0b0b11}
+  #setg .sh button{border:1px solid #26263a;background:#12121a;color:#ececf5;border-radius:10px;
+    width:34px;height:34px;font-size:15px;cursor:pointer}
+  #setg .sh b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #setg .sv{flex:1 1 auto;position:relative;overflow:hidden}
   /* ---------- tek ayar/marka paneli ---------- */
   /* ---------- mobil alt menü ---------- */
   #nav{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
@@ -50,15 +80,6 @@
     padding:10px 14px;font:700 11.5px inherit;font-family:inherit;opacity:0;pointer-events:none;
     transition:all .2s ease;max-width:86vw;text-align:center}
   #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-  #recBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 114px);z-index:22;
-    width:44px;height:44px;border-radius:50%;border:1px solid #3a2430;background:#1a1016;
-    color:#ff9b9b;font-size:15px;cursor:pointer}
-  #recBtn.on{border-color:rgba(255,90,90,.8);background:rgba(255,90,90,.18);animation:recPulse 1.4s infinite}
-  @keyframes recPulse{50%{opacity:.55}}
-  #recInfo{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 120px);z-index:22;
-    background:#15151f;border:1px solid #2a2a3a;border-radius:9px;padding:6px 10px;
-    font:700 10px ui-monospace,monospace;color:#ff9b9b;display:none}
-  #recInfo.on{display:block}
   /* kart seçim işareti */
   .cell{position:relative}
   .pick{position:absolute;top:5px;left:5px;z-index:3;width:20px;height:20px;border-radius:6px;
@@ -81,6 +102,10 @@
   #gearBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
     width:44px;height:44px;border-radius:50%;border:1px solid #262635;background:#12121a;
     color:#9aa;font-size:17px;cursor:pointer}
+  #backHome{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:65;
+    width:42px;height:42px;border-radius:50%;border:1px solid #2a2a3a;background:#12121a;
+    color:#ececf5;font-size:17px;cursor:pointer;display:none;place-items:center}
+  #backHome.on{display:grid}
   #panel{position:fixed;inset:auto 0 0 0;z-index:60;display:none;flex-direction:column;max-height:78vh;
     background:#0e0e15;border-top:1px solid #1d1d29;border-radius:16px 16px 0 0;color:#ececf5;
     box-shadow:0 -16px 44px rgba(0,0,0,.6);font-size:12px}
@@ -117,21 +142,22 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v35</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v36</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
 <nav id="nav">
-  <button data-tab="all" class="on"><i>▦</i>Tümü</button>
+  <button data-tab="all" class="on"><i>▦</i>Klasör</button>
+  <button data-tab="flat"><i>☷</i>Hepsi</button>
   <button data-tab="fizik"><i>⚙</i>Fizik</button>
   <button data-tab="ezme"><i>✂</i>Ezme</button>
   <button id="navLast"><i>▶</i>Son oyun</button>
   <button id="navGear"><i>⚙</i>Ayarlar</button>
+  <button id="navHome"><i>⌂</i>Klasör</button>
 </nav>
 <div id="toast"></div>
-<button id="recBtn" title="Sahneyi kaydet (patlamada kes)">●</button>
-<div id="recInfo"></div>
 <button id="gearBtn" aria-label="Ayarlar">⚙</button>
+<button id="backHome" aria-label="Klasörlere dön" style="display:none">⌂</button>
 <div id="panel">
   <div class="ph">TrdAsmr · Ayarlar
     <button id="panelClose">Kapat</button>
@@ -164,30 +190,8 @@
       <div class="seg"><button id="resetGame">Bu oyunu varsayılana döndür</button></div>
     </div>
 
-    <h6>İzlemeden üretim (kayıt)</h6>
-    <div class="r">
-      <label>Seçim</label>
-      <div class="seg">
-        <button id="prodAll">Tümünü seç</button>
-        <button id="prodNone">Temizle</button>
-      </div>
-    </div>
-    <div class="r">
-      <label>Uzunluk</label>
-      <div class="seg" id="prodLen">
-        <button data-v="breach" class="on">Patlamaya kadar</button>
-        <button data-v="15000">15 sn</button>
-        <button data-v="30000">30 sn</button>
-        <button data-v="60000">60 sn</button>
-      </div>
-    </div>
-    <div class="r">
-      <label>Üretim</label>
-      <div class="seg"><button id="prodGo">▶ Başlat</button><button id="prodStop">■ Durdur</button></div>
-    </div>
-    <p class="note" id="prodNote">Oyunları kartların köşesinden işaretle, Başlat'a bas ve git çayını iç. Her oyun sırayla arka planda kaydedilir, patlama anında kesilir ve dosya iner. Sen hiçbir şey izlemek zorunda değilsin.</p>
-    <div id="prodList"></div>
-    <p class="note">Tarayıcı "birden fazla dosya indirmeye izin ver" diye sorarsa <b>İzin Ver</b>'e bas; 16 oyunu tek seferde indirebilirsin.</p>
+    <h6>Kayıt</h6>
+    <p class="note">Kayıt artık <b>oyunun kendi kayıt düğmesiyle</b> yapılıyor. Oyunun içindeki kayıt düğmesi neyi yapıyorsa aynısı — alt menüdeki <b>● Kayıt</b> düğmesi de aynı düğmeye basar. Kalite yine tek yerden 48 Mbps'e çekilir.</p>
 
     <h6>Varsayılanlar</h6>
     <div class="r">
@@ -196,6 +200,19 @@
     </div>
     <p class="note" id="saveInfo">Kayıtlı ayar: —</p>
   </div>
+</div>
+
+
+<div id="fold">
+  <div class="fh"><button id="foldBack">←</button><b id="foldName">Klasör</b><small id="foldCnt"></small></div>
+  <div class="fg" id="foldGrid"></div>
+</div>
+
+<div id="setg">
+  <div class="sh"><button id="setBack">←</button><b id="setName">Ayarlar</b>
+    <button id="setDefault" style="margin-left:auto;width:auto;padding:0 12px;font:700 10.5px inherit" title="Bu oyunun ayarlarını varsayılana döndür">↺ varsayılan</button>
+  </div>
+  <div class="sv"><iframe id="setFrame" title="Ayarlar"></iframe></div>
 </div>
 
 <div id="app">
@@ -217,6 +234,7 @@
   const $ = id => document.getElementById(id);
   const grid = $("grid"), app = $("app"), frame = $("frame");
   let cur = null;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const post = m => { try { frame.contentWindow.postMessage(m, "*"); } catch (e) {} };
   const LOGX = [];
   function log(t){ LOGX.push(t); }
@@ -261,125 +279,100 @@
 
 
   /* ---------------- sahne kaydı (kabuk tarafı) ---------------- */
-  const RSA = "trdasmr:otokayit";
-  const recAutoOn = () => { try { return localStorage.getItem(RSA) === "1"; } catch (e) { return false; } };
-  let recOn = false, recT0 = 0, recTick = 0;
+  let recOn = false;
 
-  function paintRec() {
-    $("recBtn").classList.toggle("on", recOn);
-    $("recInfo").classList.toggle("on", recOn);
-  }
-  $("recBtn").onclick = () => {
-    if (!cur) { toast("Önce bir oyun aç"); return; }
-    if (recOn) post({ trdasmr: "prodStop" });
-    else post({ trdasmr: "prodStart", fps: 60, stopOnBreach: true, download: true });
-  };
+  function paintRec() { /* oyunun kendi kayıt düğmesi kullanılıyor */ }
 
 
-  /* ---------------- izlemeden üretim (kayıt) ---------------- */
-  const PRD = "trdasmr:uretim";
-  const PICK = "trdasmr:uretim:secim";
-  let prodQ = [], prodRun = false, prodCur = null, prodJob = null, prodIdx = -1, prodTimer = 0;
-  const loadPick = () => { try { return JSON.parse(localStorage.getItem(PICK) || "[]") || []; } catch (e) { return []; } };
-  const savePick = a => { try { localStorage.setItem(PICK, JSON.stringify(a)); } catch (e) {} };
-  const prdOpts = () => { try { return JSON.parse(localStorage.getItem(PRD) || '{"len":"breach"}'); } catch (e) { return { len: "breach" }; } };
-  const prdSet = o => { try { localStorage.setItem(PRD, JSON.stringify(Object.assign(prdOpts(), o))); } catch (e) {} };
-
-  function prodPaint() {
-    const o = prdOpts();
-    document.querySelectorAll("#prodLen button").forEach(b => b.classList.toggle("on", b.dataset.v === o.len));
-    document.querySelectorAll(".cell").forEach(c => {
-      const id = c.dataset.id;
-      c.classList.toggle("sel", loadPick().indexOf(id) >= 0);
+  /* ---------------- klasör + oyun ayarları ---------------- */
+  let foldG = null;
+  function openFolder(g) {
+    foldG = g;
+    FLAT = false;
+    $("foldName").textContent = g.name;
+    const ms = MODES[g.id] || [];
+    $("foldCnt").textContent = Math.max(1, ms.length) + " oyun";
+    const fg = $("foldGrid");
+    fg.innerHTML = "";
+    const list = ms.length ? ms : [{ id: null, name: g.name, tag: g.tag }];
+    list.forEach((m, k) => {
+      const b = document.createElement("button");
+      b.className = "cell sub";
+      b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
+        esc(g.icon || "▶") + '<span class="no">' + (k + 1) + '</span></div>' +
+        '<div class="nm">' + esc(m.name) + '</div>';
+      b.onclick = () => {
+        $("fold").classList.remove("on");
+        open({ id: g.id + (m.id ? "?m=" + encodeURIComponent(m.id) : ""), name: m.name,
+               cat: g.cat, mode: m.id || null, base: g.id });
+      };
+      const st = document.createElement("button");
+      st.className = "pick"; st.textContent = "⚙"; st.title = "Bu oyunun ayarları";
+      st.onclick = ev => {
+        ev.stopPropagation();
+        openSettings({ id: g.id + (m.id ? "?m=" + encodeURIComponent(m.id) : ""), name: m.name, mode: m.id || null, base: g.id });
+      };
+      b.appendChild(st);
+      fg.appendChild(b);
     });
-    const sel = loadPick();
-    $("prodNote").innerHTML = sel.length
-      ? "<b>" + sel.length + " oyun seçili.</b> Başlat'a bas, sen hiçbir şey izleme — dosyalar sırayla iner."
-      : "Oyunları kartların köşesinden işaretle, Başlat'a bas ve git çayını iç. Her oyun sırayla arka planda kaydedilir, patlama anında kesilir ve dosya iner.";
+    $("fold").classList.add("on");
+    $("backHome").classList.add("on");
+    navShow(true);
   }
-
-
-  $("prodAll").onclick = () => { savePick(GAMES.map(g => g.id)); prodPaint(); };
-  $("prodNone").onclick = () => { savePick([]); prodPaint(); };
-  $("prodLen").onclick = e => { const b = e.target.closest("button"); if (!b) return; prdSet({ len: b.dataset.v }); prodPaint(); };
-
-  function prodItem(id) {
-    let el = document.querySelector('#prodList .it[data-id="' + id + '"]');
-    if (!el) {
-      const g = GAMES.find(x => x.id === id) || { name: id };
-      el = document.createElement("div");
-      el.className = "it"; el.dataset.id = id;
-      el.innerHTML = '<b>' + esc(g.name) + '</b><small>sırada</small>';
-      $("prodList").appendChild(el);
-    }
-    return el;
-  }
-
-  function prodEnqueue(ids) {
-    prodQ = prodQ.concat(ids.filter(id => prodQ.indexOf(id) < 0));
-    prodQ.forEach(prodItem);
-  }
-
-  $("prodGo").onclick = () => {
-    const sel = loadPick();
-    if (!sel.length) { toast("Önce oyun seç (kartın köşesindeki kutu)"); return; }
-    $("panel").classList.remove("on");
-    $("prodList").innerHTML = "";
-    prodQ = []; prodRun = true;
-    prodEnqueue(sel);
-    log("üretim: " + sel.length + " oyun kuyruğa alındı");
-    if (!prodCur) prodNext();
-  };
-  $("prodStop").onclick = () => {
-    prodRun = false; prodQ = [];
-    clearTimeout(prodTimer);
-    if (prodCur) post({ trdasmr: "prodStop" });
-    toast("Üretim durduruldu");
+  $("foldBack").onclick = () => { $("fold").classList.remove("on"); $("backHome").classList.remove("on"); };
+  $("backHome").onclick = () => {
+    $("setg").classList.remove("on");
+    $("fold").classList.toggle("on");
+    $("fold").classList.contains("on") ? renderGrid() : null;
   };
 
-  document.querySelectorAll('[data-tab="all"],[data-tab="fizik"],[data-tab="ezme"]').forEach(b => {
-    b.addEventListener("click", () => setTimeout(prodPaint, 60));
-  });
-
-  function prodNext() {
-    clearTimeout(prodTimer);
-    if (!prodRun || !prodQ.length) {
-      prodRun = false;
-      if (prodCur) { close(); }
-      log("üretim bitti"); toast("Üretim tamamlandı"); prodPaint(); return;
-    }
-    const id = prodQ.shift();
-    prodIdx = GAMES.findIndex(g => g.id === id);
-    const el = prodItem(id);
-    el.className = "it run"; el.querySelector("small").textContent = "başlıyor…";
-    if (prodCur) { close(); }
-    setTimeout(() => {
-      if (!prodRun) return;
-      prodCur = id;
-      open(GAMES[prodIdx], { prod: true, silent: true });
-      prodJob = { id: id, t0: Date.now(), el: el };
-      const o = prdOpts();
-      const msg = { trdasmr: "prodStart", auto: true, label: id, fps: 60, bitrate: 48000000,
-                    stopOnBreach: o.len === "breach", download: true };
-      if (o.len !== "breach") { msg.maxMs = parseInt(o.len, 10); msg.cutMs = parseInt(o.len, 10); msg.stopOnBreach = false; }
-      // sahne kurulsun diye 3 deneme
-      [1200, 3000, 5200].forEach(t2 => setTimeout(() => { if (prodRun && prodCur === id && !prodDone) post(msg); }, t2));
-      prodTimer = setTimeout(() => prodItemTimeout(id), 7000);
-    }, 260);
+  let setG = null;
+  function openSettings(g) {
+    setG = g;
+    app.classList.remove("on");
+    $("fold").classList.remove("on");
+    $("setName").textContent = (g.name || "Oyun") + " · ayarlar";
+    const base = g.base || g.id;
+    const mode = g.mode ? "&m=" + encodeURIComponent(g.mode) : "";
+    $("setFrame").src = "games/" + encodeURIComponent(base) + "/index.html?ayar=1" + mode;
+    $("setg").classList.add("on");
+    navShow(true);
+    setTimeout(fitSet, 400);
+    setTimeout(fitSet, 1500);
   }
-  let prodDone = false;
-
-  function prodItemTimeout(id) {
-    if (!prodRun || !prodJob || prodJob.id !== id) return;
-    const el = prodItem(id);
-    if (el.className.indexOf("ok") >= 0) return;
-    el.className = "it err"; el.querySelector("small").textContent = "kayıt başlamadı";
+  function fitSet() {
+    const f = $("setFrame"), box = f.parentElement;
+    const aw = box.clientWidth, ah = box.clientHeight;
+    if (!aw || !ah) return;
+    const s = Math.min(aw / 390, ah / 780);
+    f.style.transformOrigin = "top left";
+    f.style.transform = "scale(" + s.toFixed(4) + ")";
+    f.style.position = "absolute";
+    f.style.width = "390px"; f.style.height = "780px";
+    f.style.left = Math.round((aw - 390 * s) / 2) + "px";
+    f.style.top = "0px";
   }
-  function prodFail(msg) {
-    if (prodJob && prodJob.el) { prodJob.el.className = "it err"; prodJob.el.querySelector("small").textContent = msg || "hata"; }
-    prodJob = null; prodDone = false;
-    if (prodRun) prodTimer = setTimeout(prodNext, 1500);
-  }
+  $("setBack").onclick = () => {
+    $("setg").classList.remove("on");
+    $("setFrame").src = "about:blank";
+    if (setG) { const g = setG; setG = null; open(g); }
+  };
+  $("setDefault").onclick = () => {
+    if (!setG) return;
+    try {
+      const base = setG.base || setG.id;
+      const pre = "trdasmr:ayar:" + base + ":";
+      const kill = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.indexOf(pre) === 0) kill.push(k);
+      }
+      kill.forEach(k => localStorage.removeItem(k));
+      toast("Varsayılana döndü · " + kill.length + " ayar");
+    } catch (e) {}
+    $("setFrame").contentWindow.location.reload();
+  };
+  window.addEventListener("resize", () => { if ($("setg").classList.contains("on")) fitSet(); });
 
   /* ---------------- mobil alt menü ---------------- */
   const LSL = "trdasmr:son-oyun";
@@ -390,12 +383,15 @@
   document.querySelectorAll("#nav button[data-tab]").forEach(b => {
     b.onclick = () => {
       tab = b.dataset.tab;
+      FLAT = tab === "flat";
       if (app.classList.contains("on")) close();     // oyundaysa önce çık
-      navPaint(); drawGrid();
+      $("fold").classList.remove("on"); $("setg").classList.remove("on");
+      navPaint(); renderGrid();
       window.scrollTo(0, 0); $("home").scrollTop = 0;
       toast(tab === "all" ? "Tüm oyunlar" : (CATS.find(c => c.key === tab) || {}).name || tab);
     };
   });
+  $("navHome").onclick = () => { close(); FLAT = false; $("fold").classList.remove("on"); $("setg").classList.remove("on"); renderGrid(); };
   $("navGear").onclick = () => { $("panel").classList.toggle("on"); paintPanel(); };
   $("navLast").onclick = () => {
     let id = null;
@@ -507,71 +503,82 @@
   window.addEventListener("message", ev => {
     const d = ev.data || {};
     if (!d || !d.trdasmr) return;
-    if (d.trdasmr === "home") { close(); return; }
-    if (d.trdasmr === "prodStarted" || d.trdasmr === "recStarted") {
-      recOn = true; recT0 = Date.now(); paintRec();
-      clearInterval(recTick);
-      recTick = setInterval(() => {
-        const s2 = ((Date.now() - recT0) / 1000).toFixed(1);
-        $("recInfo").textContent = "● " + s2 + " sn";
-      }, 200);
-      if (prodRun && prodCur) {
-        const el = prodItem(prodCur);
-        el.className = "it run"; el.querySelector("small").textContent = "kayıtta…";
-      } else toast("Üretim başladı" + (d.auto ? " (otomatik)" : ""));
-      return;
-    }
+    if (d.trdasmr === "home") { close(); FLAT = false; $("setg").classList.remove("on"); renderGrid(); $("fold").classList.add("on"); return; }
+    if (d.trdasmr === "prodStarted" || d.trdasmr === "recStarted") { log("kayıt başladı: " + (d.game || "")); return; }
+    if (d.trdasmr === "prodDone" || d.trdasmr === "recDone") { log("kayıt indi: " + (d.ms / 1000).toFixed(1) + " sn"); return; }
+    if (d.trdasmr === "prodErr") { log("kayıt hatası: " + d.msg); return; }
     if (d.trdasmr === "prodBreach") { log("patlama algılandı: " + d.game); return; }
-    if (d.trdasmr === "prodErr") { log("üretim hatası: " + d.msg); if (prodRun) prodFail(d.msg); return; }
-    if (d.trdasmr === "prodTimeout") { log("süre doldu: " + d.game); return; }
-    if (d.trdasmr === "prodDone" || d.trdasmr === "recDone") {
-      recOn = false; clearInterval(recTick); paintRec();
-      prodDone = true;
-      if (prodJob && prodJob.el) {
-        prodJob.el.className = "it ok";
-        prodJob.el.querySelector("small").textContent = (d.ms / 1000).toFixed(1) + " sn · " + (d.size / 1048576).toFixed(1) + " MB";
-        const dl = document.createElement("button");
-        dl.className = "dl"; dl.textContent = "⤓ tekrar indir";
-        dl.onclick = () => {
-          const a = document.createElement("a");
-          a.href = d.b64; a.download = "trdasmr-" + prodJob.id + "-" + Date.now() + ".webm";
-          document.body.appendChild(a); a.click(); a.remove();
-        };
-        prodJob.el.appendChild(dl);
-      }
-      if (prodRun) {
-        prodJob = null;
-        prodTimer = setTimeout(() => { prodDone = false; prodNext(); }, 2200);
-      }
-      return;
-    }
     if (d.trdasmr === "coreReady") { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }
     if (d.trdasmr === "resetDone") { log("oyun ayarları sıfırlandı: " + d.game); paintPanel(); }
   });
 
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  GAMES.forEach((g, i) => {
-    const b = document.createElement("button");
-    b.className = "cell";
-    b.dataset.id = g.id;
-    b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
-      esc(g.icon || "▶") + '<span class="no">' + (i + 1) + '</span></div>' +
-      '<div class="nm">' + esc(g.name) + '</div>';
-    b.onclick = () => open(g);
-    const pk = document.createElement("button");
-    pk.className = "pick"; pk.textContent = "✓"; pk.title = "Üretime ekle";
-    pk.onclick = ev => {
-      ev.stopPropagation();
-      const a = loadPick(), i = a.indexOf(g.id);
-      if (i >= 0) a.splice(i, 1); else a.push(g.id);
-      savePick(a); prodPaint();
-    };
-    b.appendChild(pk);
-    grid.appendChild(b);
-  });
-  $("cnt").textContent = GAMES.length + " oyun";
-  try { prodPaint(); } catch (e) {}
+  /* ---------------- ana menü: her varyant ayrı oyun ---------------- */
+  const MODES = window.MODES || {};
+  window.TRD_SETTINGS_OPEN = false;
+  function tileList() {
+    const out = [];
+    // öne çıkan: her şey tek listede
+    GAMES.forEach(g => {
+      const ms = MODES[g.id];
+      out.push({ id: g.id + "#0", id2: g.id, mode: null, name: g.name, icon: g.icon, color: g.color,
+                 cat: g.cat, no: out.length + 1, parent: true });
+      if (ms) ms.forEach((m, k) => out.push({
+        id: g.id + "#" + m.id, id2: g.id + "?m=" + encodeURIComponent(m.id), mode: m.id,
+        name: m.name, icon: g.icon, color: g.color, cat: g.cat, no: null, parent: false, idx: k + 1
+      }));
+    });
+    return out;
+  }
+  function cardHTML(t) {
+    return '<div class="sq" style="background:linear-gradient(160deg,' + (t.color || "#191926") + ',#0c0c13)">' +
+      esc(t.icon || "▶") + '<span class="no">' + (t.parent ? t.no : "v" + t.idx) + '</span></div>' +
+      '<div class="nm">' + esc(t.name) + '</div>';
+  }
+  function tileToGame(t) {
+    const g = GAMES.find(x => x.id === t.id2.split("?")[0]) || {};
+    return { id: t.id2, name: t.name, cat: g.cat, mode: t.mode, base: t.id2 };
+  }
+  let FLAT = false;
+  function renderGrid() {
+    grid.innerHTML = "";
+    if (!FLAT) {
+      // KLASÖR KARTLARI: her klasör tek kart, içine girilir
+      GAMES.forEach(g => {
+        const ms = MODES[g.id] || [];
+        const b = document.createElement("button");
+        b.className = "cell folder" + (ms.length ? " hasSub" : "");
+        b.dataset.id = g.id;
+        b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
+          esc(g.icon || "▶") + '<span class="no">' + (GAMES.indexOf(g) + 1) + '</span>' +
+          (ms.length ? '<span class="cnt">' + ms.length + '</span>' : '') + '</div>' +
+          '<div class="nm">' + esc(g.name.replace(/^TrdAsmr /, "")) + '</div>';
+        b.onclick = () => openFolder(g);
+        const gt = document.createElement("button");
+        gt.className = "pick"; gt.textContent = "⚙"; gt.title = "Bu klasörün ayarları";
+        gt.onclick = ev => { ev.stopPropagation(); openFolder(g); };
+        b.appendChild(gt);
+        grid.appendChild(b);
+      });
+      $("cnt").textContent = GAMES.length + " klasör · " + tileList().length + " oyun";
+      return;
+    }
+    tileList().forEach(t => {
+      const b = document.createElement("button");
+      b.className = "cell" + (t.parent ? "" : " sub");
+      b.dataset.id = t.id;
+      b.innerHTML = cardHTML(t);
+      b.onclick = () => open(tileToGame(t));
+      const gt2 = document.createElement("button");
+      gt2.className = "pick"; gt2.textContent = "⚙"; gt2.title = "Ayarlar";
+      gt2.onclick = ev => { ev.stopPropagation(); openSettings(tileToGame(t)); };
+      b.appendChild(gt2);
+      grid.appendChild(b);
+    });
+  }
+  renderGrid();
+  try { $("cnt").textContent = tileList().length + " oyun"; } catch (e) {}
+
 
   function open(g, opt) {
     opt = opt || {};
@@ -579,27 +586,22 @@
     $("ttl").textContent = g.name;
     app.classList.add("on");
     navShow(true); navPaint();
+    $("backHome").classList.add("on");
   if (typeof paintRec === "function") paintRec();
     try { localStorage.setItem(LSL, g.id); } catch (e) {}
-    frame.src = "games/" + encodeURIComponent(g.id) + "/index.html" + (opt.prod ? "?uretim=1" : "");
+    const base = g.base || g.id;
+    const mode = g.mode ? "m=" + encodeURIComponent(g.mode) : "";
+    frame.src = "games/" + encodeURIComponent(base) + "/index.html" + (mode ? "?" + mode : "");
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); post({ trdasmr: "mobile" }); }, 700);
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); }, 1800);
     // otomatik sahne kaydı açıksa başlat
-    if (!opt.prod) {
-      setTimeout(() => {
-        if (!recAutoOn()) return;
-        post({ trdasmr: "prodStart", auto: true, fps: 60, stopOnBreach: true, download: true });
-      }, 1500);
-      setTimeout(() => {
-        if (!recAutoOn()) return;
-        post({ trdasmr: "prodStart", auto: true, fps: 60, stopOnBreach: true, download: true });
-      }, 3400);
-    }
+
     fit();
   }
   function close() {
     frame.src = "about:blank";
     app.classList.remove("on");
+    $("backHome").classList.remove("on");
     navShow(true); navPaint();
   if (typeof paintRec === "function") paintRec();
     cur = null;

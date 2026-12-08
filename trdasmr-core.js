@@ -393,6 +393,19 @@
       }
       // oyunun düğmelerini alta koy
       navBody.innerHTML = "";
+      // 1) oyunun KENDİ kayıt düğmesi (varsa) en başta, kırmızı
+      var rb = null;
+      try { rb = window.TRD.core.recBtn && window.TRD.core.recBtn(); } catch (e) {}
+      if (rb) {
+        var rbtn = document.createElement("button");
+        var rt = (rb.textContent || "Kayıt").replace(/\s+/g, " ").trim().slice(0, 14) || "Kayıt";
+        rbtn.textContent = "● " + rt;
+        rbtn.title = "Oyunun kendi kayıt düğmesi";
+        rbtn.style.cssText = "flex:0 0 auto;border:1px solid rgba(255,90,90,.5);background:rgba(255,90,90,.14);" +
+          "color:#ffb3b3;border-radius:9px;padding:9px 11px;font:800 10.5px ui-sans-serif;cursor:pointer";
+        rbtn.onclick = function () { try { rb.click(); } catch (e) {} setTimeout(buildNav, 120); };
+        navBody.appendChild(rbtn);
+      }
       var list = smallButtons();
       list.forEach(function (o) {
         var b = document.createElement("button");
@@ -641,170 +654,81 @@
 
   /* ======================================================================== */
   /* ======================================================================== */
-  /* 7) ÜRETİM — izlemeden, patlamaya kadar kaydet ve indir                     */
+  /* 7) AYAR MODU — oyunu panel olarak göster (?ayar=1)                          */
   /* ======================================================================== */
-  (function prod() {
-    var job = null;          // {mr, chunks, t0, opt, canvas}
-    var lastBlob = null, lastMs = 0;
+  (function settingsMode() {
+    if (!/[?&]ayar=1/.test(location.search)) return;
+    var st = document.createElement("style");
+    st.id = "trdasmr-ayar-css";
+    st.textContent = [
+      "html,body{overflow-y:auto!important;overflow-x:hidden!important;height:auto!important}",
+      "canvas{display:none!important}",
+      "body{background:#0d0d15!important;padding:8px 2px 40px!important}",
+      "header,footer,[class*=sticky]{position:static!important}",
+      /* kayıt/kalite kontrollerini en üste çek */
+      "body{padding-bottom:120px!important}"
+    ].join("\n");
+    document.documentElement.appendChild(st);
+    addResetButton();
+    function fit() {
+      try {
+        var vw = document.documentElement.clientWidth;
+        var wide = document.querySelectorAll("div,section,main,aside");
+        for (var i = 0; i < wide.length; i++) {
+          var el = wide[i];
+          if (el.closest && el.closest("[data-trdasmr-nav]")) continue;
+          if (el.scrollWidth > vw + 2) { el.style.maxWidth = "100%"; el.style.overflowX = "auto"; }
+        }
+      } catch (e) {}
+    }
+    setTimeout(fit, 600); setTimeout(fit, 1800);
+    try { parent.postMessage({ trdasmr: "ayarHazir", game: GAME }, "*"); } catch (e) {}
+  })();
 
-    function pickCanvas() {
-      var cs = document.querySelectorAll("canvas"), best = null, area = -1;
-      for (var i = 0; i < cs.length; i++) {
-        var c = cs[i], a = (c.width || 0) * (c.height || 0);
-        if (a > area) { area = a; best = c; }
+  /* ======================================================================== */
+  /* 8) KAYIT — oyunun KENDİ kayıt düğmesi kullanılır                           */
+  /*    Yeni bir kayıt motoru yok; alt menüdeki bir düğme oyunun kendi          */
+  /*    kayıt düğmesine basar. Kalite (48 Mbps) 2. bölümde zaten zorlanıyor.   */
+  /* ======================================================================== */
+  (function recButton() {
+    var REC = /(kaydet|kayıt|kaydi|record|rec\b|durdur|indir)/i;
+    function score(b) {
+      var t = (b.textContent || "") + " " + (b.getAttribute("title") || "") + " " + (b.getAttribute("aria-label") || "");
+      if (!REC.test(t)) return 0;
+      var s2 = 1;
+      if (/video/i.test(t)) s2 += 2;
+      if (/1080|kaydet/i.test(t)) s2 += 1;
+      if (b.closest("[data-trdasmr-nav]")) return 0;
+      var r; try { r = b.getBoundingClientRect(); } catch (e) { return 0; }
+      if (r.width < 8 || r.height < 8) return 0;
+      return s2;
+    }
+    function findRec() {
+      var bs = document.querySelectorAll("button,[role=button]"), best = null, bs2 = 0;
+      for (var i = 0; i < bs.length; i++) {
+        var v = score(bs[i]);
+        if (v > bs2) { bs2 = v; best = bs[i]; }
       }
       return best;
     }
-    function bestMime() {
-      var l = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
-      for (var i = 0; i < l.length; i++) {
-        try { if (window.MediaRecorder && MediaRecorder.isTypeSupported(l[i])) return l[i]; } catch (e) {}
-      }
-      return "";
-    }
-    function tell(o) { try { parent.postMessage(o, "*"); } catch (e) {} }
-
-    /* ---- patlama algılama ---- */
-    var BREACH = /(BOOM|PATLADI|PATLAMA|PATLAR|ÇÖKTÜ|YIKILDI|SHATTER|BREACH|KRİTİK|İNFLAK|INFLATION)/i;
-    function sceneText() {
-      var t = "";
-      try {
-        var els = document.querySelectorAll("[class*='absolute'],[class*='fixed'],header,footer,[class*='toast'],[class*='badge']");
-        for (var i = 0; i < els.length && t.length < 1600; i++) {
-          var el = els[i];
-          if (el.closest && el.closest("[data-trdasmr-nav]")) continue;
-          t += " " + (el.textContent || "");
-        }
-      } catch (e) {}
-      if (!t.trim() && document.body) t = (document.body.innerText || "").slice(0, 1600);
-      return t;
-    }
-    var breachSeen = false, lastCheck = 0, mo = null;
-    function watchBreach(on) {
-      if (!on) { if (mo) { try { mo.disconnect(); } catch (e) {} mo = null; } return; }
-      if (mo || !window.MutationObserver) return;
-      mo = new MutationObserver(function () {
-        if (!job || breachSeen) return;
-        var now = Date.now();
-        if (now - lastCheck < 200) return;
-        lastCheck = now;
-        if (BREACH.test(sceneText())) {
-          breachSeen = true;
-          tell({ trdasmr: "prodBreach", game: GAME });
-          setTimeout(finish, 350);   // patlama anı kareye girsin
-        }
-      });
-      try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
-    }
-
-    /* ---- kayıt ---- */
-    function start(opt) {
-      opt = opt || {};
-      if (job) return true;
-      var c = pickCanvas();
-      if (!c || !c.captureStream) { tell({ trdasmr: "prodErr", game: GAME, msg: "Sahne (canvas) bulunamadı" }); return false; }
-      var stream;
-      try { stream = c.captureStream(opt.fps || 60); } catch (e) { tell({ trdasmr: "prodErr", game: GAME, msg: "captureStream yok" }); return false; }
-
-      var mime = bestMime(), mr;
-      try {
-        mr = new window.MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: (opt.bitrate || 48000000) });
-      } catch (e) {
-        try { mr = new window.MediaRecorder(stream); }
-        catch (e2) { tell({ trdasmr: "prodErr", game: GAME, msg: "MediaRecorder yok" }); return false; }
-      }
-
-      breachSeen = false;
-      job = { mr: mr, chunks: [], t0: Date.now(), canvas: c, opt: opt, limit: (opt.maxMs || 240000) };
-      mr.ondataavailable = function (e) { if (job && e.data && e.data.size) job.chunks.push(e.data); };
-      mr.onstop = function () { deliver(); };
-      try { mr.start(500); } catch (e) { job = null; return false; }
-
-      watchBreach(opt.stopOnBreach !== false);
-      tell({ trdasmr: "prodStarted", game: GAME, w: c.width, h: c.height, label: opt.label || GAME });
-      toast("Üretim başladı · " + c.width + "×" + c.height + " · 48 Mbps");
-
-      // zaman aşımı koruması
-      job.timer = setInterval(function () {
-        if (!job) return;
-        if (Date.now() - job.t0 > job.limit) { tell({ trdasmr: "prodTimeout", game: GAME }); finish(); }
-      }, 1000);
-      return true;
-    }
-
-    function finish() {
-      if (!job) return;
-      watchBreach(false);
-      if (job.timer) clearInterval(job.timer);
-      try { if (job.mr.state !== "inactive") job.mr.stop(); } catch (e) { deliver(); }
-    }
-
-    function deliver() {
-      var j = job; job = null;
-      if (!j) return;
-      var ms = j.opt.cutMs || (Date.now() - j.t0);
-      var blob = new Blob(j.chunks, { type: (j.mr.mimeType || "video/webm").split(";")[0] });
-      lastBlob = blob; lastMs = ms;
-      var info = {
-        trdasmr: "prodDone", game: GAME, ms: ms, size: blob.size,
-        w: j.canvas.width, h: j.canvas.height, ts: Date.now()
-      };
-      if (blob.size <= 6 * 1048576) {
-        var rd = new FileReader();
-        rd.onload = function () { info.b64 = rd.result; tell(info); };
-        rd.onerror = function () { tell(info); };
-        try { rd.readAsDataURL(blob); } catch (e) { tell(info); }
-      } else {
-        tell(info);   // büyük dosya: bellekte tutmadan doğrudan indirildi
-      }
-      if (j.opt.download !== false) oneOff(blob);
-      toast("Hazır · " + (ms / 1000).toFixed(1) + " sn · " + (blob.size / 1048576).toFixed(1) + " MB");
-    }
-
-    function oneOff(blob) {
-      try {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "trdasmr-" + GAME + "-" + Date.now() + ".webm";
-        a.style.display = "none";
-        (document.body || document.documentElement).appendChild(a);
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 10000);
-      } catch (e) {}
-    }
-
-    /* otomatik: oyun açılırken "otokayit" açıksa kendiliğinden üret */
-    function auto() {
-      try {
-        if (/[?&]uretim=1/.test(location.search)) return;   // üretim kuyruğu kendi yönetir
-        if (ls("trdasmr:otokayit", "0") !== "1") return;
-      } catch (e) { return; }
-      setTimeout(function () { if (!job) start({ auto: true }); }, 1600);
-      setTimeout(function () { if (!job) start({ auto: true }); }, 3400);
-    }
-
-    window.TRD.core.prod = {
-      start: start, stop: finish,
-      active: function () { return !!job; },
-      download: function () { if (lastBlob) oneOff(lastBlob); },
-      autoOn: function () { return ls("trdasmr:otokayit", "0") === "1"; },
-      setAuto: function (v) { lsSet("trdasmr:otokayit", v ? "1" : "0"); }
+    /* alt menü için: oyunun kendi kayıt düğmesini döndür */
+    window.TRD.core.recBtn = findRec;
+    window.TRD.core.recToken = function () {
+      var b = findRec();
+      if (!b) return "";
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim();
+      return t.slice(0, 22);
     };
-    window.TRD.core.rec = window.TRD.core.prod;   // geriye uyum
-
+    window.TRD.core.pressRec = function () {
+      var b = findRec();
+      if (!b) { toast("Bu oyunda kayıt düğmesi yok"); return false; }
+      try { b.click(); } catch (e) { return false; }
+      return true;
+    };
     window.addEventListener("message", function (ev) {
       var d = ev.data || {};
-      if (!d) return;
-      if (d.trdasmr === "recStart" || d.trdasmr === "prodStart") {
-        start({ label: d.label, auto: d.auto, fps: d.fps, bitrate: d.bitrate,
-                stopOnBreach: d.stopOnBreach !== false, download: d.download === true,
-                maxMs: d.maxMs, cutMs: d.cutMs });
-      } else if (d.trdasmr === "recStop" || d.trdasmr === "prodStop") finish();
-      else if (d.trdasmr === "prodDownload") window.TRD.core.prod.download();
+      if (d && (d.trdasmr === "recPress")) window.TRD.core.pressRec();
     });
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto);
-    else auto();
   })();
 
   /* ======================================================================== */
@@ -825,6 +749,7 @@
     reset: resetGame,
     restore: restoreDefaults,
     toast: toast,
+    rec: null,
     saved: function () {
       var n = 0, pre = KEY.state;
       try { for (var i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").indexOf(pre) === 0) n++; } catch (e) {}
