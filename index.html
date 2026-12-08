@@ -28,6 +28,18 @@
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   /* ---------- tek ayar/marka paneli ---------- */
+  /* ---------- mobil alt menü ---------- */
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;
+    align-items:center;gap:4px;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);
+    background:rgba(10,11,16,.97);border-top:1px solid #1d1d29;backdrop-filter:blur(8px)}
+  #nav.on{display:flex}
+  #nav button{flex:1 1 0;min-width:0;border:0;background:none;color:#6f7a89;
+    font:800 9.5px/1.2 inherit;font-family:inherit;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px}
+  #nav button i{font-size:17px;font-style:normal;line-height:1}
+  #nav button.on{color:#ff8a3d}
+  body.hasNav #home{padding-bottom:calc(env(safe-area-inset-bottom) + 74px)}
+  body.hasNav #gearBtn{bottom:calc(env(safe-area-inset-bottom) + 70px)}
   #ver{font:800 9.5px ui-monospace,monospace;color:#7ef0ff;border:1px solid rgba(126,240,255,.35);
     border-radius:6px;padding:2px 5px;margin-left:auto;cursor:pointer}
   #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 62px);transform:translateX(-50%) translateY(10px);
@@ -74,10 +86,17 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v31</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v32</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
+<nav id="nav">
+  <button data-tab="all" class="on"><i>▦</i>Tümü</button>
+  <button data-tab="fizik"><i>⚙</i>Fizik</button>
+  <button data-tab="ezme"><i>✂</i>Ezme</button>
+  <button id="navLast"><i>▶</i>Son oyun</button>
+  <button id="navGear"><i>⚙</i>Ayarlar</button>
+</nav>
 <div id="toast"></div>
 <button id="gearBtn" aria-label="Ayarlar">⚙</button>
 <div id="panel">
@@ -181,6 +200,34 @@
     location.replace(location.pathname + "?v=" + Date.now());
   };
 
+
+  /* ---------------- mobil alt menü ---------------- */
+  const LSL = "trdasmr:son-oyun";
+  function navPaint() {
+    document.querySelectorAll("#nav button[data-tab]").forEach(b =>
+      b.classList.toggle("on", b.dataset.tab === tab));
+  }
+  document.querySelectorAll("#nav button[data-tab]").forEach(b => {
+    b.onclick = () => {
+      tab = b.dataset.tab;
+      if (app.classList.contains("on")) close();     // oyundaysa önce çık
+      navPaint(); drawGrid();
+      window.scrollTo(0, 0); $("home").scrollTop = 0;
+      toast(tab === "all" ? "Tüm oyunlar" : (CATS.find(c => c.key === tab) || {}).name || tab);
+    };
+  });
+  $("navGear").onclick = () => { $("panel").classList.toggle("on"); paintPanel(); };
+  $("navLast").onclick = () => {
+    let id = null;
+    try { id = localStorage.getItem(LSL); } catch (e) {}
+    const g = GAMES.find(x => x.id === id);
+    if (g) open(g); else toast("Henüz oyun açmadın");
+  };
+  function navShow(on) {
+    $("nav").classList.toggle("on", on);
+    document.body.classList.toggle("hasNav", on);
+  }
+
   /* ---------------- tek panel: marka + kalite + varsayılan ---------------- */
   const LSB = "trdasmr:marka", LSQ = "trdasmr:kalite";
   const getB = () => { try { return localStorage.getItem(LSB) || "TrdAsmr"; } catch (e) { return "TrdAsmr"; } };
@@ -280,6 +327,7 @@
   window.addEventListener("message", ev => {
     const d = ev.data || {};
     if (!d || !d.trdasmr) return;
+    if (d.trdasmr === "home") { close(); return; }
     if (d.trdasmr === "coreReady") { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }
     if (d.trdasmr === "resetDone") { log("oyun ayarları sıfırlandı: " + d.game); paintPanel(); }
   });
@@ -301,14 +349,17 @@
     cur = g;
     $("ttl").textContent = g.name;
     app.classList.add("on");
+    navShow(false);
+    try { localStorage.setItem(LSL, g.id); } catch (e) {}
     frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
-    setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }, 700);
+    setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); post({ trdasmr: "mobile" }); }, 700);
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); }, 1800);
     fit();
   }
   function close() {
     frame.src = "about:blank";
     app.classList.remove("on");
+    navShow(true); navPaint();
     cur = null;
   }
   $("back").onclick = close;
@@ -337,6 +388,7 @@
 
   brandLabel();
   if (typeof paintPanel === "function") paintPanel();
+  navShow(true); navPaint();
   const g0 = GAMES.find(x => x.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
