@@ -30,12 +30,24 @@ ok("üç mod: çoğalt / koloni / mozaik", /id:\s*"multiply"/.test(fs.readFileSy
 ok("8 makine", (fs.readFileSync(path.join(root,F,"machines.js"),"utf8").match(/class \w+ extends Machine/g)||[]).length === 8);
 ok("ses sentezi (dosyasız)", fs.readFileSync(path.join(root,F,"engine.js"),"utf8").indexOf("createBuffer") > 0);
 
-console.log("\n3) Kabuk sade");
+console.log("\n3) Tek motor (trdasmr-core)");
+const core = fs.readFileSync(path.join(root, "trdasmr-core.js"), "utf8");
+new Function(core);
+ok("16 oyunda tek motor bağlı", dirs.every(d => fs.readFileSync(path.join(root, "games", d, "index.html"), "utf8").indexOf("trdasmr-core.js") > 0));
+ok("marka merkezi", core.indexOf("FOREIGN") > 0 && core.indexOf("setBrand") > 0);
+ok("kalite merkezi (48 Mbps)", core.indexOf("48000000") > 0 && core.indexOf("videoBitsPerSecond") > 0);
+ok("ayar lokale kaydediliyor", core.indexOf("trdasmr:ayar:") > 0 && core.indexOf("restore") > 0);
+ok("varsayılana dönüş", core.indexOf("function resetGame") > 0);
+
+console.log("\n4) Kabuk sade");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 ok("satırda 4 sütun", /repeat\(4,1fr\)/.test(html));
 ok("2 sütun yok", !/repeat\(2,1fr\)/.test(html));
 ok("klasörler numaralı", html.indexOf('class="no"') > 0);
-ok("panel/kayıt/harita yok", !/modsPanel|mapPanel|MediaRecorder|Sahne Ayarları/.test(html));
+ok("tek panel var", html.indexOf('id="panel"') > 0 && html.indexOf('id="brandName"') > 0);
+ok("panelden marka + kalite + sıfırlama", html.indexOf("brandApply") > 0 && html.indexOf("qSeg") > 0
+   && html.indexOf("resetGame") > 0 && html.indexOf("resetAll") > 0);
+ok("marka her yerde (etiket)", html.indexOf("brandLabel") > 0);
 ok("16 kart", GAMES.length === 16, GAMES.length);
 
 console.log("\nSONUÇ: " + (fail ? fail + " test BAŞARISIZ" : "tüm testler geçti"));
