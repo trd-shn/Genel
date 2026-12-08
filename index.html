@@ -59,6 +59,25 @@
     background:#15151f;border:1px solid #2a2a3a;border-radius:9px;padding:6px 10px;
     font:700 10px ui-monospace,monospace;color:#ff9b9b;display:none}
   #recInfo.on{display:block}
+  /* kart seçim işareti */
+  .cell{position:relative}
+  .pick{position:absolute;top:5px;left:5px;z-index:3;width:20px;height:20px;border-radius:6px;
+    border:1px solid #3a3a4e;background:rgba(8,8,14,.85);color:transparent;font:800 11px/18px ui-sans-serif;
+    text-align:center;padding:0;cursor:pointer}
+  .cell.sel .pick{background:#ff8a3d;border-color:#ff8a3d;color:#140b04}
+  .cell.sel .sq{outline:2px solid rgba(255,138,61,.75);outline-offset:-2px}
+  /* üretim listesi */
+  #prodList{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  #prodList .it{display:flex;align-items:center;gap:8px;background:#101018;border:1px solid #1e1e2b;
+    border-radius:9px;padding:6px 8px;font:600 11px ui-sans-serif;color:#c9c9dc}
+  #prodList .it b{flex:1;font-weight:700;color:#e9e9f4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #prodList .it small{font:700 10px ui-monospace,monospace;color:#7d7d99}
+  #prodList .it button{border:1px solid #2a3a2e;background:#121a14;color:#9fe6b4;border-radius:7px;
+    padding:3px 8px;font:700 10px ui-sans-serif;cursor:pointer}
+  #prodList .it .dl{border-color:#2a3550;background:#111624;color:#9db8ff}
+  #prodList .it.run small{color:#ff8a3d}
+  #prodList .it.ok small{color:#7fe0a0}
+  #prodList .it.err small{color:#ff8080}
   #gearBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
     width:44px;height:44px;border-radius:50%;border:1px solid #262635;background:#12121a;
     color:#9aa;font-size:17px;cursor:pointer}
@@ -98,7 +117,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v34</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v35</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -145,19 +164,30 @@
       <div class="seg"><button id="resetGame">Bu oyunu varsayılana döndür</button></div>
     </div>
 
-    <h6>Sahne kaydı</h6>
+    <h6>İzlemeden üretim (kayıt)</h6>
     <div class="r">
-      <label>Otomatik</label>
-      <div class="seg" id="recAuto">
-        <button data-v="1">Açık</button>
-        <button data-v="0">Kapalı</button>
+      <label>Seçim</label>
+      <div class="seg">
+        <button id="prodAll">Tümünü seç</button>
+        <button id="prodNone">Temizle</button>
       </div>
     </div>
     <div class="r">
-      <label>Anında</label>
-      <div class="seg"><button id="recNow">● Kaydı başlat</button><button id="recStop">■ Durdur</button></div>
+      <label>Uzunluk</label>
+      <div class="seg" id="prodLen">
+        <button data-v="breach" class="on">Patlamaya kadar</button>
+        <button data-v="15000">15 sn</button>
+        <button data-v="30000">30 sn</button>
+        <button data-v="60000">60 sn</button>
+      </div>
     </div>
-    <p class="note">Kayıt sahnenin kendi canvas'ından 48 Mbps ile alınır. Patlama anında (BOOM / PATLADI / ÇÖKTÜ) kayıt kendiliğinden kesilir ve dosya iner. Oyun ayrıca hiçbir şey yapmaz — kasma olmaz.</p>
+    <div class="r">
+      <label>Üretim</label>
+      <div class="seg"><button id="prodGo">▶ Başlat</button><button id="prodStop">■ Durdur</button></div>
+    </div>
+    <p class="note" id="prodNote">Oyunları kartların köşesinden işaretle, Başlat'a bas ve git çayını iç. Her oyun sırayla arka planda kaydedilir, patlama anında kesilir ve dosya iner. Sen hiçbir şey izlemek zorunda değilsin.</p>
+    <div id="prodList"></div>
+    <p class="note">Tarayıcı "birden fazla dosya indirmeye izin ver" diye sorarsa <b>İzin Ver</b>'e bas; 16 oyunu tek seferde indirebilirsin.</p>
 
     <h6>Varsayılanlar</h6>
     <div class="r">
@@ -238,21 +268,118 @@
   function paintRec() {
     $("recBtn").classList.toggle("on", recOn);
     $("recInfo").classList.toggle("on", recOn);
-    [...$("recAuto").children].forEach(x => x.classList.toggle("on", (x.dataset.v === "1") === recAutoOn()));
   }
   $("recBtn").onclick = () => {
     if (!cur) { toast("Önce bir oyun aç"); return; }
-    if (recOn) { post({ trdasmr: "recStop" }); }
-    else { post({ trdasmr: "recStart", fps: 60, stopOnBreach: true, download: true }); }
+    if (recOn) post({ trdasmr: "prodStop" });
+    else post({ trdasmr: "prodStart", fps: 60, stopOnBreach: true, download: true });
   };
-  $("recNow").onclick = () => { if (!cur) { toast("Önce bir oyun aç"); return; } post({ trdasmr: "recStart", fps: 60, stopOnBreach: true, download: true }); $("panel").classList.remove("on"); };
-  $("recStop").onclick = () => post({ trdasmr: "recStop" });
-  $("recAuto").onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    try { localStorage.setItem(RSA, b.dataset.v); } catch (e) {}
-    paintRec();
-    toast(b.dataset.v === "1" ? "Otomatik kayıt açık — oyun açılınca başlar" : "Otomatik kayıt kapalı");
+
+
+  /* ---------------- izlemeden üretim (kayıt) ---------------- */
+  const PRD = "trdasmr:uretim";
+  const PICK = "trdasmr:uretim:secim";
+  let prodQ = [], prodRun = false, prodCur = null, prodJob = null, prodIdx = -1, prodTimer = 0;
+  const loadPick = () => { try { return JSON.parse(localStorage.getItem(PICK) || "[]") || []; } catch (e) { return []; } };
+  const savePick = a => { try { localStorage.setItem(PICK, JSON.stringify(a)); } catch (e) {} };
+  const prdOpts = () => { try { return JSON.parse(localStorage.getItem(PRD) || '{"len":"breach"}'); } catch (e) { return { len: "breach" }; } };
+  const prdSet = o => { try { localStorage.setItem(PRD, JSON.stringify(Object.assign(prdOpts(), o))); } catch (e) {} };
+
+  function prodPaint() {
+    const o = prdOpts();
+    document.querySelectorAll("#prodLen button").forEach(b => b.classList.toggle("on", b.dataset.v === o.len));
+    document.querySelectorAll(".cell").forEach(c => {
+      const id = c.dataset.id;
+      c.classList.toggle("sel", loadPick().indexOf(id) >= 0);
+    });
+    const sel = loadPick();
+    $("prodNote").innerHTML = sel.length
+      ? "<b>" + sel.length + " oyun seçili.</b> Başlat'a bas, sen hiçbir şey izleme — dosyalar sırayla iner."
+      : "Oyunları kartların köşesinden işaretle, Başlat'a bas ve git çayını iç. Her oyun sırayla arka planda kaydedilir, patlama anında kesilir ve dosya iner.";
+  }
+
+
+  $("prodAll").onclick = () => { savePick(GAMES.map(g => g.id)); prodPaint(); };
+  $("prodNone").onclick = () => { savePick([]); prodPaint(); };
+  $("prodLen").onclick = e => { const b = e.target.closest("button"); if (!b) return; prdSet({ len: b.dataset.v }); prodPaint(); };
+
+  function prodItem(id) {
+    let el = document.querySelector('#prodList .it[data-id="' + id + '"]');
+    if (!el) {
+      const g = GAMES.find(x => x.id === id) || { name: id };
+      el = document.createElement("div");
+      el.className = "it"; el.dataset.id = id;
+      el.innerHTML = '<b>' + esc(g.name) + '</b><small>sırada</small>';
+      $("prodList").appendChild(el);
+    }
+    return el;
+  }
+
+  function prodEnqueue(ids) {
+    prodQ = prodQ.concat(ids.filter(id => prodQ.indexOf(id) < 0));
+    prodQ.forEach(prodItem);
+  }
+
+  $("prodGo").onclick = () => {
+    const sel = loadPick();
+    if (!sel.length) { toast("Önce oyun seç (kartın köşesindeki kutu)"); return; }
+    $("panel").classList.remove("on");
+    $("prodList").innerHTML = "";
+    prodQ = []; prodRun = true;
+    prodEnqueue(sel);
+    log("üretim: " + sel.length + " oyun kuyruğa alındı");
+    if (!prodCur) prodNext();
   };
+  $("prodStop").onclick = () => {
+    prodRun = false; prodQ = [];
+    clearTimeout(prodTimer);
+    if (prodCur) post({ trdasmr: "prodStop" });
+    toast("Üretim durduruldu");
+  };
+
+  document.querySelectorAll('[data-tab="all"],[data-tab="fizik"],[data-tab="ezme"]').forEach(b => {
+    b.addEventListener("click", () => setTimeout(prodPaint, 60));
+  });
+
+  function prodNext() {
+    clearTimeout(prodTimer);
+    if (!prodRun || !prodQ.length) {
+      prodRun = false;
+      if (prodCur) { close(); }
+      log("üretim bitti"); toast("Üretim tamamlandı"); prodPaint(); return;
+    }
+    const id = prodQ.shift();
+    prodIdx = GAMES.findIndex(g => g.id === id);
+    const el = prodItem(id);
+    el.className = "it run"; el.querySelector("small").textContent = "başlıyor…";
+    if (prodCur) { close(); }
+    setTimeout(() => {
+      if (!prodRun) return;
+      prodCur = id;
+      open(GAMES[prodIdx], { prod: true, silent: true });
+      prodJob = { id: id, t0: Date.now(), el: el };
+      const o = prdOpts();
+      const msg = { trdasmr: "prodStart", auto: true, label: id, fps: 60, bitrate: 48000000,
+                    stopOnBreach: o.len === "breach", download: true };
+      if (o.len !== "breach") { msg.maxMs = parseInt(o.len, 10); msg.cutMs = parseInt(o.len, 10); msg.stopOnBreach = false; }
+      // sahne kurulsun diye 3 deneme
+      [1200, 3000, 5200].forEach(t2 => setTimeout(() => { if (prodRun && prodCur === id && !prodDone) post(msg); }, t2));
+      prodTimer = setTimeout(() => prodItemTimeout(id), 7000);
+    }, 260);
+  }
+  let prodDone = false;
+
+  function prodItemTimeout(id) {
+    if (!prodRun || !prodJob || prodJob.id !== id) return;
+    const el = prodItem(id);
+    if (el.className.indexOf("ok") >= 0) return;
+    el.className = "it err"; el.querySelector("small").textContent = "kayıt başlamadı";
+  }
+  function prodFail(msg) {
+    if (prodJob && prodJob.el) { prodJob.el.className = "it err"; prodJob.el.querySelector("small").textContent = msg || "hata"; }
+    prodJob = null; prodDone = false;
+    if (prodRun) prodTimer = setTimeout(prodNext, 1500);
+  }
 
   /* ---------------- mobil alt menü ---------------- */
   const LSL = "trdasmr:son-oyun";
@@ -381,22 +508,43 @@
     const d = ev.data || {};
     if (!d || !d.trdasmr) return;
     if (d.trdasmr === "home") { close(); return; }
-    if (d.trdasmr === "recStarted") {
+    if (d.trdasmr === "prodStarted" || d.trdasmr === "recStarted") {
       recOn = true; recT0 = Date.now(); paintRec();
       clearInterval(recTick);
       recTick = setInterval(() => {
         const s2 = ((Date.now() - recT0) / 1000).toFixed(1);
         $("recInfo").textContent = "● " + s2 + " sn";
       }, 200);
-      toast("Kayıt başladı" + (d.auto ? " (otomatik)" : ""));
+      if (prodRun && prodCur) {
+        const el = prodItem(prodCur);
+        el.className = "it run"; el.querySelector("small").textContent = "kayıtta…";
+      } else toast("Üretim başladı" + (d.auto ? " (otomatik)" : ""));
       return;
     }
-    if (d.trdasmr === "recDone") {
+    if (d.trdasmr === "prodBreach") { log("patlama algılandı: " + d.game); return; }
+    if (d.trdasmr === "prodErr") { log("üretim hatası: " + d.msg); if (prodRun) prodFail(d.msg); return; }
+    if (d.trdasmr === "prodTimeout") { log("süre doldu: " + d.game); return; }
+    if (d.trdasmr === "prodDone" || d.trdasmr === "recDone") {
       recOn = false; clearInterval(recTick); paintRec();
-      toast("Kayıt indi · " + (d.ms / 1000).toFixed(1) + " sn · " + (d.size / 1048576).toFixed(1) + " MB");
+      prodDone = true;
+      if (prodJob && prodJob.el) {
+        prodJob.el.className = "it ok";
+        prodJob.el.querySelector("small").textContent = (d.ms / 1000).toFixed(1) + " sn · " + (d.size / 1048576).toFixed(1) + " MB";
+        const dl = document.createElement("button");
+        dl.className = "dl"; dl.textContent = "⤓ tekrar indir";
+        dl.onclick = () => {
+          const a = document.createElement("a");
+          a.href = d.b64; a.download = "trdasmr-" + prodJob.id + "-" + Date.now() + ".webm";
+          document.body.appendChild(a); a.click(); a.remove();
+        };
+        prodJob.el.appendChild(dl);
+      }
+      if (prodRun) {
+        prodJob = null;
+        prodTimer = setTimeout(() => { prodDone = false; prodNext(); }, 2200);
+      }
       return;
     }
-    if (d.trdasmr === "recLog") { log("kayıt: " + d.msg); return; }
     if (d.trdasmr === "coreReady") { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }
     if (d.trdasmr === "resetDone") { log("oyun ayarları sıfırlandı: " + d.game); paintPanel(); }
   });
@@ -406,33 +554,47 @@
   GAMES.forEach((g, i) => {
     const b = document.createElement("button");
     b.className = "cell";
+    b.dataset.id = g.id;
     b.innerHTML = '<div class="sq" style="background:linear-gradient(160deg,' + (g.color || "#191926") + ',#0c0c13)">' +
       esc(g.icon || "▶") + '<span class="no">' + (i + 1) + '</span></div>' +
       '<div class="nm">' + esc(g.name) + '</div>';
     b.onclick = () => open(g);
+    const pk = document.createElement("button");
+    pk.className = "pick"; pk.textContent = "✓"; pk.title = "Üretime ekle";
+    pk.onclick = ev => {
+      ev.stopPropagation();
+      const a = loadPick(), i = a.indexOf(g.id);
+      if (i >= 0) a.splice(i, 1); else a.push(g.id);
+      savePick(a); prodPaint();
+    };
+    b.appendChild(pk);
     grid.appendChild(b);
   });
   $("cnt").textContent = GAMES.length + " oyun";
+  try { prodPaint(); } catch (e) {}
 
-  function open(g) {
+  function open(g, opt) {
+    opt = opt || {};
     cur = g;
     $("ttl").textContent = g.name;
     app.classList.add("on");
     navShow(true); navPaint();
   if (typeof paintRec === "function") paintRec();
     try { localStorage.setItem(LSL, g.id); } catch (e) {}
-    frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
+    frame.src = "games/" + encodeURIComponent(g.id) + "/index.html" + (opt.prod ? "?uretim=1" : "");
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); post({ trdasmr: "mobile" }); }, 700);
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); }, 1800);
     // otomatik sahne kaydı açıksa başlat
-    setTimeout(() => {
-      if (!recAutoOn()) return;
-      post({ trdasmr: "recStart", auto: true, fps: 60, stopOnBreach: true, download: true });
-    }, 1500);
-    setTimeout(() => {
-      if (!recAutoOn()) return;
-      post({ trdasmr: "recStart", auto: true, fps: 60, stopOnBreach: true, download: true });
-    }, 3400);
+    if (!opt.prod) {
+      setTimeout(() => {
+        if (!recAutoOn()) return;
+        post({ trdasmr: "prodStart", auto: true, fps: 60, stopOnBreach: true, download: true });
+      }, 1500);
+      setTimeout(() => {
+        if (!recAutoOn()) return;
+        post({ trdasmr: "prodStart", auto: true, fps: 60, stopOnBreach: true, download: true });
+      }, 3400);
+    }
     fit();
   }
   function close() {
