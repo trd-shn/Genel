@@ -27,6 +27,31 @@
   .cell .nm{font-size:10px;font-weight:700;line-height:1.22;min-height:24px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
+  /* ---------- tek ayar/marka paneli ---------- */
+  #gearBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
+    width:44px;height:44px;border-radius:50%;border:1px solid #262635;background:#12121a;
+    color:#9aa;font-size:17px;cursor:pointer}
+  #panel{position:fixed;inset:auto 0 0 0;z-index:60;display:none;flex-direction:column;max-height:78vh;
+    background:#0e0e15;border-top:1px solid #1d1d29;border-radius:16px 16px 0 0;color:#ececf5;
+    box-shadow:0 -16px 44px rgba(0,0,0,.6);font-size:12px}
+  #panel.on{display:flex}
+  #panel .ph{display:flex;align-items:center;gap:8px;padding:12px 14px 9px;border-bottom:1px solid #15151e;
+    font:800 12px ui-sans-serif;color:#9a9ab2}
+  #panel .ph button{margin-left:auto;border:1px solid #2a2a3a;background:#15151f;color:#d8d8e6;
+    border-radius:8px;padding:7px 12px;font:700 10.5px inherit;font-family:inherit;cursor:pointer}
+  #panel .pb{overflow:auto;padding:10px 14px 20px}
+  #panel h6{margin:12px 0 5px;font:800 9.5px ui-sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5f5f78}
+  #panel .r{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #14141d}
+  #panel .r label{flex:0 0 82px;color:#9a9ab2}
+  #panel input[type=text]{flex:1;background:#12121a;border:1px solid #26263a;color:#ececf5;
+    border-radius:8px;padding:8px 10px;font:600 12px inherit;font-family:inherit;min-width:0}
+  #panel .seg{display:flex;gap:5px;flex:1;flex-wrap:wrap;justify-content:flex-end}
+  #panel .seg button{border:1px solid #26263a;background:transparent;color:#8f8fa8;border-radius:8px;
+    padding:7px 9px;font:700 10px inherit;font-family:inherit;cursor:pointer}
+  #panel .seg button.on{border-color:rgba(255,138,61,.6);background:rgba(255,138,61,.14);color:#ff8a3d}
+  #panel .note{font-size:10.5px;color:#6a6a85;margin:7px 0 0;line-height:1.5}
+  #brandApply{border:1px solid rgba(126,240,255,.5);background:rgba(126,240,255,.12);color:#7ef0ff;
+    border-radius:8px;padding:8px 12px;font:800 10.5px inherit;font-family:inherit;cursor:pointer}
   #app{position:fixed;inset:0;background:#000;display:none;z-index:50;flex-direction:column}
   #app.on{display:flex}
   .bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;
@@ -44,6 +69,48 @@
 <div id="home">
   <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
+</div>
+
+<button id="gearBtn" aria-label="Ayarlar">⚙</button>
+<div id="panel">
+  <div class="ph">TrdAsmr · Ayarlar
+    <button id="panelClose">Kapat</button>
+  </div>
+  <div class="pb">
+    <h6>Marka</h6>
+    <div class="r">
+      <label>Marka adı</label>
+      <input type="text" id="brandName" placeholder="TrdAsmr" />
+      <button id="brandApply">Uygula</button>
+    </div>
+    <p class="note">Buraya yazdığın ad <b>tüm oyunlarda</b> geçer: başlık, panel, kart, alt bilgi.
+      Oyunların kendi marka yazıları da bu adla değiştirilir.</p>
+
+    <h6>Video kalitesi</h6>
+    <div class="r">
+      <label>Kayıt</label>
+      <div class="seg" id="qSeg">
+        <button data-q="max">En üst</button>
+        <button data-q="high">Yüksek</button>
+        <button data-q="mid">Orta</button>
+        <button data-q="auto">Oyunun</button>
+      </div>
+    </div>
+    <p class="note" id="qNote">Tüm oyunların kayıt motoru tek yerden: 48 Mbps, VP9, 192 kbps ses.</p>
+
+    <h6>Açık oyun</h6>
+    <div class="r">
+      <label id="curName">—</label>
+      <div class="seg"><button id="resetGame">Bu oyunu varsayılana döndür</button></div>
+    </div>
+
+    <h6>Varsayılanlar</h6>
+    <div class="r">
+      <label>Tümü</label>
+      <div class="seg"><button id="resetAll">Tüm oyun ayarlarını sıfırla</button></div>
+    </div>
+    <p class="note" id="saveInfo">Kayıtlı ayar: —</p>
+  </div>
 </div>
 
 <div id="app">
@@ -64,6 +131,113 @@
   const $ = id => document.getElementById(id);
   const grid = $("grid"), app = $("app"), frame = $("frame");
   let cur = null;
+  const post = m => { try { frame.contentWindow.postMessage(m, "*"); } catch (e) {} };
+  const LOGX = [];
+  function log(t){ LOGX.push(t); }
+
+  /* ---------------- tek panel: marka + kalite + varsayılan ---------------- */
+  const LSB = "trdasmr:marka", LSQ = "trdasmr:kalite";
+  const getB = () => { try { return localStorage.getItem(LSB) || "TrdAsmr"; } catch (e) { return "TrdAsmr"; } };
+  const setB = v => { try { localStorage.setItem(LSB, v); } catch (e) {} };
+  const getQ = () => { try { return localStorage.getItem(LSQ) || "max"; } catch (e) { return "max"; } };
+  const setQ = v => { try { localStorage.setItem(LSQ, v); } catch (e) {} };
+
+  const brandLabel = () => {
+    const b = getB() || "TrdAsmr";
+    document.querySelectorAll(".brandbar b").forEach(x => x.textContent = b);
+    document.title = b;
+    return b;
+  };
+
+  const qNote = {
+    max: "Tüm oyunların kayıt motoru tek yerden: 48 Mbps, VP9, 192 kbps ses.",
+    high: "Yüksek: 24 Mbps, VP9 — dosya daha küçük.",
+    mid: "Orta: 12 Mbps — düşük cihazlarda akıcı.",
+    auto: "Oyunun kendi bitrate ayarı kullanılır."
+  };
+
+  function paintPanel() {
+    $("brandName").value = getB();
+    const q = getQ();
+    [...$("qSeg").children].forEach(x => x.classList.toggle("on", x.dataset.q === q));
+    $("qNote").textContent = qNote[q] || qNote.max;
+    $("curName").textContent = cur ? cur.name : "—";
+    const saved = countSaved();
+    $("saveInfo").textContent = "Kayıtlı ayar: " + saved + " satır · " +
+      (cur ? "açık oyun: " + cur.name : "oyun kapalı");
+  }
+
+  function countSaved() {
+    let n = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.indexOf("trdasmr:ayar:") === 0) n++;
+      }
+    } catch (e) {}
+    return n;
+  }
+
+  $("gearBtn").onclick = () => { $("panel").classList.toggle("on"); paintPanel(); };
+  $("panelClose").onclick = () => $("panel").classList.remove("on");
+
+  $("brandApply").onclick = () => {
+    const v = ($("brandName").value || "").trim().slice(0, 28) || "TrdAsmr";
+    setB(v); brandLabel(); paintPanel();
+    post({ trdasmr: "brand", value: v });     // açık oyuna hemen uygula
+    log("marka → " + v);
+  };
+  $("brandName").onkeydown = e => { if (e.key === "Enter") $("brandApply").click(); };
+
+  $("qSeg").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    setQ(b.dataset.q); paintPanel();
+    post({ trdasmr: "quality", value: b.dataset.q });
+  };
+
+  function resetGameState() {
+    if (!cur) { alert("Önce bir oyun aç."); return; }
+    const id = cur.id;
+    let n = 0;
+    try {
+      const kill = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.indexOf("trdasmr:ayar:" + id + ":") === 0) kill.push(k);
+      }
+      kill.forEach(k => localStorage.removeItem(k));
+      n = kill.length;
+    } catch (e) {}
+    post({ trdasmr: "reset" });
+    // oyunu yeniden yükle: ayarlar sıfırdan kurulsun
+    const g = cur; close(); setTimeout(() => open(g), 60);
+    log("varsayılana döndü: " + id + " (" + n + " ayar silindi)");
+    setTimeout(paintPanel, 800);
+  }
+  $("resetGame").onclick = resetGameState;
+
+  $("resetAll").onclick = () => {
+    if (!confirm("Tüm oyunların kayıtlı ayarları silinsin mi?")) return;
+    try {
+      const kill = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || "";
+        if (k.indexOf("trdasmr:ayar:") === 0 || k === "trdasmr:duzen" || k.indexOf("trdasmr:foundry") === 0) kill.push(k);
+      }
+      kill.forEach(k => localStorage.removeItem(k));
+      log("tüm ayarlar sıfırlandı (" + kill.length + ")");
+    } catch (e) {}
+    if (cur) { const g = cur; close(); setTimeout(() => open(g), 60); }
+    paintPanel();
+  };
+
+  window.addEventListener("message", ev => {
+    const d = ev.data || {};
+    if (!d || !d.trdasmr) return;
+    if (d.trdasmr === "coreReady") { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }
+    if (d.trdasmr === "resetDone") { log("oyun ayarları sıfırlandı: " + d.game); paintPanel(); }
+  });
+
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   GAMES.forEach((g, i) => {
@@ -82,6 +256,8 @@
     $("ttl").textContent = g.name;
     app.classList.add("on");
     frame.src = "games/" + encodeURIComponent(g.id) + "/index.html";
+    setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); }, 700);
+    setTimeout(() => { post({ trdasmr: "brand", value: getB() }); }, 1800);
     fit();
   }
   function close() {
@@ -113,6 +289,8 @@
   window.addEventListener("resize", fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector(".stagebox"));
 
+  brandLabel();
+  if (typeof paintPanel === "function") paintPanel();
   const g0 = GAMES.find(x => x.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
