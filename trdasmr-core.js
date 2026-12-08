@@ -232,6 +232,51 @@
     return kill.length;
   }
 
+
+  /* ======================================================================== */
+  /* 4) OYUN İÇİ "GERİ AL" — o anki oyunun kendi ayarlarını varsayılana çevir  */
+  /* ======================================================================== */
+  function toast(msg) {
+    var t = document.getElementById("trdasmr-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "trdasmr-toast";
+      t.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(8px);" +
+        "z-index:2147483600;background:rgba(20,22,30,.97);border:1px solid #2f3444;color:#e8eef5;" +
+        "border-radius:11px;padding:10px 14px;font:700 11.5px ui-sans-serif;opacity:0;" +
+        "transition:all .2s ease;pointer-events:none;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)";
+      (document.body || document.documentElement).appendChild(t);
+    }
+    t.textContent = msg;
+    requestAnimationFrame(function () { t.style.opacity = "1"; t.style.transform = "translateX(-50%) translateY(0)"; });
+    clearTimeout(t.__h);
+    t.__h = setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translateX(-50%) translateY(8px)"; }, 1900);
+  }
+
+  function restoreDefaults(silent) {
+    var n = resetGame();
+    if (!silent) toast("Varsayılana döndü · " + n + " ayar silindi");
+    // oyunu tazele (iframe içindeysek yalnız kendimizi)
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, silent ? 0 : 650);
+  }
+
+  function addResetButton() {
+    if (document.getElementById("trdasmr-reset")) return;
+    var b = document.createElement("button");
+    b.id = "trdasmr-reset";
+    b.textContent = "↺";
+    b.title = "Bu oyunun ayarlarını varsayılana döndür";
+    b.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:2147483500;width:38px;height:38px;" +
+      "border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(16,18,25,.86);" +
+      "color:#cfe6f2;font-size:15px;line-height:1;cursor:pointer;backdrop-filter:blur(6px);" +
+      "box-shadow:0 6px 18px rgba(0,0,0,.45)";
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      restoreDefaults(false);
+    });
+    (document.body || document.documentElement).appendChild(b);
+  }
+
   /* ======================================================================== */
   /* dışa açılan API + kabuk iletişimi                                        */
   /* ======================================================================== */
@@ -248,6 +293,8 @@
     quality: quality,
     setQuality: function (q) { lsSet(KEY.quality, q); },
     reset: resetGame,
+    restore: restoreDefaults,
+    toast: toast,
     saved: function () {
       var n = 0, pre = KEY.state;
       try { for (var i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").indexOf(pre) === 0) n++; } catch (e) {}
@@ -263,6 +310,8 @@
     else if (d.trdasmr === "reset") {
       var n = resetGame();
       try { parent.postMessage({ trdasmr: "resetDone", game: GAME, n: n }, "*"); } catch (e) {}
+      toast("Varsayılana döndü · " + n + " ayar silindi");
+      setTimeout(function () { try { location.reload(); } catch (e) {} }, 600);
     } else if (d.trdasmr === "state") {
       try {
         parent.postMessage({
@@ -276,6 +325,7 @@
   /* açılış */
   function start() {
     brandLoop();
+    try { addResetButton(); } catch (e) {}
     restorePasses();
     try { parent.postMessage({ trdasmr: "coreReady", game: GAME }, "*"); } catch (e) {}
   }
