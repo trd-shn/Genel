@@ -63,6 +63,8 @@ ok("marka her yerde (etiket)", html.indexOf("brandLabel") > 0);
 ok("klasör içine giriliyor", html.indexOf('id="foldGrid"') > 0 && html.indexOf("function openFolder") > 0);
 ok("oyun ayarları ayrı ekran", html.indexOf('id="setFrame"') > 0 && html.indexOf("function openSettings") > 0);
 ok("her varyant ayrı oyun (MODES)", Object.keys(sb.window.MODES||{}).length >= 14, Object.keys(sb.window.MODES||{}).length);
+ok("VİDEO düğmesi her ekranda", html.indexOf('id="recBtn2"') > 0 && html.indexOf('id="foldRec"') > 0 && html.indexOf('id="recBtn"') > 0);
+ok("kayıt düğmesi yoksa yedek motor", core.indexOf("function fallback") > 0 && core.indexOf("captureStream") > 0);
 ok("kart köşesinde ayar düğmesi", html.indexOf('"pick"') > 0);
 ok("kayıt oyunun kendi düğmesiyle", core.indexOf("recPress") > 0 && core.indexOf("function findRec") > 0);
 ok("alt menü sabit (oyunda da)", html.indexOf("body.hasNav #app") > 0);
