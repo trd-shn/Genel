@@ -62,5 +62,6 @@ window.GAMES = [
   { id: "simforge", name: "TrdAsmr Forge X", cat: "fizik", tag: "41 ad · 5'i 1 arada panel",
     color: "#1d2a3a", icon: "🔥", new: true },
   { id: "physics-machine-lab", name: "TrdAsmr Mashine X", cat: "fizik", tag: "5 modül · 7 stil",
-    color: "#1d2a3a", icon: "🧫", group: "pmlab", new: true }
+    color: "#1d2a3a", icon: "🧫", group: "pmlab", new: true },
+  { id: "trdasmr-foundry", name: "TrdAsmr Foundry", cat: "fizik", tag: "Yeni nesil motor: çoğalt · koloni · mozaik", color: "#7ef0ff", icon: "⚙", new: true },
 ];

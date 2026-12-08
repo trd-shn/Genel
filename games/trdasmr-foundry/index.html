@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TrdAsmr Foundry</title>
+<meta name="theme-color" content="#070a0e" />
+<style>
+  :root{
+    --bg:#070a0e; --panel:#0c1118; --line:#182430; --txt:#dfeaf2; --dim:#7d96a8;
+    --acc:#7ef0ff; --hot:#ff8a3d; --ok:#9dffc9; --warn:#ffd166;
+    --r:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--txt);overflow:hidden}
+  body{
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* ---------------- üst HUD ---------------- */
+  header{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    padding:8px 10px 7px;
+    background:linear-gradient(#0b131a,#080d12);
+    border-bottom:1px solid var(--line);
+  }
+  .mark{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px;letter-spacing:.02em}
+  .mark i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);display:block}
+  .mark span{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .hud{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .pill{
+    border:1px solid var(--line);background:#0d151d;border-radius:999px;
+    padding:5px 9px;font-size:10.5px;font-weight:700;color:var(--dim);
+  }
+  .pill b{color:var(--acc);font-weight:800}
+  .ico{
+    width:32px;height:32px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line);
+    background:#0d151d;color:var(--txt);display:grid;place-items:center;font-size:14px;cursor:pointer;
+  }
+  .ico.on{border-color:rgba(126,240,255,.55);color:var(--acc);background:rgba(126,240,255,.1)}
+
+  /* ---------------- sahne ---------------- */
+  .stage{flex:1 1 auto;position:relative;min-height:0;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .overlay{position:absolute;inset:0;pointer-events:none;padding:10px}
+  .frame{
+    position:absolute;inset:8px;border:1px solid rgba(126,240,255,.14);border-radius:18px;
+    box-shadow:inset 0 0 60px rgba(126,240,255,.05);pointer-events:none;
+  }
+  .corner{position:absolute;width:14px;height:14px;border:2px solid rgba(126,240,255,.45)}
+  .corner.tl{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:6px}
+  .corner.tr{top:-1px;right:-1px;border-left:0;border-bottom:0;border-top-right-radius:6px}
+  .corner.bl{bottom:-1px;left:-1px;border-right:0;border-top:0;border-bottom-left-radius:6px}
+  .corner.br{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:6px}
+
+  /* hedef çubuğu */
+  .goal{
+    position:absolute;left:10px;right:10px;top:10px;height:5px;border-radius:99px;
+    background:rgba(255,255,255,.07);overflow:hidden;
+  }
+  .goal i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#7ef0ff,#9dffc9);transition:width .18s ease}
+  .goalLbl{position:absolute;left:12px;top:19px;font-size:9.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:rgba(126,240,255,.7)}
+
+  /* ---------------- alt makine şeridi ---------------- */
+  footer{flex:0 0 auto;background:linear-gradient(#080d12,#0b131a);border-top:1px solid var(--line)}
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 9px 6px}
+  .mode{
+    border:1px solid var(--line);background:#0d151d;border-radius:12px;color:var(--dim);
+    padding:9px 4px;font:800 11px/1.1 inherit;font-family:inherit;cursor:pointer;
+    display:flex;flex-direction:column;gap:3px;align-items:center;
+  }
+  .mode small{font:600 8.5px/1 inherit;font-family:inherit;letter-spacing:.05em;opacity:.75}
+  .mode.on{border-color:rgba(126,240,255,.55);background:rgba(126,240,255,.12);color:var(--acc)}
+  .tools{display:flex;gap:6px;padding:0 9px 9px}
+  .tool{
+    flex:1;border:1px solid var(--line);background:#0d151d;border-radius:10px;color:#b8cbd8;
+    padding:9px 5px;font:800 10.5px/1 inherit;font-family:inherit;cursor:pointer;
+  }
+  .tool:active{background:#12212c}
+  .tool.acc{border-color:rgba(255,138,61,.5);color:var(--hot);background:rgba(255,138,61,.1)}
+
+  /* ---------------- ayar çekmecesi ---------------- */
+  .drawer{
+    position:absolute;left:0;right:0;bottom:0;z-index:5;
+    background:rgba(9,14,19,.97);border-top:1px solid var(--line);
+    border-radius:16px 16px 0 0;backdrop-filter:blur(10px);
+    transform:translateY(101%);transition:transform .22s cubic-bezier(.4,0,.2,1);
+    max-height:60%;overflow:auto;
+  }
+  .drawer.open{transform:translateY(0)}
+  .drawer h5{margin:0;padding:11px 12px 7px;font:800 10px/1 inherit;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--dim)}
+  .row{display:flex;align-items:center;gap:9px;padding:7px 12px;border-top:1px solid rgba(255,255,255,.04)}
+  .row label{flex:0 0 74px;font-size:11px;color:#9db2c2}
+  .row input[type=range]{flex:1;accent-color:var(--acc);height:22px}
+  .row .v{flex:0 0 42px;text-align:right;font:700 10.5px ui-monospace,monospace;color:var(--acc)}
+  .swatches{display:flex;gap:6px;flex:1;justify-content:flex-end}
+  .sw{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+  .sw.on{outline:2px solid var(--acc);outline-offset:2px}
+
+  /* ---------------- açılış kartı ---------------- */
+  .intro{
+    position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;
+    padding:0 26px;background:radial-gradient(70% 60% at 50% 30%,rgba(126,240,255,.09),transparent 70%);
+    transition:opacity .3s ease;
+  }
+  .intro.off{opacity:0;pointer-events:none}
+  .intro h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.01em}
+  .intro h1 b{color:var(--acc)}
+  .intro p{margin:7px 0 0;font-size:12.5px;line-height:1.6;color:#9db2c2;max-width:300px}
+  .intro .keys{margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#7d96a8}
+  .intro .keys i{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;
+    border:1px solid var(--line);border-radius:5px;font-style:normal;color:var(--acc);margin-right:6px;font-size:9px}
+  .go{
+    margin-top:20px;align-self:flex-start;border:1px solid rgba(126,240,255,.5);
+    background:rgba(126,240,255,.14);color:var(--acc);border-radius:12px;
+    padding:13px 22px;font:800 12.5px/1 inherit;font-family:inherit;cursor:pointer;
+  }
+  .go:active{transform:scale(.98)}
+  .banner{
+    position:absolute;left:50%;top:52px;transform:translateX(-50%) translateY(-8px);
+    background:rgba(157,255,201,.14);border:1px solid rgba(157,255,201,.45);color:var(--ok);
+    border-radius:999px;padding:7px 14px;font:800 11px inherit;font-family:inherit;
+    opacity:0;transition:all .25s ease;pointer-events:none;white-space:nowrap;
+  }
+  .banner.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark"><i></i>TrdAsmr <span>foundry</span></div>
+  <div class="hud">
+    <div class="pill" id="fps">60 fps</div>
+    <div class="pill" id="count"><b>0</b> bilye</div>
+    <button class="ico" id="btnSound" title="Ses">♪</button>
+    <button class="ico" id="btnGear" title="Ayarlar">⚙</button>
+  </div>
+</header>
+
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+
+  <div class="overlay">
+    <div class="frame">
+      <b class="corner tl"></b><b class="corner tr"></b><b class="corner bl"></b><b class="corner br"></b>
+    </div>
+    <div class="goal"><i id="goalBar"></i></div>
+    <div class="goalLbl" id="goalLbl">hedef</div>
+  </div>
+
+  <div class="banner" id="banner">katman tamam</div>
+
+  <div class="drawer" id="drawer">
+    <h5>Ayarlar</h5>
+    <div class="row"><label>Yerçekimi</label><input type="range" id="sGrav" min="200" max="2600" step="50"><span class="v" id="vGrav"></span></div>
+    <div class="row"><label>Çoğalma</label><input type="range" id="sRate" min="30" max="260" step="5"><span class="v" id="vRate"></span></div>
+    <div class="row"><label>Parçacık</label><input type="range" id="sPart" min="0" max="1500" step="50"><span class="v" id="vPart"></span></div>
+    <div class="row"><label>Palet</label>
+      <div class="swatches" id="palettes"></div>
+    </div>
+    <div class="row"><label>Motor</label><input type="range" id="sPower" min="50" max="220" step="5"><span class="v" id="vPower"></span></div>
+  </div>
+
+  <div class="intro" id="intro">
+    <h1>Trd<b>Asmr</b> Foundry</h1>
+    <p>Bilyeler, makineler ve yerçekimi. Delgeçle çoğalt, presle ez, koloni kur ya da bilyelerle mozaik yap.</p>
+    <div class="keys">
+      <div><i>1</i>Çoğalt</div>
+      <div><i>2</i>Koloni</div>
+      <div><i>3</i>Mozaik</div>
+      <div><i>␣</i>duraklat / devam</div>
+    </div>
+    <button class="go" id="go">Başla</button>
+  </div>
+</div>
+
+<footer>
+  <div class="modes" id="modes"></div>
+  <div class="tools">
+    <button class="tool" id="btnPause">⏸ Duraklat</button>
+    <button class="tool" id="btnStep">⏭ Adım</button>
+    <button class="tool acc" id="btnBurst">✦ Patlat</button>
+    <button class="tool" id="btnReset">↺ Sıfırla</button>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="machines.js"></script>
+<script src="modes.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { World, Renderer, Sound, clamp, rnd, rndi } = window.TRD;
+  const MODES = window.MODES;
+
+  const $ = id => document.getElementById(id);
+  const cv = $("cv"), stage = $("stage");
+
+  /* ---------------- durum ---------------- */
+  const S = {
+    mode: "multiply",
+    paused: false,
+    sound: true,
+    gravity: 1500,
+    rate: 130,          // parçacık/çoğalma hız çarpanı (%)
+    parts: 900,
+    power: 100,
+    palette: "foundry"
+  };
+  try {
+    const raw = localStorage.getItem("trdasmr:foundry");
+    if (raw) Object.assign(S, JSON.parse(raw));
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem("trdasmr:foundry", JSON.stringify(S)); } catch (e) {} };
+
+  /* ---------------- çekirdek ---------------- */
+  let world, renderer, sound, G, raf = 0, last = 0, fpsAcc = 0, fpsN = 0, fpsT = 0;
+
+  const game = {
+    world: null,
+    machines: [],
+    fx(power) { /* modlar ses/parçacık için çağırır */ }
+  };
+
+  function boot(modeId) {
+    const mode = MODES[modeId] || MODES.multiply;
+    S.mode = modeId;
+    world = new World({ w: stage.clientWidth, h: stage.clientHeight, gravity: S.gravity, palette: S.palette, maxParts: S.parts });
+    renderer = new Renderer(cv, world, world.pal);
+    if (!sound) { sound = new Sound(); sound.on = S.sound; }
+    sound.boot(); sound.on = S.sound;
+
+    world.onImpact = (a, b, power, nx, ny) => {
+      if (power < 0.18) return;
+      if (Math.random() < 0.35) sound.ping(power, (a.hue || 190) / 360 * 200);
+      if (power > 0.5) {
+        world.parts.emit((a.x + (b ? b.x : a.x)) / 2, (a.y + (b ? b.y : a.y)) / 2,
+          Math.round(2 + power * 5), {
+            c: power > .75 ? world.pal.hot2 : world.pal.ball0,
+            s0: 30, s1: 60 + power * 180, l0: .15, l1: .45, r0: 1, r1: 2.6
+          });
+      }
+    };
+
+    G = { world, machines: [], fx: (p) => { if (p > .6) sound.crush(); } };
+    window.__G = G;
+    mode.init(G);
+    G.machines.forEach(m => { m.power = (m.power == null ? 1 : m.power) * (S.power / 100); });
+
+    // makine konumlarını sahneye ölçekle
+    const sw = stage.clientWidth / 390, sh = stage.clientHeight / 780;
+    G.machines.forEach(m => { m.x *= sw; m.y *= sh; if (m.w) m.w *= sw; if (m.h) m.h *= sh; });
+    if (G.core) { G.core.x *= sw; G.core.y *= sh; }
+
+    drawModeButtons();
+    $("goalLbl").textContent = mode.title + " · " + mode.tag;
+    $("goalBar").style.width = "0%";
+    last = performance.now();
+    if (!raf) loop();
+  }
+
+  /* ---------------- çevrim ---------------- */
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    now = now || performance.now();
+    let dt = (now - last) / 1000;
+    last = now;
+    if (!world) return;
+    dt = Math.min(dt, 1 / 24);
+
+    if (!S.paused) {
+      const steps = 2;
+      for (let s = 0; s < steps; s++) {
+        const h = dt / steps;
+        // makine güncellemeleri
+        for (let i = 0; i < G.machines.length; i++) {
+          const m = G.machines[i];
+          if (m.update) {
+            const p = m.power;
+            m.power = p * (S.power / 100);
+            m.update(h, world);
+            m.power = p;
+          }
+        }
+        if (MODES[S.mode].update) MODES[S.mode].update(G, h);
+        world.step(h);
+      }
+      // kadraj dışına çıkan ölüleri at
+      if (world.balls.length > 1600) world.balls = world.balls.filter(b => b.alive);
+      world.parts.step(dt);
+    }
+
+    renderer.pal = world.pal = window.TRD.PALETTES[S.palette] || world.pal;
+
+    /* çizim */
+    const ctx = renderer.ctx, dpr = renderer.dpr, w = renderer.w, h = renderer.h;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pal = renderer.pal;
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, pal.bg0); bg.addColorStop(1, pal.bg1);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    renderer.grid(ctx, w, h);
+    if (MODES[S.mode].render) MODES[S.mode].render(G, ctx, pal);
+    for (let i = 0; i < G.machines.length; i++) if (G.machines[i].render) G.machines[i].render(ctx, pal);
+    renderer.drawBalls(ctx);
+    world.parts.draw(ctx);
+
+    /* HUD */
+    const prog = MODES[S.mode].progress ? MODES[S.mode].progress(G) : 0;
+    $("goalBar").style.width = (prog * 100).toFixed(1) + "%";
+    $("count").innerHTML = "<b>" + world.count() + "</b> bilye";
+    if (prog >= 0.999) banner(MODES[S.mode].title + " tamam!");
+
+    fpsAcc += dt; fpsN++;
+    if (fpsAcc > .5) { $("fps").textContent = Math.round(fpsN / fpsAcc) + " fps"; fpsAcc = 0; fpsN = 0; }
+  }
+
+  /* ---------------- HUD ---------------- */
+  let bannerTimer = 0;
+  function banner(text) {
+    const b = $("banner");
+    b.textContent = text; b.classList.add("on");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => b.classList.remove("on"), 2200);
+    if (MODES[S.mode].progress(G) >= .999 && !G.__celebrated) {
+      G.__celebrated = true;
+      for (let i = 0; i < 40; i++) world.parts.emit(rnd(40, world.w - 40), rnd(120, 400), 3,
+        { c: i % 2 ? "#9dffc9" : "#7ef0ff", s0: 60, s1: 220, l0: .5, l1: 1.3, r0: 1, r1: 3 });
+    }
+  }
+
+  function drawModeButtons() {
+    const host = $("modes");
+    host.innerHTML = "";
+    Object.keys(MODES).forEach(k => {
+      const m = MODES[k];
+      const b = document.createElement("button");
+      b.className = "mode" + (k === S.mode ? " on" : "");
+      b.innerHTML = m.title + "<small>" + m.tag.split("·")[0].trim() + "</small>";
+      b.onclick = () => { banner(m.title); G = null; boot(k); };
+      host.appendChild(b);
+    });
+  }
+
+  /* ---------------- ayarlar ---------------- */
+  const palettes = window.TRD.PALETTES;
+  Object.keys(palettes).forEach(k => {
+    const d = document.createElement("div");
+    d.className = "sw" + (k === S.palette ? " on" : "");
+    d.style.background = "linear-gradient(135deg," + palettes[k].ball0 + "," + palettes[k].hot + ")";
+    d.title = palettes[k].name;
+    d.onclick = () => {
+      S.palette = k; save();
+      document.querySelectorAll("#palettes .sw").forEach(x => x.classList.toggle("on", x === d));
+      if (world) { world.pal = palettes[k]; renderer.pal = palettes[k]; }
+    };
+    $("palettes").appendChild(d);
+  });
+
+  const bind = (id, key, valId, fmt, after) => {
+    const el = $(id), v = $(valId);
+    el.value = S[key];
+    v.textContent = fmt ? fmt(S[key]) : S[key];
+    el.oninput = () => {
+      S[key] = +el.value; v.textContent = fmt ? fmt(S[key]) : S[key];
+      save(); if (after) after();
+    };
+  };
+  bind("sGrav", "gravity", "vGrav", v => v, () => { if (world) world.gravity = S.gravity; });
+  bind("sRate", "rate", "vRate", v => v + "%", () => {
+    if (!G || !G.machines) return;
+    G.machines.forEach(m => { if (m.basePower == null) m.basePower = m.power; });
+  });
+  bind("sPart", "parts", "vPart", v => v, () => { if (world) world.parts.max = S.parts; });
+  bind("sPower", "power", "vPower", v => v + "%");
+
+  $("btnGear").onclick = () => {
+    $("drawer").classList.toggle("open");
+    $("btnGear").classList.toggle("on");
+  };
+  $("btnSound").onclick = () => {
+    S.sound = !S.sound; save();
+    if (sound) { sound.on = S.sound; if (S.sound) sound.resume(); }
+    $("btnSound").classList.toggle("on", S.sound);
+  };
+  $("btnSound").classList.toggle("on", S.sound);
+
+  $("btnPause").onclick = () => {
+    S.paused = !S.paused;
+    $("btnPause").textContent = S.paused ? "▶ Devam" : "⏸ Duraklat";
+    $("btnPause").classList.toggle("acc", S.paused);
+  };
+  $("btnStep").onclick = () => {
+    if (!world) return;
+    for (let i = 0; i < 12; i++) { world.step(1 / 60); G.machines.forEach(m => m.update && m.update(1 / 60, world)); }
+  };
+  $("btnBurst").onclick = () => {
+    if (!world) return;
+    for (let i = 0; i < 14; i++) {
+      const b = world.add(rnd(60, world.w - 60), rnd(60, 220), rnd(7, 16), {
+        vx: rnd(-260, 260), vy: rnd(-120, 260), hue: rndi(180, 210)
+      });
+      b.hit = 1;
+    }
+    sound.crush();
+    banner("patlama");
+  };
+  $("btnReset").onclick = () => { G = null; boot(S.mode); };
+
+  /* ---------------- giriş ---------------- */
+  stage.addEventListener("pointerdown", e => {
+    if (!world || e.target.closest(".drawer") || e.target.closest(".intro")) return;
+    const r = cv.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const b = world.add(x, y, rnd(8, 15), { vx: rnd(-90, 90), vy: rnd(-40, 60), hue: rndi(180, 215) });
+    b.hit = .9;
+    world.parts.emit(x, y, 8, { c: world.pal.ball0, s0: 40, s1: 160, l0: .2, l1: .6 });
+    sound.ping(.5, 200);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === " ") { e.preventDefault(); $("btnPause").click(); }
+    if (e.key === "1") { G = null; boot("multiply"); }
+    if (e.key === "2") { G = null; boot("colony"); }
+    if (e.key === "3") { G = null; boot("mosaic"); }
+    if (e.key === "r" || e.key === "R") { G = null; boot(S.mode); }
+    if (e.key === "b" || e.key === "B") $("btnBurst").click();
+  });
+
+  window.addEventListener("resize", () => {
+    if (renderer) { renderer.resize(); }
+  });
+
+  $("go").onclick = () => {
+    $("intro").classList.add("off");
+    sound.boot(); sound.resume();
+    for (let i = 0; i < 18; i++) world.parts.emit(rnd(60, world.w - 60), rnd(200, 500), 2,
+      { c: "#7ef0ff", s0: 30, s1: 140, l0: .3, l1: .9 });
+  };
+
+  /* ---------------- başlat ---------------- */
+  boot(S.mode);
+  // sahne ölçüsü oturana kadar iki kez düzelt
+  setTimeout(() => { if (renderer) renderer.resize(); }, 120);
+  setTimeout(() => { if (renderer) renderer.resize(); }, 600);
+})();
+</script>
+</body>
+</html>
