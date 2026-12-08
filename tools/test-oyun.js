@@ -37,6 +37,9 @@ ok("16 oyunda tek motor bağlı", dirs.every(d => fs.readFileSync(path.join(root
 ok("marka merkezi", core.indexOf("FOREIGN") > 0 && core.indexOf("setBrand") > 0);
 ok("kalite merkezi (48 Mbps)", core.indexOf("48000000") > 0 && core.indexOf("videoBitsPerSecond") > 0);
 ok("ayar lokale kaydediliyor", core.indexOf("trdasmr:ayar:") > 0 && core.indexOf("restore") > 0);
+ok("mobil uyum motoru", core.indexOf("trdasmr-mobile-css") > 0 && core.indexOf("function fixLayout") > 0);
+ok("oyun içi alt menü (nav)", core.indexOf("data-trdasmr-nav") > 0 && core.indexOf("function buildNav") > 0);
+ok("oyun içi menü sayfası (sheet)", core.indexOf("openSheet") > 0);
 ok("varsayılana dönüş (oyun içi)", core.indexOf("function resetGame") > 0 && core.indexOf("addResetButton") > 0);
 ok("oyun içi geri dön düğmesi her oyunda", dirs.every(d => fs.readFileSync(path.join(root,"games",d,"index.html"),"utf8").indexOf("trdasmr-core.js") > 0));
 
@@ -49,6 +52,7 @@ ok("tek panel var", html.indexOf('id="panel"') > 0 && html.indexOf('id="brandNam
 ok("panelden marka + kalite + sıfırlama", html.indexOf("brandApply") > 0 && html.indexOf("qSeg") > 0
    && html.indexOf("resetGame") > 0 && html.indexOf("resetAll") > 0);
 ok("marka her yerde (etiket)", html.indexOf("brandLabel") > 0);
+ok("mobil alt menü (kabuk)", html.indexOf('id="nav"') > 0 && html.indexOf("navShow") > 0);
 ok("üst barda varsayılana dön", html.indexOf('id="btnDefault"') > 0);
 ok("sürüm etiketi (zorla tazele)", html.indexOf('id="ver"') > 0);
 ok("16 kart", GAMES.length === 16, GAMES.length);

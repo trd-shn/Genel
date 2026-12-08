@@ -277,6 +277,283 @@
     (document.body || document.documentElement).appendChild(b);
   }
 
+
+  /* ======================================================================== */
+  /* 5) MOBİL UYUM — tüm oyunlarda tek motor                                    */
+  /* ======================================================================== */
+  (function mobile() {
+    var MW = ls("trdasmr:mobil", "1") !== "0";   // mobil uyum açık/kapalı
+
+    function injectCSS() {
+      if (document.getElementById("trdasmr-mobile-css")) return;
+      var st = document.createElement("style");
+      st.id = "trdasmr-mobile-css";
+      st.textContent = [
+        /* sahne tam yükseklik, kaydırma yok */
+        "html,body{height:100%!important;max-width:100vw;overflow-x:hidden!important}",
+        "body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}",
+        /* dokunma hedefleri */
+        "button,[role=button]{min-height:32px;touch-action:manipulation}",
+        "input[type=range]{height:28px}",
+        /* sabit genişlikler ekrana sığsın */
+        "*{max-width:100vw}",
+        "canvas{max-width:100%!important}",
+        /* uzun metin taşmasın */
+        "body *{overflow-wrap:anywhere}",
+        /* yatay kaydırmalı panellerde tek satır */
+        ".overflow-x-auto,[class*=overflow-x]{-webkit-overflow-scrolling:touch}"
+      ].join("\n");
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    /* sabit yükseklikli taşan panelleri düzelt */
+    function fixLayout() {
+      var de = document.documentElement;
+      de.style.setProperty("--vh", window.innerHeight * .01 + "px");
+      // ekrandan geniş blokları ölçekle
+      var vw = de.clientWidth;
+      var els = document.querySelectorAll("div,section,header,footer,main");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.closest("[data-trdasmr-nav]")) continue;
+        var w = el.scrollWidth;
+        if (w > vw + 2 && !el.dataset.trdFit) {
+          el.dataset.trdFit = "1";
+          el.style.maxWidth = "100vw";
+          el.style.overflowX = "auto";
+        }
+      }
+    }
+
+    /* ---- alt mobil menü (oyunun kendi düğmeleriyle) ---- */
+    var nav = null, navBody = null;
+
+    function smallButtons() {
+      // sayfadaki kısa etiketli düğmeleri topla (oyunun kendi kontrolleri)
+      var out = [], seen = {};
+      var bs = document.querySelectorAll("button");
+      for (var i = 0; i < bs.length && out.length < 24; i++) {
+        var b = bs[i];
+        if (b.closest("[data-trdasmr-nav]")) continue;
+        var t = (b.textContent || "").replace(/\s+/g, " ").trim();
+        if (!t || t.length > 22) continue;
+        if (b.disabled) continue;
+        var r;
+        try { r = b.getBoundingClientRect(); } catch (e) { continue; }
+        if (r.width < 10 || r.height < 10) continue;
+        if (seen[t]) continue;
+        seen[t] = 1;
+        out.push({ el: b, label: t });
+      }
+      return out;
+    }
+
+    function buildNav() {
+      if (!nav) {
+        nav = document.createElement("nav");
+        nav.setAttribute("data-trdasmr-nav", "1");
+        nav.style.cssText = [
+          "position:fixed", "left:0", "right:0", "bottom:0", "z-index:2147483400",
+          "display:flex", "align-items:center", "gap:6px",
+          "padding:6px 8px calc(6px + env(safe-area-inset-bottom))",
+          "background:rgba(10,12,17,.97)", "border-top:1px solid rgba(255,255,255,.1)",
+          "overflow-x:auto", "-webkit-overflow-scrolling:touch",
+          "font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+        ].join(";");
+
+        var menuBtn = document.createElement("button");
+        menuBtn.textContent = "☰";
+        menuBtn.style.cssText = "flex:0 0 auto;width:44px;height:38px;border-radius:10px;" +
+          "border:1px solid rgba(255,255,255,.14);background:#151a22;color:#cfe6f2;font-size:16px;cursor:pointer";
+        menuBtn.onclick = function () { openSheet(); };
+
+        var home = document.createElement("button");
+        home.textContent = "⌂";
+        home.style.cssText = menuBtn.style.cssText;
+        home.onclick = function () {
+          try { parent.postMessage({ trdasmr: "home" }, "*"); } catch (e) {}
+          try { history.back(); } catch (e) {}
+        };
+
+        var reset = document.createElement("button");
+        reset.textContent = "↺";
+        reset.style.cssText = menuBtn.style.cssText;
+        reset.title = "Ayarları varsayılana döndür";
+        reset.onclick = function () { restoreDefaults(false); };
+
+        navBody = document.createElement("div");
+        navBody.style.cssText = "display:flex;gap:6px;align-items:center;flex:1 1 auto;min-width:0;overflow-x:auto";
+
+        nav.appendChild(menuBtn);
+        nav.appendChild(home);
+        nav.appendChild(reset);
+        nav.appendChild(navBody);
+        (document.body || document.documentElement).appendChild(nav);
+      }
+      // oyunun düğmelerini alta koy
+      navBody.innerHTML = "";
+      var list = smallButtons();
+      list.forEach(function (o) {
+        var b = document.createElement("button");
+        b.textContent = o.label.slice(0, 12);
+        b.style.cssText = "flex:0 0 auto;border:1px solid rgba(255,255,255,.14);background:#151a22;" +
+          "color:#d5e4ee;border-radius:9px;padding:9px 11px;font:700 10.5px ui-sans-serif;cursor:pointer";
+        b.onclick = function () { try { o.el.click(); } catch (e) {} };
+        navBody.appendChild(b);
+      });
+      if (!list.length) {
+        var s = document.createElement("span");
+        s.textContent = "bu oyunda menü düğmesi yok";
+        s.style.cssText = "font:600 10px ui-sans-serif;color:#5a6675;padding:0 4px";
+        navBody.appendChild(s);
+      }
+    }
+
+    /* tüm ayar panelini alt sayfada göster */
+    function openSheet() {
+      var sh = document.getElementById("trdasmr-sheet");
+      if (!sh) {
+        sh = document.createElement("div");
+        sh.id = "trdasmr-sheet";
+        sh.setAttribute("data-trdasmr-nav", "1");
+        sh.style.cssText = [
+          "position:fixed", "left:0", "right:0", "bottom:0", "z-index:2147483500",
+          "display:flex", "flex-direction:column", "max-height:70vh",
+          "background:#0d1117", "border-top:1px solid rgba(255,255,255,.12)",
+          "border-radius:16px 16px 0 0", "color:#e6eef6", "transform:translateY(101%)",
+          "transition:transform .22s cubic-bezier(.4,0,.2,1)",
+          "box-shadow:0 -14px 40px rgba(0,0,0,.6)",
+          "font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+        ].join(";");
+        var head = document.createElement("div");
+        head.style.cssText = "display:flex;align-items:center;gap:8px;padding:11px 13px 8px;" +
+          "border-bottom:1px solid rgba(255,255,255,.08);font:800 11.5px ui-sans-serif;color:#93a4b5";
+        head.textContent = "Ayarlar & menü";
+        var close = document.createElement("button");
+        close.textContent = "kapat";
+        close.style.cssText = "margin-left:auto;border:1px solid rgba(255,255,255,.15);background:#161d26;" +
+          "color:#cfe6f2;border-radius:8px;padding:6px 11px;font:700 10.5px ui-sans-serif;cursor:pointer";
+        close.onclick = function () { sh.style.transform = "translateY(101%)"; };
+        head.appendChild(close);
+        var body = document.createElement("div");
+        body.style.cssText = "overflow:auto;padding:6px 13px 18px;-webkit-overflow-scrolling:touch";
+        body.id = "trdasmr-sheet-body";
+        sh.appendChild(head); sh.appendChild(body);
+        (document.body || document.documentElement).appendChild(sh);
+      }
+      var body = document.getElementById("trdasmr-sheet-body");
+      body.innerHTML = "";
+
+      // 1) oyunun düğmeleri
+      var h1 = document.createElement("div");
+      h1.textContent = "MENÜ";
+      h1.style.cssText = "font:800 9.5px ui-sans-serif;letter-spacing:.1em;color:#5a6675;margin:8px 0 6px";
+      body.appendChild(h1);
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px";
+      smallButtons().forEach(function (o) {
+        var b = document.createElement("button");
+        b.textContent = o.label;
+        b.style.cssText = "border:1px solid rgba(255,255,255,.13);background:#141a23;color:#d5e4ee;" +
+          "border-radius:9px;padding:11px 6px;font:700 11px ui-sans-serif;cursor:pointer;min-height:40px";
+        b.onclick = function () { try { o.el.click(); } catch (e) {} ; sh.style.transform = "translateY(101%)"; };
+        wrap.appendChild(b);
+      });
+      body.appendChild(wrap);
+
+      // 2) sayfadaki ayar kontrolleri (range/select/checkbox)
+      var ctrls = [].slice.call(document.querySelectorAll("input,select")).filter(function (el) {
+        return el.type !== "hidden" && el.type !== "file" && !el.disabled;
+      }).slice(0, 30);
+
+      var h2 = document.createElement("div");
+      h2.textContent = "AYARLAR";
+      h2.style.cssText = "font:800 9.5px ui-sans-serif;letter-spacing:.1em;color:#5a6675;margin:14px 0 6px";
+      if (ctrls.length) body.appendChild(h2);
+
+      ctrls.forEach(function (el) {
+        var row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;gap:9px;padding:6px 0;" +
+          "border-bottom:1px solid rgba(255,255,255,.05)";
+        var lab = document.createElement("label");
+        lab.textContent = labelOf(el).slice(0, 26);
+        lab.style.cssText = "flex:0 0 92px;font-size:11px;color:#93a4b5";
+        row.appendChild(lab);
+
+        if (el.type === "range") {
+          var r = document.createElement("input");
+          r.type = "range"; r.min = el.min; r.max = el.max; r.step = el.step; r.value = el.value;
+          r.style.cssText = "flex:1;accent-color:#7ef0ff;height:26px";
+          var v = document.createElement("span");
+          v.textContent = el.value;
+          v.style.cssText = "flex:0 0 40px;text-align:right;font:700 10.5px ui-monospace,monospace;color:#7ef0ff";
+          r.oninput = function () {
+            v.textContent = r.value;
+            el.value = r.value;
+            fire(el, "input"); fire(el, "change");
+          };
+          row.appendChild(r); row.appendChild(v);
+        } else if (el.tagName === "SELECT") {
+          var s2 = document.createElement("select");
+          s2.style.cssText = "flex:1;background:#141a23;color:#dfe9f2;border:1px solid rgba(255,255,255,.13);" +
+            "border-radius:8px;padding:7px;font:600 11px ui-sans-serif;min-height:34px";
+          [].slice.call(el.options).forEach(function (op) {
+            var o2 = document.createElement("option");
+            o2.value = op.value; o2.textContent = op.text;
+            if (op.value === el.value) o2.selected = true;
+            s2.appendChild(o2);
+          });
+          s2.onchange = function () { el.value = s2.value; fire(el, "change"); fire(el, "input"); };
+          row.appendChild(s2);
+        } else if (el.type === "checkbox") {
+          var c = document.createElement("input");
+          c.type = "checkbox"; c.checked = el.checked;
+          c.style.cssText = "width:22px;height:22px;accent-color:#7ef0ff";
+          c.onchange = function () { el.checked = c.checked; fire(el, "change"); };
+          var spacer = document.createElement("div");
+          spacer.style.flex = "1";
+          row.appendChild(spacer); row.appendChild(c);
+        } else {
+          return;
+        }
+        body.appendChild(row);
+      });
+
+      // 3) varsayılana dön
+      var rb = document.createElement("button");
+      rb.textContent = "↺ Bu oyunu varsayılana döndür";
+      rb.style.cssText = "width:100%;margin-top:14px;border:1px solid rgba(255,138,61,.5);" +
+        "background:rgba(255,138,61,.12);color:#ff8a3d;border-radius:10px;padding:13px;" +
+        "font:800 11.5px ui-sans-serif;cursor:pointer";
+      rb.onclick = function () { restoreDefaults(false); };
+      body.appendChild(rb);
+
+      sh.style.transform = "translateY(0)";
+    }
+
+    function start() {
+      if (!MW) return;
+      injectCSS();
+      try { buildNav(); } catch (e) {}
+      fixLayout();
+      [300, 900, 1800, 3200, 5000].forEach(function (ms) {
+        setTimeout(function () { try { buildNav(); fixLayout(); } catch (e) {} }, ms);
+      });
+      document.addEventListener("click", function () {
+        setTimeout(function () { try { buildNav(); fixLayout(); } catch (e) {} }, 600);
+      }, true);
+      window.addEventListener("resize", function () { try { fixLayout(); } catch (e) {} });
+      window.addEventListener("orientationchange", function () {
+        setTimeout(function () { try { fixLayout(); buildNav(); } catch (e) {} }, 350);
+      });
+    }
+    window.TRD.core.mobile = {
+      nav: buildNav, sheet: openSheet, fix: fixLayout,
+      set: function (on) { lsSet("trdasmr:mobil", on ? "1" : "0"); location.reload(); }
+    };
+    start();
+  })();
+
   /* ======================================================================== */
   /* dışa açılan API + kabuk iletişimi                                        */
   /* ======================================================================== */
@@ -307,6 +584,7 @@
     if (!d || !d.trdasmr) return;
     if (d.trdasmr === "brand") { window.TRD.core.setBrand(d.value); }
     else if (d.trdasmr === "quality") { window.TRD.core.setQuality(d.value); }
+    else if (d.trdasmr === "mobile") { try { window.TRD.core.mobile.fix(); window.TRD.core.mobile.nav(); } catch (e) {} }
     else if (d.trdasmr === "reset") {
       var n = resetGame();
       try { parent.postMessage({ trdasmr: "resetDone", game: GAME, n: n }, "*"); } catch (e) {}
