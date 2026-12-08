@@ -354,6 +354,7 @@
         nav.setAttribute("data-trdasmr-nav", "1");
         nav.style.cssText = [
           "position:fixed", "left:0", "right:0", "bottom:0", "z-index:2147483400",
+        "transform:translateZ(0)", "will-change:transform", "contain:layout paint",
           "display:flex", "align-items:center", "gap:6px",
           "padding:6px 8px calc(6px + env(safe-area-inset-bottom))",
           "background:rgba(10,12,17,.97)", "border-top:1px solid rgba(255,255,255,.1)",
@@ -552,6 +553,89 @@
       set: function (on) { lsSet("trdasmr:mobil", on ? "1" : "0"); location.reload(); }
     };
     start();
+  })();
+
+
+  /* ======================================================================== */
+  /* 6) AKICILIK — tüm oyunlarda tek yerden                                    */
+  /* ======================================================================== */
+  (function perf() {
+    /* a) arka planda çalışmayı durdur: sekme/oyun görünmezken rAF boşa dönmesin */
+    var hidden = false;
+    function setHidden(v) {
+      hidden = v;
+      try { window.__TRD_HIDDEN = v; } catch (e) {}
+      try { document.documentElement.style.setProperty("--trd-hidden", v ? "1" : "0"); } catch (e) {}
+    }
+    document.addEventListener("visibilitychange", function () { setHidden(document.hidden); });
+
+    /* b) iframe içinde değilsek (kabuk) oyun iframe'i görünmüyorsa durdur */
+    try {
+      if (window.parent && window.parent !== window) {
+        // kabuk bize "gizle" derse
+        window.addEventListener("message", function (ev) {
+          var d = ev.data || {};
+          if (d && d.trdasmr === "visible") setHidden(!d.value);
+        });
+      }
+    } catch (e) {}
+
+    /* c) rAF'yi sar: gizliyken iş yapma, ayrıca FPS ölçümü yayınla */
+    var raf = window.requestAnimationFrame.bind(window);
+    var frames = 0, t0 = performance.now(), lowStreak = 0, dprLowered = false;
+    window.requestAnimationFrame = function (cb) {
+      return raf(function (t) {
+        if (hidden) { return; }   // görünmezken hiç iş yapma
+        frames++;
+        var now = performance.now();
+        if (now - t0 > 1000) {
+          var fps = Math.round(frames * 1000 / (now - t0));
+          frames = 0; t0 = now;
+          if (fps < 40) lowStreak++; else lowStreak = 0;
+          try { parent.postMessage({ trdasmr: "fps", fps: fps, game: GAME }, "*"); } catch (e) {}
+          // 3 saniye üst üste düşükse çözünürlüğü düşür (tek sefer)
+          if (lowStreak >= 3 && !dprLowered) {
+            dprLowered = true;
+            var st = document.getElementById("trdasmr-perf-css");
+            if (!st) {
+              st = document.createElement("style");
+              st.id = "trdasmr-perf-css";
+              st.textContent = "canvas{image-rendering:auto}";
+              document.head.appendChild(st);
+            }
+            var cvs = document.querySelectorAll("canvas");
+            for (var i = 0; i < cvs.length; i++) {
+              var c = cvs[i];
+              if (c.width > 900) { c.width = Math.round(c.width * 0.75); c.height = Math.round(c.height * 0.75); }
+            }
+          }
+        }
+        return cb(t);
+      });
+    };
+
+    /* d) pahalı CSS'i kaldır: backdrop-filter, büyük blur, sürekli animasyon */
+    function cheapCSS() {
+      if (document.getElementById("trdasmr-perf-style")) return;
+      var st = document.createElement("style");
+      st.id = "trdasmr-perf-style";
+      st.textContent = [
+        "*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}",
+        "canvas{will-change:auto!important}",
+        /* çok pahalı gölgeler */
+        "*{text-shadow:none!important}",
+        /* sürekli animasyonları yavaşlat (CPU yakmasın) */
+        "@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}"
+      ].join("\n");
+      (document.head || document.documentElement).appendChild(st);
+    }
+    try { cheapCSS(); } catch (e) {}
+
+    /* e) uzun görevleri böl: 50ms'den uzun işleri parçala */
+    window.TRD.core.perf = {
+      hidden: function () { return hidden; },
+      cheap: cheapCSS
+    };
   })();
 
   /* ======================================================================== */

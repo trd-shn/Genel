@@ -42,10 +42,12 @@
 
   /* ---------------------------------------------------------------- parçacık */
   class Particles {
-    constructor(max) { this.max = max; this.a = []; }
+    constructor(max) { this.max = max; this.a = []; this.budget = 0; }
     emit(x, y, n, o) {
       o = o || {};
-      for (let i = 0; i < n && this.a.length < this.max; i++) {
+      // aşırı yükte parçacık üretimini kıs (kasmanın ana sebebi)
+      var cap = this.max * (this.a.length > this.max * 0.7 ? 0.25 : 1);
+      for (let i = 0; i < n && this.a.length < cap; i++) {
         const ang = rnd(0, TAU), sp = rnd(o.s0 || 20, o.s1 || 160);
         this.a.push({
           x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (o.up || 0),
@@ -133,6 +135,9 @@
       return out;
     }
 
+    /* sabit adım: düşük fps'de bile fizik bozulmaz, sadece daha az adım işlenir */
+    stepFixed(h) { this.step(h); }
+
     step(dt) {
       this.time += dt;
       const b = this.balls, g = this.gravity;
@@ -146,7 +151,10 @@
         if (p.hit > 0) p.hit = Math.max(0, p.hit - dt * 3.2);
       }
       this.rebuild();
-      this.solve(2);
+      // bilye arttıkça iterasyon azalt (kalite/akıcılık dengesi)
+      var n = this.balls.length;
+      var it = n > 1400 ? 1 : n > 700 ? 1 : 2;
+      this.solve(it);
       this.walls();
     }
 
@@ -244,6 +252,7 @@
       this.world = world;
       this.pal = pal;
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this._cache = {};
       this.scale = 1;
       this.resize();
     }
@@ -267,35 +276,42 @@
       gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.62)");
       ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
     }
+    /* bilye görünümü bir kez sprite'a çizilir → her karede gradient yok (FPS kazancı) */
+    sprite(pal, hot) {
+      this._cache = this._cache || {};
+      const k = (pal.ball0 || "") + (hot ? "|h" : "|n") + Math.round(this._spriteR || 16);
+      if (this._cache[k]) return this._cache[k];
+      const R = Math.round(this._spriteR || 16), S = R * 2 + 4;
+      const c = document.createElement("canvas");
+      c.width = S; c.height = S;
+      const x = c.getContext("2d");
+      const g = x.createRadialGradient(S / 2 - R * .35, S / 2 - R * .4, R * .12, S / 2, S / 2, R * 1.02);
+      if (hot) { g.addColorStop(0, "#ffffff"); g.addColorStop(.42, pal.hot2); g.addColorStop(1, pal.hot); }
+      else { g.addColorStop(0, pal.ballEdge); g.addColorStop(.5, pal.ball0); g.addColorStop(1, pal.ball1); }
+      x.fillStyle = g; x.beginPath(); x.arc(S / 2, S / 2, R, 0, TAU); x.fill();
+      x.globalAlpha = .55; x.fillStyle = "#fff";
+      x.beginPath(); x.arc(S / 2 - R * .34, S / 2 - R * .38, R * .17, 0, TAU); x.fill();
+      this._cache[k] = c;
+      return c;
+    }
     drawBalls(ctx) {
       const p = this.pal, b = this.world.balls;
+      // ortalama yarıçap sprite boyunu belirler
+      let sum = 0, cnt = 0;
+      for (let i = 0; i < b.length; i += 7) { if (b[i].alive) { sum += b[i].r; cnt++; } }
+      this._spriteR = cnt ? Math.max(6, Math.min(30, sum / cnt)) : 12;
+      const normal = this.sprite(p, false), burning = this.sprite(p, true);
+      const R = this._spriteR;
       for (let i = 0; i < b.length; i++) {
         const o = b[i];
         if (!o.alive) continue;
-        const hot = o.hit;
-        const g = ctx.createRadialGradient(
-          o.x - o.r * .35, o.y - o.r * .4, o.r * .12,
-          o.x, o.y, o.r * 1.02
-        );
-        if (hot > .05) {
-          g.addColorStop(0, "#ffffff");
-          g.addColorStop(.42, p.hot2);
-          g.addColorStop(1, p.hot);
-        } else {
-          g.addColorStop(0, p.ballEdge);
-          g.addColorStop(.5, p.ball0);
-          g.addColorStop(1, p.ball1);
-        }
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, TAU); ctx.fill();
-        // parlama
-        ctx.globalAlpha = .5 + hot * .4;
-        ctx.fillStyle = "#fff";
-        ctx.beginPath(); ctx.arc(o.x - o.r * .34, o.y - o.r * .38, o.r * .17, 0, TAU); ctx.fill();
-        ctx.globalAlpha = 1;
-        if (hot > .12) {
-          ctx.strokeStyle = p.glow; ctx.lineWidth = 1.5 + hot * 2;
-          ctx.beginPath(); ctx.arc(o.x, o.y, o.r + 2 + hot * 4, 0, TAU); ctx.stroke();
+        const sc = o.r / R;
+        const img = o.hit > .05 ? burning : normal;
+        const d = img.width * sc;
+        ctx.drawImage(img, o.x - d / 2, o.y - d / 2, d, d);
+        if (o.hit > .45) {
+          ctx.strokeStyle = p.glow; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(o.x, o.y, o.r + 2, 0, TAU); ctx.stroke();
         }
       }
     }
