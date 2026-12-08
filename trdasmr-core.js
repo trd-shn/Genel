@@ -714,8 +714,63 @@
     /* alt menü ve kabuk için: oyunun kendi kayıt düğmesi */
     function press() {
       var b = findRec();
-      if (!b) { toast("Bu oyunda kayıt düğmesi yok"); return false; }
-      try { b.click(); } catch (e) { return false; }
+      if (b) { try { b.click(); return true; } catch (e) {} }
+      return fallback();          // düğme yoksa yedek motor
+    }
+
+    /* ---- yedek motor: sahnenin canvas'ından kaydet, patlamada kes, indir ---- */
+    var fb = null, fbChunks = [], fbT0 = 0, fbMo = null, BREACH = /(BOOM|PATLADI|PATLAMA|ÇÖKTÜ|YIKILDI|CRASH|KRİTİK|BREACH)/i;
+    function bigCanvas() {
+      var cs = document.querySelectorAll("canvas"), best = null, a2 = -1;
+      for (var i = 0; i < cs.length; i++) {
+        var a = (cs[i].width || 0) * (cs[i].height || 0);
+        if (a > a2) { a2 = a; best = cs[i]; }
+      }
+      return best;
+    }
+    function fallback() {
+      if (fb) { try { fb.stop(); } catch (e) {} return true; }
+      var c = bigCanvas();
+      if (!c || !c.captureStream) { toast("Bu oyunda kayıt düğmesi yok"); return false; }
+      var stream;
+      try { stream = c.captureStream(60); } catch (e) { toast("Kayıt başlatılamadı"); return false; }
+      var mime = "";
+      ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp9", "video/webm"].forEach(function (m) {
+        try { if (!mime && MediaRecorder.isTypeSupported(m)) mime = m; } catch (e) {}
+      });
+      var mr;
+      try { mr = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 48000000 }); }
+      catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { toast("Kayıt desteklenmiyor"); return false; } }
+      fbChunks = []; fbT0 = Date.now();
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) fbChunks.push(e.data); };
+      mr.onstop = function () {
+        var blob = new Blob(fbChunks, { type: (mr.mimeType || "video/webm").split(";")[0] });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "trdasmr-" + GAME + "-" + Date.now() + ".webm";
+        (document.body || document.documentElement).appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 8000);
+        toast("Video indi · " + ((Date.now() - fbT0) / 1000).toFixed(1) + " sn");
+        try { parent.postMessage({ trdasmr: "recStopped", game: GAME }, "*"); } catch (e) {}
+        fb = null;
+      };
+      try { mr.start(500); } catch (e) { return false; }
+      fb = { stop: function () { try { if (mr.state !== "inactive") mr.stop(); } catch (e) {} } };
+      toast("Kayıt başladı · " + c.width + "×" + c.height + " · 48 Mbps");
+      try { parent.postMessage({ trdasmr: "recStarted", game: GAME, fallback: true }, "*"); } catch (e) {}
+      // patlamada kendiliğinden kes
+      if (window.MutationObserver && !fbMo) {
+        var last = 0;
+        fbMo = new MutationObserver(function () {
+          if (!fb) return;
+          var now = Date.now();
+          if (now - last < 250) return;
+          last = now;
+          var t = (document.body ? document.body.innerText : "").slice(0, 1600);
+          if (BREACH.test(t)) { try { fbMo.disconnect(); } catch (e) {} fbMo = null; setTimeout(function () { if (fb) fb.stop(); }, 350); }
+        });
+        try { fbMo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+      }
       return true;
     }
     function token() {
@@ -723,11 +778,22 @@
       if (!b) return "";
       return ((b.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 22);
     }
-    window.__TRD_REC = { find: findRec, press: press, token: token };
+    function recState() {
+      // oyunun kendi kaydı çalışıyor mu? (düğme metni / kırmızı nokta)
+      try {
+        var b = findRec();
+        if (!b) return "";
+        return ((b.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 24);
+      } catch (e) { return ""; }
+    }
+    window.__TRD_REC = { find: findRec, press: press, token: token, state: recState };
+    setInterval(function () {
+      try { parent.postMessage({ trdasmr: "recState", game: GAME, label: recState(), live: !!(fb) }, "*"); } catch (e) {}
+    }, 1500);
     /* geç render eden React oyunlarında düğme sonradan gelir */
     [800, 2000, 4000].forEach(function (t) {
       setTimeout(function () {
-        try { parent.postMessage({ trdasmr: "recReady", game: GAME, label: token() }, "*"); } catch (e) {}
+        try { parent.postMessage({ trdasmr: "recReady", game: GAME, label: token(), has: !!findRec() }, "*"); } catch (e) {}
       }, t);
     });
     window.addEventListener("message", function (ev) {

@@ -102,10 +102,16 @@
   #gearBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;
     width:44px;height:44px;border-radius:50%;border:1px solid #262635;background:#12121a;
     color:#9aa;font-size:17px;cursor:pointer}
-  #recBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 116px);z-index:65;
-    width:44px;height:44px;border-radius:50%;border:1px solid #3a2430;background:#1a1016;
-    color:#ff9b9b;font-size:15px;cursor:pointer;display:none}
-  #recBtn.on{display:block}
+  #recBtn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 126px);z-index:66;
+    display:flex;align-items:center;gap:6px;padding:0 13px;height:40px;border-radius:20px;
+    border:1px solid rgba(255,90,90,.6);background:rgba(38,12,16,.94);color:#ffd9d9;
+    font:800 11px ui-sans-serif;letter-spacing:.02em;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  #recBtn i{font-style:normal;color:#ff5c5c;font-size:13px;line-height:1}
+  #recBtn:active{background:rgba(255,90,90,.28)}
+  body.rec #recBtn{border-color:#ff5c5c;background:rgba(255,60,60,.24);color:#fff}
+  body.rec #recBtn i{animation:recBlink .9s infinite}
+  @keyframes recBlink{50%{opacity:.25}}
   #backHome{position:fixed;right:62px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:65;
     width:42px;height:42px;border-radius:50%;border:1px solid #2a2a3a;background:#12121a;
     color:#ececf5;font-size:17px;cursor:pointer;display:none;place-items:center}
@@ -137,6 +143,12 @@
     padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;background:#0b0b11}
   .bar .ic{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid #262635;
     background:#12121a;color:#fff;font-size:15px;display:grid;place-items:center;cursor:pointer}
+  .bar .recbig{flex:0 0 auto;display:flex;align-items:center;gap:5px;height:30px;padding:0 10px;
+    border-radius:9px;border:1px solid rgba(255,90,90,.55);background:rgba(255,60,60,.16);
+    color:#ffdada;font:800 10.5px ui-sans-serif;cursor:pointer}
+  .bar .recbig i{font-style:normal;color:#ff5c5c;font-size:11px}
+  body.rec .bar .recbig{background:#e02424;border-color:#ff6b6b;color:#fff}
+  body.rec .bar .recbig i{color:#fff;animation:recBlink .9s infinite}
   .bar b{flex:1 1 auto;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stagebox{flex:1 1 auto;position:relative;background:#000;overflow:hidden;min-height:0}
   iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;background:#000;
@@ -146,7 +158,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v36</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v37</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -161,7 +173,7 @@
 </nav>
 <div id="toast"></div>
 <button id="gearBtn" aria-label="Ayarlar">⚙</button>
-<button id="recBtn" title="Kayıt: oyunun kendi kayıt düğmesi">●</button>
+<button id="recBtn" title="Video kaydet: oyunun kendi kayıt düğmesi"><i>●</i>VİDEO</button>
 <button id="backHome" aria-label="Klasörlere dön" style="display:none">⌂</button>
 <div id="panel">
   <div class="ph">TrdAsmr · Ayarlar
@@ -209,7 +221,10 @@
 
 
 <div id="fold">
-  <div class="fh"><button id="foldBack">←</button><b id="foldName">Klasör</b><small id="foldCnt"></small></div>
+  <div class="fh"><button id="foldBack">←</button><b id="foldName">Klasör</b><small id="foldCnt"></small>
+    <button id="foldRec" title="Bu klasörden oyun aç ve kaydı başlat"
+      style="width:auto;padding:0 11px;font:800 10.5px inherit;border-color:rgba(255,90,90,.55);background:rgba(255,60,60,.16);color:#ffdada">● VİDEO</button>
+  </div>
   <div class="fg" id="foldGrid"></div>
 </div>
 
@@ -227,6 +242,7 @@
     <button class="ic" id="btnDefault" title="Bu oyunun ayarlarını varsayılana döndür">↺</button>
     <button class="ic" id="restart">⟳</button>
     <button class="ic" id="fullsc">⛶</button>
+    <button class="recbig" id="recBtn2"><i>●</i>VİDEO</button>
   </div>
   <div class="stagebox"><iframe id="frame" title="Sahne" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
 </div>
@@ -287,7 +303,32 @@
   let recOn = false, RECLABEL = "";
 
   function paintRec() { /* oyunun kendi kayıt düğmesi kullanılıyor */ }
-  $("recBtn").onclick = () => { post({ trdasmr: "recPress" }); toast("Oyunun kendi kayıt düğmesine basıldı"); };
+  function paintRecBtn() {
+    const label = recOn ? "DURDUR" : "VİDEO";
+    $("recBtn").innerHTML = "<i>●</i>" + label;
+    const b2 = $("recBtn2");
+    if (b2) b2.innerHTML = "<i>●</i>" + label;
+    document.body.classList.toggle("rec", recOn);
+    document.body.classList.toggle("recording", recOn);
+  }
+  function pressRec() {
+    // 1) oyun açıksa: oyunun kendi kayıt düğmesi
+    if (app.classList.contains("on") && cur) {
+      post({ trdasmr: "recPress" });
+      recOn = !recOn; paintRecBtn();
+      toast(recOn ? "Kayıt başladı" + (RECLABEL ? " · " + RECLABEL : "") : "Kayıt durduruldu");
+      return;
+    }
+    // 2) ayar ekranı açıksa: içindeki oyunun kayıt düğmesi
+    if ($("setg").classList.contains("on") && setG) {
+      try { $("setFrame").contentWindow.postMessage({ trdasmr: "recPress" }, "*"); } catch (e) {}
+      toast("Kayıt: " + (setG.name || "oyun"));
+      return;
+    }
+    toast("Önce bir oyun aç, sonra VİDEO'ya bas");
+  }
+  $("recBtn").onclick = pressRec;
+  $("recBtn2").onclick = pressRec;
 
 
   /* ---------------- klasör + oyun ayarları ---------------- */
@@ -325,6 +366,15 @@
     $("backHome").classList.add("on");
     navShow(true);
   }
+  $("foldRec").onclick = () => {
+    if (!foldG) return;
+    const ms = MODES[foldG.id] || [];
+    const m = ms[0] || { id: null, name: foldG.name };
+    $("fold").classList.remove("on");
+    open({ id: foldG.id + (m.id ? "?m=" + encodeURIComponent(m.id) : ""), name: m.name,
+           cat: foldG.cat, mode: m.id || null, base: foldG.id });
+    setTimeout(() => { recOn = false; pressRec(); }, 2600);
+  };
   $("foldBack").onclick = () => { $("fold").classList.remove("on"); $("backHome").classList.remove("on"); };
   $("backHome").onclick = () => {
     $("setg").classList.remove("on");
@@ -343,6 +393,7 @@
     $("setFrame").src = "games/" + encodeURIComponent(base) + "/index.html?ayar=1" + mode;
     $("setg").classList.add("on");
     navShow(true);
+    $("recBtn").style.display = "flex";
     setTimeout(fitSet, 400);
     setTimeout(fitSet, 1500);
   }
@@ -591,11 +642,10 @@
     cur = g;
     $("ttl").textContent = g.name;
     app.classList.add("on");
-    RECLABEL = "";
-    $("recBtn").classList.remove("on");
+    RECLABEL = ""; recOn = false; paintRecBtn();
     navShow(true); navPaint();
     $("backHome").classList.add("on");
-  if (typeof paintRec === "function") paintRec();
+  paintRecBtn();
     try { localStorage.setItem(LSL, g.id); } catch (e) {}
     const base = g.base || g.id;
     const mode = g.mode ? "m=" + encodeURIComponent(g.mode) : "";
@@ -609,9 +659,10 @@
   function close() {
     frame.src = "about:blank";
     app.classList.remove("on");
+    recOn = false; paintRecBtn();
     $("backHome").classList.remove("on");
     navShow(true); navPaint();
-  if (typeof paintRec === "function") paintRec();
+  paintRecBtn();
     cur = null;
   }
   $("back").onclick = close;
@@ -641,7 +692,7 @@
   brandLabel();
   if (typeof paintPanel === "function") paintPanel();
   navShow(true); navPaint();
-  if (typeof paintRec === "function") paintRec();
+  paintRecBtn();
   const g0 = GAMES.find(x => x.id === location.hash.replace("#", ""));
   if (g0) open(g0);
 
