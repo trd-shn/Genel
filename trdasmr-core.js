@@ -395,7 +395,7 @@
       navBody.innerHTML = "";
       // 1) oyunun KENDİ kayıt düğmesi (varsa) en başta, kırmızı
       var rb = null;
-      try { rb = window.TRD.core.recBtn && window.TRD.core.recBtn(); } catch (e) {}
+      try { rb = window.__TRD_REC && window.__TRD_REC.find(); } catch (e) {}
       if (rb) {
         var rbtn = document.createElement("button");
         var rt = (rb.textContent || "Kayıt").replace(/\s+/g, " ").trim().slice(0, 14) || "Kayıt";
@@ -711,23 +711,28 @@
       }
       return best;
     }
-    /* alt menü için: oyunun kendi kayıt düğmesini döndür */
-    window.TRD.core.recBtn = findRec;
-    window.TRD.core.recToken = function () {
-      var b = findRec();
-      if (!b) return "";
-      var t = (b.textContent || "").replace(/\s+/g, " ").trim();
-      return t.slice(0, 22);
-    };
-    window.TRD.core.pressRec = function () {
+    /* alt menü ve kabuk için: oyunun kendi kayıt düğmesi */
+    function press() {
       var b = findRec();
       if (!b) { toast("Bu oyunda kayıt düğmesi yok"); return false; }
       try { b.click(); } catch (e) { return false; }
       return true;
-    };
+    }
+    function token() {
+      var b = findRec();
+      if (!b) return "";
+      return ((b.textContent || "").replace(/\s+/g, " ").trim()).slice(0, 22);
+    }
+    window.__TRD_REC = { find: findRec, press: press, token: token };
+    /* geç render eden React oyunlarında düğme sonradan gelir */
+    [800, 2000, 4000].forEach(function (t) {
+      setTimeout(function () {
+        try { parent.postMessage({ trdasmr: "recReady", game: GAME, label: token() }, "*"); } catch (e) {}
+      }, t);
+    });
     window.addEventListener("message", function (ev) {
       var d = ev.data || {};
-      if (d && (d.trdasmr === "recPress")) window.TRD.core.pressRec();
+      if (d && d.trdasmr === "recPress") press();
     });
   })();
 
@@ -749,7 +754,9 @@
     reset: resetGame,
     restore: restoreDefaults,
     toast: toast,
-    rec: null,
+    recBtn: function () { return window.__TRD_REC ? window.__TRD_REC.find() : null; },
+    recToken: function () { return window.__TRD_REC ? window.__TRD_REC.token() : ""; },
+    pressRec: function () { return window.__TRD_REC ? window.__TRD_REC.press() : false; },
     saved: function () {
       var n = 0, pre = KEY.state;
       try { for (var i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").indexOf(pre) === 0) n++; } catch (e) {}
