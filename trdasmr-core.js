@@ -298,6 +298,8 @@
         /* sabit genişlikler ekrana sığsın */
         "*{max-width:100vw}",
         "canvas{max-width:100%!important}",
+        /* Telefonda görünür alanda yalnız makine başlığı/ilk panel kalsın; kalan ayarlar menü sekmelerinden erişilir. */
+        "@media(max-width:700px){aside> :nth-child(n+3){display:none!important}aside p{display:none!important}}",
         /* uzun metin taşmasın */
         "body *{overflow-wrap:anywhere}",
         /* yatay kaydırmalı panellerde tek satır */
@@ -442,7 +444,7 @@
         var head = document.createElement("div");
         head.style.cssText = "display:flex;align-items:center;gap:8px;padding:11px 13px 8px;" +
           "border-bottom:1px solid rgba(255,255,255,.08);font:800 11.5px ui-sans-serif;color:#93a4b5";
-        head.textContent = "Ayarlar & menü";
+        head.textContent = "Kontroller";
         var close = document.createElement("button");
         close.textContent = "kapat";
         close.style.cssText = "margin-left:auto;border:1px solid rgba(255,255,255,.15);background:#161d26;" +
@@ -475,18 +477,45 @@
       });
       body.appendChild(wrap);
 
-      // 2) sayfadaki ayar kontrolleri (range/select/checkbox)
+      // 2) ayarlar sekmeli: kısa etiketlerle gruplandır, sahne dışı açıklamaları taşımadan
       var ctrls = [].slice.call(document.querySelectorAll("input,select")).filter(function (el) {
         return el.type !== "hidden" && el.type !== "file" && !el.disabled;
       }).slice(0, 30);
 
-      var h2 = document.createElement("div");
-      h2.textContent = "AYARLAR";
-      h2.style.cssText = "font:800 9.5px ui-sans-serif;letter-spacing:.1em;color:#5a6675;margin:14px 0 6px";
-      if (ctrls.length) body.appendChild(h2);
+      var categories = ["Makine", "Görünüm", "Fizik", "Ses", "Diğer"];
+      var tabs = document.createElement("div");
+      tabs.style.cssText = "display:flex;gap:5px;overflow-x:auto;padding:9px 0 6px;position:sticky;top:0;background:#0d1117;z-index:2";
+      var panels = {};
+      categories.forEach(function (name, i) {
+        var tab = document.createElement("button");
+        tab.textContent = name;
+        tab.style.cssText = "flex:0 0 auto;border:1px solid rgba(255,255,255,.12);background:" + (i ? "#141a23" : "#17313a") + ";color:#d5e4ee;border-radius:8px;padding:8px 11px;font:700 11px ui-sans-serif";
+        tab.onclick = function () {
+          categories.forEach(function (n) { panels[n].style.display = n === name ? "block" : "none"; });
+          [].slice.call(tabs.children).forEach(function (b) { b.style.background = b === tab ? "#17313a" : "#141a23"; });
+        };
+        tabs.appendChild(tab);
+        var panel = document.createElement("div");
+        panel.style.display = i ? "none" : "block";
+        panels[name] = panel;
+      });
+      if (ctrls.length) body.appendChild(tabs);
+      var settingsWrap = document.createElement("div");
+      categories.forEach(function (n) { settingsWrap.appendChild(panels[n]); });
+      if (ctrls.length) body.appendChild(settingsWrap);
+
+      function categoryOf(el) {
+        var t = (labelOf(el) + " " + (el.parentElement && el.parentElement.parentElement ? el.parentElement.parentElement.textContent : "")).toLowerCase();
+        if (/sound|audio|ses|volume|ses seviyesi|müzik/.test(t)) return "Ses";
+        if (/physics|fizik|gravity|yerçek|hız|speed|top|ball|çarp|sıkış|patla|ezme/.test(t)) return "Fizik";
+        if (/color|colour|renk|tema|theme|arka plan|background|görün|kamera|camera|stil|style|efekt/.test(t)) return "Görünüm";
+        if (/machine|makine|pres|platform|arena|hazne|kol|kanca|piston/.test(t)) return "Makine";
+        return "Diğer";
+      }
 
       ctrls.forEach(function (el) {
         var row = document.createElement("div");
+        row.setAttribute("data-setting-category", categoryOf(el));
         row.style.cssText = "display:flex;align-items:center;gap:9px;padding:6px 0;" +
           "border-bottom:1px solid rgba(255,255,255,.05)";
         var lab = document.createElement("label");
@@ -530,7 +559,7 @@
         } else {
           return;
         }
-        body.appendChild(row);
+        panels[row.getAttribute("data-setting-category")].appendChild(row);
       });
 
       // 3) varsayılana dön
