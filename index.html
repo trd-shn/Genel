@@ -158,7 +158,7 @@
 <body>
 
 <div id="home">
-  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v39</small><small id="cnt"></small></div>
+  <div class="brandbar"><span class="dot"></span><b>TrdAsmr</b><small id="ver" title="sürümü zorla yenile">v40</small><small id="cnt"></small></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -390,7 +390,7 @@
     $("setName").textContent = (g.name || "Oyun") + " · ayarlar";
     const base = g.base || g.id;
     const mode = g.mode ? "&m=" + encodeURIComponent(g.mode) : "";
-    $("setFrame").src = "games/" + encodeURIComponent(base) + "/index.html?ayar=1" + mode;
+    $("setFrame").src = "games/" + encodeURIComponent(base) + "/index.html?ayar=1" + mode + "&build=40";
     $("setg").classList.add("on");
     navShow(true);
     $("recBtn").style.display = "flex";
@@ -649,7 +649,7 @@
     try { localStorage.setItem(LSL, g.id); } catch (e) {}
     const base = g.base || g.id;
     const mode = g.mode ? "m=" + encodeURIComponent(g.mode) : "";
-    frame.src = "games/" + encodeURIComponent(base) + "/index.html" + (mode ? "?" + mode : "");
+    frame.src = "games/" + encodeURIComponent(base) + "/index.html" + (mode ? "?" + mode + "&build=40" : "?build=40");
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); post({ trdasmr: "quality", value: getQ() }); post({ trdasmr: "mobile" }); }, 700);
     setTimeout(() => { post({ trdasmr: "brand", value: getB() }); }, 1800);
     // otomatik sahne kaydı açıksa başlat
