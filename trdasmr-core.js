@@ -298,8 +298,6 @@
         /* sabit genişlikler ekrana sığsın */
         "*{max-width:100vw}",
         "canvas{max-width:100%!important}",
-        /* Telefonda görünür alanda yalnız makine başlığı/ilk panel kalsın; kalan ayarlar menü sekmelerinden erişilir. */
-        "@media(max-width:700px){aside> :nth-child(n+3){display:none!important}aside p{display:none!important}}",
         /* uzun metin taşmasın */
         "body *{overflow-wrap:anywhere}",
         /* yatay kaydırmalı panellerde tek satır */
