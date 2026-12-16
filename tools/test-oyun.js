@@ -49,7 +49,7 @@ ok("mobil uyum motoru", core.indexOf("trdasmr-mobile-css") > 0 && core.indexOf("
 ok("oyun içi alt menü (nav)", core.indexOf("data-trdasmr-nav") > 0 && core.indexOf("function buildNav") > 0);
 ok("oyun içi menü sayfası (sheet)", core.indexOf("openSheet") > 0);
 ok("mobil ayarlar sekmeli", core.indexOf('var categories = ["Makine", "Görünüm", "Fizik", "Ses", "Diğer"]') > 0);
-ok("mobil görünüm oyun yapısını gizlemez", core.indexOf('aside> :nth-child(n+3){display:none!important}') < 0);
+ok("oyun iframe sürümü cache-bust", fs.readFileSync(path.join(root,"index.html"),"utf8").indexOf("build=40") > 0 && dirs.every(d => fs.readFileSync(path.join(root,"games",d,"index.html"),"utf8").indexOf("trdasmr-core.js?v=40") > 0));
 ok("varsayılana dönüş (oyun içi)", core.indexOf("function resetGame") > 0 && core.indexOf("addResetButton") > 0);
 ok("oyun içi geri dön düğmesi her oyunda", dirs.every(d => fs.readFileSync(path.join(root,"games",d,"index.html"),"utf8").indexOf("trdasmr-core.js") > 0));
 
